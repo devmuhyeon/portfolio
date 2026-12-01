@@ -27,8 +27,10 @@
       if(id==='classic'){current=id;jq('.game_shell').addClass('classic_mode');jq('#game').prop('hidden',true);jq('#classic').prop('hidden',false);jq('#nav_list a').removeAttr('aria-current');if(move)jq('#classic_title').trigger('focus');pendingFocus=null;return;}
       var n=byId[id]||byId.home;id=n.id;current=id;var p=trail(id);
       jq('.game_shell').removeClass('classic_mode');jq('#classic').prop('hidden',true);jq('#game').prop('hidden',false).toggleClass('home',id==='home');jq('#nav_list a').removeAttr('aria-current').filter(function(){return jq(this).attr('data-node')===(p[1]||'home');}).attr('aria-current','true');
-      jq('#crumb_wrap').prop('hidden',id==='home');jq('#crumb').empty();jq.each(p,function(i,k){var item=jq('<li>');if(i===p.length-1)item.attr('aria-current','page').text(byId[k].title);else item.append(link(k));jq('#crumb').append(item);});
-      jq('#dialogue_title').text(id==='home'?'첫 만남':n.title);jq('#dialogue').empty();jq.each(n.dialogue.split('\n\n'),function(_,part){jq('#dialogue').append(jq('<p>').text(part));});jq('#detail').text(n.detail).prop('hidden',!n.detail);
+      var title=jq('#dialogue_title').empty();
+      if(id==='home'){title.text('첫 만남');}
+      else{jq.each(p.slice(1),function(i,k){if(i)title.append(jq('<span>').addClass('title_separator').text(' / '));if(k===id)title.append(jq('<span>').addClass('title_current').text(byId[k].title));else title.append(link(k));});}
+      jq('#dialogue').empty();jq.each(n.dialogue.split('\n\n'),function(_,part){jq('#dialogue').append(jq('<p>').text(part));});jq('#detail').text(n.detail).prop('hidden',!n.detail);
       if(n.url)jq('#extra').append(jq('<a>').attr('href',n.url).text(n.title+' 사이트 방문'));
       if(id==='resume')jq('#extra').append(jq('<a>').attr('href','#/classic').text('일반 이력서 열람'));
       if(id==='dpDemo')jq('#extra').append(jq('<label>').attr('for','demo_date').text('날짜 선택'),jq('<input>').attr({id:'demo_date',type:'date'}),jq('<p>').attr({id:'demo_value',role:'status'}));
