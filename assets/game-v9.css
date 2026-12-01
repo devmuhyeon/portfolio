@@ -34,8 +34,8 @@ img{display:block;max-width:100%}
 .profile_text{min-width:0;flex:1}
 .profile_text strong{display:block;font-size:clamp(15px,calc(var(--u)*1.65),26px);line-height:1.25;overflow-wrap:anywhere}
 .profile_text small{display:block;font-size:clamp(12px,calc(var(--u)*1.3),20px);line-height:1.3;margin-top:2px}
-#main_nav{min-width:0;justify-self:end;width:min(100%,740px)}
-#nav_list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,calc(var(--u)*.5),9px)}
+#main_nav{min-width:0;justify-self:end;width:min(100%,860px)}
+#nav_list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,calc(var(--u)*.5),9px)}
 .nav_link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:100%;min-height:clamp(52px,calc(var(--u)*5.55),86px);padding:7px 4px;color:#fff;background:var(--asset-ui-nav-default) center/100% 100% no-repeat;text-decoration:none;font-weight:750;font-size:clamp(12px,calc(var(--u)*1.15),18px);line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .nav_link img{width:auto;height:clamp(19px,calc(var(--u)*2.45),38px);object-fit:contain}
 .nav_link[aria-current],.nav_link:hover,.nav_link:focus-visible{background-image:var(--asset-ui-nav-active);color:var(--ink)}
@@ -107,16 +107,8 @@ img{display:block;max-width:100%}
 .send_module img{width:clamp(22px,2.7vw,36px);height:auto;object-fit:contain}
 .send_module:hover{background:#3e50b6}
 .send_module:active{background:#3445a1;box-shadow:inset 0 0 0 2px #d8ddff}
-.header_actions{display:flex;align-items:center;justify-content:flex-end;gap:clamp(6px,1vw,14px);min-width:0;width:100%}
-.utility_module{display:flex;position:relative;flex:none;justify-content:flex-end;align-items:center;gap:8px;min-width:0}
-.utility_module a,.utility_module button{min-height:36px;padding:5px 12px;border:2px solid #211e39;border-radius:8px;background:#302b4b;color:#fff;box-shadow:inset 0 0 0 1px #aaa4d0;text-decoration:none}
-.utility_module a:hover,.utility_module button:hover{background:#433c63}
-.utility_module a:focus-visible,.utility_module button:focus-visible{outline:3px solid #005dcc;outline-offset:2px;box-shadow:0 0 0 5px #fff}
-.utility_module button,.utility_module a{font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-.utility_module .classic_mode_link{min-height:clamp(52px,calc(var(--u)*5.55),86px);min-width:clamp(68px,6.8vw,108px);padding:8px 10px;border:3px solid #211e39;border-radius:10px;background:#302b4b;color:#fff;box-shadow:inset 0 0 0 2px #d4d0f1,inset 0 0 0 4px #7976ad,0 2px 0 #211e39;font-size:clamp(12px,calc(var(--u)*1.15),18px);white-space:nowrap}
-.utility_module .classic_mode_link:hover,.utility_module .classic_mode_link:focus-visible{background:#ffe69a;color:#25233f;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #211e39}
-.utility_module .classic_mode_link:focus-visible{outline:3px solid #005dcc;outline-offset:3px;box-shadow:0 0 0 6px #fff}
-#skip_intro{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap}
+.header_actions{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:clamp(6px,1vw,14px);min-width:0;width:100%}
+#skip_intro{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;min-height:36px;padding:5px 12px;border:2px solid #211e39;border-radius:8px;background:#302b4b;color:#fff;font-weight:700;font-size:13px}
 
 /* Preserve visible focus even when hover/active shadows are applied. */
 .choice:focus-visible,#results a:focus-visible,#question:focus-visible,.send_module:focus-visible{outline:3px solid #005dcc;outline-offset:2px;box-shadow:0 0 0 5px #fff}
@@ -142,9 +134,8 @@ img{display:block;max-width:100%}
 @media(max-width:1000px){
   .game_header{grid-template-columns:minmax(0,1fr);justify-items:center;padding:8px 12px;gap:8px}
   .profile_module{width:auto;max-width:100%;min-height:50px;padding:8px 14px}
-  .header_actions{width:min(100%,720px);align-items:center;justify-content:center}
+  .header_actions{width:min(100%,860px);align-items:center;justify-content:center}
   #main_nav{flex:1;min-width:0;width:auto}
-  .utility_module .classic_mode_link{min-height:50px}
   .nav_link{min-height:50px}
   #game{grid-template-columns:minmax(0,1fr);padding:4px 12px 8px;row-gap:8px}
   .conversation_module{grid-column:1;width:min(100%,680px);padding:10px 10px 14px}
@@ -158,10 +149,9 @@ img{display:block;max-width:100%}
 @media(max-width:650px){
   .game_header{padding:6px 8px;gap:6px}
   .profile_module{min-height:48px}
-  #nav_list{gap:4px}
+  #nav_list{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
   .nav_link{min-height:48px;font-size:12px}
   .header_actions{gap:5px}
-  .utility_module .classic_mode_link{min-height:48px;min-width:64px;padding:5px 6px;font-size:12px}
   #game{padding:4px 8px 8px;row-gap:6px}
   .conversation_module{padding:8px 8px 12px}
   .speech_module{padding:14px}
@@ -173,9 +163,7 @@ img{display:block;max-width:100%}
   .scene_books,.character{display:none}
 }
 @media(max-width:380px){
-  #nav_list{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .utility_module .classic_mode_link{min-height:44px}
-  .nav_link{min-height:44px;flex-direction:row;gap:4px}
+  .nav_link{min-height:44px;flex-direction:column;gap:3px}
   .nav_link img{height:18px}
 }
 @media(max-height:680px) and (min-width:1001px){
@@ -188,12 +176,10 @@ img{display:block;max-width:100%}
   #game{min-height:280px}
 }
 @media(forced-colors:active){
-  .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,.utility_module button,.utility_module a,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
+  .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,#skip_intro,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
   .profile_module{box-shadow:none}
   .profile_module>img{background:#efeff8;border:2px solid CanvasText;forced-color-adjust:none}
   .profile_module:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
-  .utility_module .classic_mode_link{box-shadow:none}
-  .utility_module .classic_mode_link:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
   .nav_link[aria-current]{border:3px solid Highlight}
   .name_module{box-shadow:none}
   .choice:focus-visible,#results a:focus-visible,#question:focus-visible,.send_module:focus-visible{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}

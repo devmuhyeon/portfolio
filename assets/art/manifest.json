@@ -238,5 +238,11 @@
     "width": 1536,
     "height": 1024,
     "format": "png"
+  },
+  "icons-classic": {
+    "path": "assets/art/icons/classic.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   }
 }
