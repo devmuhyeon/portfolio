@@ -236,6 +236,7 @@ img{display:block;max-width:100%}
 .history_turn{min-width:0;display:flow-root}
 .conversation_prompt{width:fit-content;min-width:60%;max-width:92%;margin:0 0 20px auto;padding:16px 20px;border:2px solid #28243f;border-radius:12px 12px 3px 12px;background:#e1dcf3;color:#25233f;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.125rem;line-height:1.5}
 .prompt_speaker{display:block;font-size:1.125rem;font-weight:800;margin-bottom:6px;color:#514867}
+#prompt_text,.conversation_prompt p{font-weight:500}
 .history_title{font-size:1.125rem;line-height:1.45;color:#514867;margin-bottom:10px;font-weight:700;overflow-wrap:anywhere}
 .history_dialogue{font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .history_dialogue p+p{margin-top:.6em}
