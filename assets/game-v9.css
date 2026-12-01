@@ -204,6 +204,7 @@ img{display:block;max-width:100%}
       box-shadow: inset 0 0 0 1px #625b82;
     }
     :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb {
+      cursor: grab;
       background: #bdb5e3;
       border: 2px solid #302b4b;
       border-radius: 6px;
@@ -212,10 +213,12 @@ img{display:block;max-width:100%}
       min-width: 36px;
     }
     :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb:hover {
+      cursor: grab;
       background: #ffe69a;
       box-shadow: inset 0 0 0 1px #fff3c2;
     }
     :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb:active {
+      cursor: grabbing;
       background: #f4ce73;
       box-shadow: inset 0 1px 0 #b48e44;
     }
