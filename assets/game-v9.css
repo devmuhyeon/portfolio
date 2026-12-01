@@ -263,7 +263,7 @@ img{display:block;max-width:100%}
 .portfolio_icon{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .choice .portfolio_icon{width:clamp(24px,2vw,30px);height:clamp(24px,2vw,30px)}
 .input_icon{color:#fff;width:30px;height:30px;margin:0 4px}
-.send_module{gap:2px;align-content:center;padding:5px 4px;line-height:1.2}
-.send_module .portfolio_icon{width:22px;height:22px}
+.send_module{align-content:center;padding:7px;line-height:1.2}
+.send_module .portfolio_icon{width:28px;height:28px}
 @media(max-width:650px){.input_icon{display:none}}
 @media(forced-colors:active){.input_icon{color:CanvasText}.portfolio_icon{stroke:currentColor}}
