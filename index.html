@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>김무현 | Interactive Portfolio</title>
+<meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="https://code.jquery.com/jquery-3.6.1.min.js" integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="header"><a class="brand" href="#/home"><span class="logo" aria-hidden="true">M</span><span>MUHYEON<span class="sub">INTERACTIVE PORTFOLIO</span></span></a><div class="header_actions" hidden><button type="button" id="motion" aria-pressed="false">모션 줄이기</button><a id="mode" class="button" href="#/classic">일반 모드</a></div></header>
+<main id="main" tabindex="-1">
+<section id="game" hidden aria-label="대화형 포트폴리오">
+<nav aria-label="주요 메뉴"><ul id="navigation" class="navigation"></ul></nav>
+<div class="layout">
+<div class="scene_wrap">
+<div class="scene" id="scene" aria-hidden="true">
+<svg viewBox="0 0 480 330" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+<rect width="480" height="330" fill="#3c5158"/><rect y="12" width="480" height="210" fill="#526a70"/><rect y="220" width="480" height="110" fill="#283c43"/>
+<path d="M0 240H480M0 270H480M0 300H480M80 220L42 330M200 220L188 330M320 220L335 330M440 220L475 330" stroke="#394e54" stroke-width="2"/>
+<rect x="28" y="44" width="116" height="182" fill="#26383e"/><rect x="37" y="53" width="98" height="173" fill="#16272d"/>
+<g id="door"><rect x="38" y="53" width="96" height="173" fill="#92785e"/><rect x="46" y="62" width="80" height="155" fill="#aa9072"/><rect x="50" y="66" width="72" height="65" fill="#9a8064"/><rect x="50" y="140" width="72" height="70" fill="#9a8064"/><rect x="112" y="132" width="8" height="8" fill="#f2ce86"/></g>
+<rect x="293" y="34" width="150" height="102" fill="#23373d"/><rect x="300" y="41" width="136" height="88" fill="#9eb9bc"/><rect x="300" y="92" width="136" height="37" fill="#78999d"/><path d="M365 41V129M300 84H436" stroke="#354c53" stroke-width="6"/>
+<rect x="310" y="171" width="156" height="13" fill="#b4946d"/><rect x="320" y="184" width="10" height="81" fill="#715b49"/><rect x="447" y="184" width="10" height="81" fill="#715b49"/>
+<rect x="343" y="124" width="73" height="45" fill="#203237"/><rect x="349" y="130" width="61" height="32" fill="#8fb8aa"/><path d="M354 138H388M354 145H398M354 152H379" stroke="#3a5b55" stroke-width="3"/><rect x="375" y="169" width="10" height="8" fill="#203237"/>
+<rect x="303" y="155" width="14" height="16" fill="#d8b18c"/><path d="M310 155V141M310 149L301 142M310 147L319 139" stroke="#b3c69c" stroke-width="5"/>
+<g id="avatar"><ellipse cx="214" cy="281" rx="43" ry="11" fill="#203039"/><path d="M191 220H237V269H224V243H205V269H191Z" fill="#27313d"/><path d="M186 266H205V278H181V271H186ZM224 266H241V272H247V278H224Z" fill="#152329"/><path d="M183 159H246V224H183Z" fill="#233e4b"/><path d="M196 158H232L214 185Z" fill="#e9e4d6"/><path d="M171 168H183V212H171ZM246 168H258V212H246Z" fill="#36596a"/><path d="M171 212H183V227H171ZM246 212H258V227H246Z" fill="#d7a687"/><rect x="206" y="146" width="17" height="17" fill="#c99a7e"/><path d="M188 102H240V151H188Z" fill="#edbd99"/><path d="M181 107H188V140H181ZM240 107H247V140H240Z" fill="#d7a687"/><path d="M184 86H239V94H247V117H233V105H201V114H184Z" fill="#242e33"/><rect x="198" y="122" width="6" height="7" fill="#2c3335"/><rect x="225" y="122" width="6" height="7" fill="#2c3335"/><path d="M207 140H222V143H207Z" fill="#985b52"/><path d="M193 174L205 191L199 220M236 174L224 191L230 220" fill="none" stroke="#527381" stroke-width="3"/></g>
+</svg>
+<div class="scene_label"><span class="dot"></span> STUDIO / <span id="scene_name">ENTRANCE</span></div>
+</div>
+<div class="scene_meta"><div><span class="eyebrow">PLAYER PROFILE</span><h1>김무현 <small>Web Publisher</small></h1><p>Accessibility · UI · Web Standards</p></div><button id="skip_intro" type="button">인트로 건너뛰기</button></div>
+</div>
+<div class="conversation">
+<nav aria-label="현재 위치"><ol id="crumb" class="crumb"></ol></nav>
+<div class="talk"><span class="eyebrow">MUHYEON / DIALOGUE</span><h2 id="dialogue_title" tabindex="-1">첫 만남</h2><p id="dialogue">안녕하세요.<br>저는 퍼블리셔 김무현입니다.<br>저에 대해 궁금하신가요?</p><p id="detail" class="detail" hidden></p><div id="extra"></div></div>
+<div id="choices_wrap"><h3 id="choice_heading" class="eyebrow">SELECT YOUR QUESTION</h3><ul id="choices" class="choices" aria-labelledby="choice_heading"></ul></div>
+<div id="search_results" hidden><h3>관련 답변</h3><ul id="result_list" class="results"></ul></div>
+<div class="controls"><button type="button" id="back" hidden>← 이전 대화</button><a class="button" href="#/home">처음으로</a></div>
+<form id="question_form" class="question"><label for="question">직접 질문하기</label><div class="question_row"><input type="search" id="question" maxlength="200" placeholder="예: 웹 접근성 경험이 있나요?" required><button type="submit">질문하기 →</button></div><p class="hint">등록된 공개 경력 정보를 검색합니다. 생성형 AI는 연결되어 있지 않습니다.</p></form>
+<div id="status" class="sr_only" role="status" aria-atomic="true"></div>
+</div></div>
+</section>
+<section id="classic" aria-labelledby="classic_title"><h1 id="classic_title" tabindex="-1">김무현 | 웹퍼블리셔</h1><p>웹 접근성, 공공서비스 구축·운영, UI 컴포넌트 공통화를 중심으로 업무를 수행합니다.</p><p id="load_notice">대화형 모드 준비 중입니다. 아래 기본 경력은 스크립트 없이도 확인할 수 있습니다.</p><div id="classic_content"><article><h2>경력</h2><p>플레이스씨앤디 · 2025.06~현재 · 고용24 웹퍼블리셔</p><p>소프트상상 · 2022.09~2025.03 · 웹디자인 및 퍼블리싱</p><p>모태안여성병원 · 2020.03~2021.10 · 총무 및 수술실</p></article><article><h2>대표 프로젝트</h2><p>고용24 PC·Mobile 품질인증 대응, 약 2,000페이지 전수조사, PC 97.4% / Mobile 97.5% 심사 결과 기여.</p><p>고용24 PC GNB 사용자 테스트 도구 제작, 진천군청 및 부속사이트 구축·개편.</p></article><article><h2>기술</h2><p>HTML, CSS, JavaScript, jQuery, Git, 웹 접근성, UI/UX 디자인</p><a href="https://github.com/devmuhyeon">GitHub 프로필</a></article></div><noscript><p>JavaScript가 비활성화되어 일반 모드를 표시합니다.</p></noscript></section>
+</main><footer><span>© 2026 김무현</span><span>PORTFOLIO v0.1 · <a href="https://github.com/devmuhyeon/portfolio">Source</a></span></footer>
+</body></html>
