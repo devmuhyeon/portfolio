@@ -250,7 +250,7 @@ img{display:block;max-width:100%}
 /* Welcome: mode selection before the first conversation. */
 #game.welcome{grid-template-rows:minmax(0,1fr)}
 @media(min-width:1001px){
-  #game.welcome .conversation_module{--welcome_lift:clamp(24px,10vh,96px);margin-bottom:var(--welcome_lift);max-height:calc(100% - var(--welcome_lift))}
+  #game.welcome .conversation_module{align-self:start;margin-bottom:0;max-height:100%}
 }
 
 /* Tossface: decorative glyphs retain visible labels and screen-reader names. */
