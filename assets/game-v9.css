@@ -239,10 +239,10 @@ img{display:block;max-width:100%}
 @media(max-width:650px){.conversation_prompt{min-width:75%;padding:12px 14px}.history_dialogue{font-size:1.125rem}}
 @media(forced-colors:active){.conversation_prompt{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.prompt_speaker,.history_detail{color:CanvasText}}
 
-/* Desktop: horizontally center dialogue and input on the same grid tracks. */
+/* Desktop: preserve right-aligned dialogue width and center vertically when content fits. */
 @media (min-width:1001px){
   #game{--chat_input_width:min(100%,72vw,1120px);--chat_original_width:min(46%,720px);--chat_side_width:max(0px,calc((var(--chat_input_width) - var(--chat_original_width)) / 2));grid-template-columns:minmax(0,1fr) var(--chat_side_width) var(--chat_original_width) var(--chat_side_width) minmax(0,1fr)}
-  .conversation_module{grid-column:2/5;justify-self:center;width:100%;max-width:none;min-width:0}
+  .conversation_module{grid-column:3/5;justify-self:start;align-self:center;width:calc(100% + 24px);max-width:none;min-width:0;max-height:100%}
   .input_module{grid-column:2/5;width:100%}
 }
 
