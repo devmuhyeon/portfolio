@@ -43,7 +43,7 @@ img{display:block;max-width:100%}
 #main:focus-visible{outline-offset:-5px}
 
 /* Dialogue: independently positioned, with internal overflow for long records. */
-.conversation_module{position:absolute;top:17%;bottom:18.5%;left:27.9%;width:40.8%;padding:12px 14px 12px 12px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;scrollbar-width:thin;scrollbar-color:#655d80 #e8e1ef}
+.conversation_module{position:absolute;top:17%;bottom:18.5%;left:27.9%;width:40.8%;padding:12px 14px 12px 12px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px}
 .conversation_module:focus-visible{outline-offset:-4px}
 .speech_module{display:flow-root;position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:0;max-height:none;margin:0 0 32px;padding:clamp(16px,calc(var(--u)*1.8),28px);border:3px solid #28243f;border-radius:20px;background-color:#fbf5ef;background-image:none;box-shadow:0 2px 0 #28243f;overflow:visible;overflow-wrap:anywhere}
 /* CSS-only speech tail. Keep its space outside the natural-height panel. */
@@ -178,4 +178,55 @@ img{display:block;max-width:100%}
   .send_module img{display:none}
   .send_module .sr_only{position:static;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
   .choice::before,.choice::after{display:none!important}
+}
+
+/* Native retro scrollbars: preserve browser scrolling and accessibility. */
+@media (forced-colors: none) {
+  :is(.conversation_module,#main_nav,#classic,.game_shell) {
+    scrollbar-width: auto;
+    scrollbar-color: #bdb5e3 #302b4b;
+  }
+
+  /* Chromium and Safari: detailed track and thumb, without image assets. */
+  @supports selector(::-webkit-scrollbar) {
+    :is(.conversation_module,#main_nav,#classic,.game_shell) {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar {
+      width: 14px;
+      height: 14px;
+    }
+    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-track {
+      background: #302b4b;
+      border: 1px solid #211e39;
+      border-radius: 7px;
+      box-shadow: inset 0 0 0 1px #625b82;
+    }
+    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb {
+      background: #bdb5e3;
+      border: 2px solid #302b4b;
+      border-radius: 6px;
+      box-shadow: inset 0 0 0 1px #f0eaff, inset -1px -2px 0 #8175aa;
+      min-height: 36px;
+      min-width: 36px;
+    }
+    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb:hover {
+      background: #ffe69a;
+      box-shadow: inset 0 0 0 1px #fff3c2;
+    }
+    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb:active {
+      background: #f4ce73;
+      box-shadow: inset 0 1px 0 #b48e44;
+    }
+    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-corner {
+      background: #302b4b;
+    }
+  }
+}
+@media (forced-colors: active) {
+  :is(.conversation_module,#main_nav,#classic,.game_shell) {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
 }
