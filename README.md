@@ -10,3 +10,6 @@ Updated standalone room and character art, with native SVG UI frames and navigat
 - data/portfolio.js: public career data
 
 Game screen: width 100%, height 100dvh; dialogue scrolls internally. Very short viewports may scroll to prevent inaccessible content. Pretendard is loaded from CDN with system fallback. Generated AI is not connected. Screen reader verification remains necessary.
+
+## V7 — Native choice and question controls
+Choice links/buttons, related results, question frame, input and send button are styled in CSS; only their icons are SVG. The six obsolete UI frame SVGs are removed. Dialogue bubble, profile and top navigation retain their existing art. No dialogue/search event changes.

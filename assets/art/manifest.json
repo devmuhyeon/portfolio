@@ -221,18 +221,6 @@
     "height": 186,
     "format": "png"
   },
-  "ui-choice-active": {
-    "path": "assets/art/ui/choice-active.svg",
-    "width": 398,
-    "height": 47,
-    "format": "svg"
-  },
-  "ui-choice-default": {
-    "path": "assets/art/ui/choice-default.svg",
-    "width": 398,
-    "height": 47,
-    "format": "svg"
-  },
   "ui-dialogue": {
     "path": "assets/art/ui/dialogue.svg",
     "width": 500,
@@ -243,18 +231,6 @@
     "path": "assets/art/ui/header.svg",
     "width": 453,
     "height": 91,
-    "format": "svg"
-  },
-  "ui-input-bar": {
-    "path": "assets/art/ui/input-bar.svg",
-    "width": 1077,
-    "height": 84,
-    "format": "svg"
-  },
-  "ui-input-field": {
-    "path": "assets/art/ui/input-field.svg",
-    "width": 859,
-    "height": 55,
     "format": "svg"
   },
   "ui-nameplate": {
@@ -275,22 +251,10 @@
     "height": 86,
     "format": "svg"
   },
-  "ui-send-button": {
-    "path": "assets/art/ui/send-button.svg",
-    "width": 77,
-    "height": 58,
-    "format": "svg"
-  },
   "room-background-source": {
     "path": "assets/art/room/background.png",
     "width": 1536,
     "height": 1024,
     "format": "png"
-  },
-  "ui-input-frame": {
-    "path": "assets/art/ui/input-frame.svg",
-    "width": 1077,
-    "height": 84,
-    "format": "svg"
   }
 }

@@ -1,4 +1,4 @@
-/* V6: updated room/character art and independent native SVG UI assets. */
+/* V7: choice and question controls use native HTML/CSS; SVG icons only. */
 :root {
   font: 16px/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif;
   color:#25233f; color-scheme:light;
@@ -61,27 +61,32 @@ img{display:block;max-width:100%}
 #crumb li+li::before{content:"/";margin-right:5px}
 #choice_area,#related{width:85%;margin-left:13%}
 #choices,#results{display:grid;gap:clamp(4px,calc(var(--u)*.4),7px)}
-.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.95),62px);padding:8px 6%;border:0;background:var(--asset-ui-choice-default) center/100% 100% no-repeat;color:var(--ink);text-align:left;text-decoration:none;font-size:clamp(16px,calc(var(--u)*1.6),25px);font-weight:750;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
+.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.95),62px);padding:8px 6%;border:3px solid #28243f;background:#efeff8;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;color:var(--ink);text-align:left;text-decoration:none;font-size:clamp(16px,calc(var(--u)*1.6),25px);font-weight:750;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
 .choice img{width:clamp(24px,calc(var(--u)*2.5),38px);height:clamp(24px,calc(var(--u)*2.5),38px);object-fit:contain;flex:none}
-.choice:hover,.choice:focus-visible,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice{background-image:var(--asset-ui-choice-active)}
-.choice:hover::before,.choice:focus-visible::before,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::before{content:"▶";position:absolute;left:-20px;top:50%;transform:translateY(-50%);font-size:22px;color:#ffe5a1;text-shadow:1px 1px #29243f,-1px -1px #29243f}
+.choice:hover,.choice:focus-visible,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
+.choice:hover::before,.choice:focus-visible::before,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::before{content:"";position:absolute;left:-25px;top:50%;width:22px;height:26px;transform:translateY(-50%);background:#28243f;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none}
+.choice:hover::after,.choice:focus-visible::after,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::after{content:"";position:absolute;left:-22px;top:50%;width:15px;height:16px;transform:translateY(-50%);background:#ffe69a;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none}
 .return_module{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:12px 2% 0}
 .return_module button,.return_module a,.utility_module button,.utility_module a,.classic_heading a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border:0;background:var(--asset-ui-header) center/100% 100% no-repeat;color:white;text-decoration:none;font-size:14px;font-weight:700}
 #related_title{font-size:16px;color:white;background:var(--nav);padding:6px 10px;margin:8px 0;border-radius:5px}
-#results a{display:block;background:var(--asset-ui-choice-default) center/100% 100% no-repeat;padding:14px 18px;color:var(--ink);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+#results a{display:block;background:#efeff8;border:3px solid #28243f;border-radius:8px;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;padding:14px 18px;color:var(--ink);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
 #results a span{display:block;font-size:15px;font-weight:450;line-height:1.55;margin-top:5px}
-#results a:hover,#results a:focus-visible{background-image:var(--asset-ui-choice-active)}
+#results a:hover,#results a:focus-visible{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
 
-/* Bottom question bar: independent frame, field, icon and send skin. */
-.input_module{position:absolute;z-index:2;left:13.6%;right:15.4%;bottom:5.4%;display:grid;grid-template-columns:7% minmax(0,1fr) 8%;align-items:center;gap:clamp(6px,calc(var(--u)*.8),12px);min-height:clamp(60px,calc(var(--u)*6.5),100px);padding:clamp(9px,calc(var(--u)*1.1),17px) clamp(14px,calc(var(--u)*2.2),34px);background:var(--asset-ui-input-frame) center/100% 100% no-repeat}
+/* Native question form: CSS frame, field, and send button; SVG icons. */
+.input_module{position:absolute;z-index:2;left:13.6%;right:15.4%;bottom:5.4%;display:grid;grid-template-columns:7% minmax(0,1fr) minmax(44px,8%);align-items:center;gap:clamp(6px,calc(var(--u)*.8),12px);min-height:clamp(60px,calc(var(--u)*6.5),100px);padding:clamp(9px,calc(var(--u)*1.1),17px) clamp(14px,calc(var(--u)*2.2),34px);background:#292743;border:3px solid #24223a;border-radius:15px;box-shadow:inset 0 0 0 2px #d4d2f4,inset 0 0 0 5px #7774a0,0 3px 0 #24223a}
 .input_icon{width:clamp(25px,calc(var(--u)*3.1),48px);justify-self:center}
-#question{width:100%;min-width:0;min-height:clamp(44px,calc(var(--u)*4.05),63px);padding:8px 16px;border:0;background:var(--asset-ui-input-field) center/100% 100% no-repeat;font-size:clamp(16px,calc(var(--u)*1.45),22px);color:var(--ink)}
+#question{width:100%;min-width:0;min-height:clamp(44px,calc(var(--u)*4.05),63px);padding:8px 16px;border:2px solid #1c1a34;border-radius:9px;background:#f1f1fa;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #817d9e;font-size:clamp(16px,calc(var(--u)*1.45),22px);color:var(--ink)}
 #question::placeholder{color:#605a76;opacity:1}
-.send_module{display:grid;place-items:center;width:100%;min-width:44px;min-height:44px;aspect-ratio:77/58;padding:8px;border:0;background:var(--asset-ui-send-button) center/100% 100% no-repeat}
+.send_module{display:grid;place-items:center;width:100%;min-width:44px;min-height:44px;aspect-ratio:77/58;padding:8px;border:2px solid #20213e;border-radius:9px;background:#4d5fc9;box-shadow:inset 0 0 0 2px #d8ddff,0 2px 0 #1c1a34}
 .send_module img{width:62%;height:auto}
-.send_module:hover{filter:brightness(1.1)}
+.send_module:hover{background:#3e50b6}
+.send_module:active{background:#3445a1;box-shadow:inset 0 0 0 2px #d8ddff}
 .utility_module{position:absolute;z-index:2;bottom:.6%;left:0;right:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .utility_module button,.utility_module a{min-height:32px;padding:4px 10px;font-size:13px}
+
+/* Preserve visible focus even when hover/active shadows are applied. */
+.choice:focus-visible,#results a:focus-visible,#question:focus-visible,.send_module:focus-visible{outline:3px solid #005dcc;outline-offset:2px;box-shadow:0 0 0 5px #fff}
 
 /* Conventional resume is a separate view, not part of game styling. */
 .classic_mode{background:#f7f3ee}
@@ -114,8 +119,8 @@ img{display:block;max-width:100%}
   .speech_module{width:100%;padding:28px 25px 38px;min-height:125px}
   #choice_area,#related{width:100%;margin:0}
   .choice{min-height:44px;padding:8px 15px}
-  .choice::before{display:none}
-  .input_module{position:relative;inset:auto;width:min(100%,800px);justify-self:center;padding:9px 14px;grid-template-columns:7% minmax(0,1fr) 10%}
+  .choice::before,.choice::after{display:none!important}
+  .input_module{position:relative;inset:auto;width:min(100%,800px);justify-self:center;padding:9px 14px;grid-template-columns:7% minmax(0,1fr) minmax(44px,10%)}
   .utility_module{position:relative;inset:auto}
   .scene_room{object-fit:cover}
   .character{left:4%;height:30%;bottom:20%}
@@ -149,7 +154,8 @@ img{display:block;max-width:100%}
 @media(forced-colors:active){
   .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,.utility_module button,.utility_module a,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
   .nav_link[aria-current]{border:3px solid Highlight}
+  .choice:focus-visible,#results a:focus-visible,#question:focus-visible,.send_module:focus-visible{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}
   .send_module img{display:none}
   .send_module .sr_only{position:static;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
-  .choice::before{display:none!important}
+  .choice::before,.choice::after{display:none!important}
 }
