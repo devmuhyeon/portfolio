@@ -13,7 +13,7 @@
     function ancestry(id){var out=[]; while(byId[id]){out.unshift(id);if(id==="home")break;id=byId[id].parent;}return out;}
     function focusHeading(){jq("#dialogue_title").trigger("focus");}
     function setMotion(v){reduce=v;jq("html").toggleClass("reduced",v);jq("#motion").attr("aria-pressed",String(v));if(v)stopIntro();}
-    function stopIntro(){jq("#scene").removeClass("intro");jq("#skip_intro").prop("hidden",true);}
+    function stopIntro(){var wasFocused=jq("#skip_intro").is(":focus");jq("#scene").removeClass("intro");jq("#skip_intro").prop("hidden",true);if(wasFocused)focusHeading();}
     function render(id, moveFocus){
       searching=false;jq("#search_results").prop("hidden",true);jq("#choices_wrap").prop("hidden",false);
       if(id==="classic"){jq("#game").prop("hidden",true);jq("#classic").prop("hidden",false);jq("#mode").attr("href","#/home").text("대화형 모드");if(moveFocus)jq("#classic_title").trigger("focus");current=id;return;}
@@ -35,7 +35,7 @@
     function search(q){
       var query=normalize(q), compact=query.replace(/ /g,""); if(!query)return [];
       var terms=query.split(" ").filter(function(t){return t.length>=2&&!/^(어떤|있나요|있습니까|알려주세요|무엇|무엇인가요|어떻게|해주세요|궁금해요|가능한가요|해주세요|대해서|대한|경험이|있어요|하나요)$/.test(t);});
-      var ranked=[];jq.each(records,function(i,n){if(n.id==="home"||n.parent==="home"||children[n.id]&&children[n.id].length)return;var score=0;var title=normalize(n.title), keys=normalize(n.keywords), body=normalize(n.dialogue+" "+n.detail);var aliases=keys.split(" ").concat([title,title.replace(/ /g,"")]);jq.each(aliases,function(j,a){if(a.length>=2&&compact.indexOf(a.replace(/ /g,""))>=0)score+=a.length>=4?8:4;});jq.each(terms,function(j,t){var base=t.replace(/(에서는|인가요|인가|이란|은|는|이|가|을|를|의|도|에|요)$/,"");if(base.length<2)return;if(title.indexOf(base)>=0)score+=7;if(keys.indexOf(base)>=0)score+=4;if(body.indexOf(base)>=0)score+=2;});if(score>=4)ranked.push({n:n,score:score});});ranked.sort(function(a,b){return b.score-a.score;});return ranked.filter(function(r){return r.score>=Math.max(4,ranked[0].score*.35);}).slice(0,5);
+      var ranked=[];jq.each(records,function(i,n){if(n.id==="home"||n.parent==="home")return;var score=0;var title=normalize(n.title), keys=normalize(n.keywords), body=normalize(n.dialogue+" "+n.detail);var aliases=keys.split(" ").concat([title,title.replace(/ /g,"")]);jq.each(aliases,function(j,a){if(a.length>=2&&compact.indexOf(a.replace(/ /g,""))>=0)score+=a.length>=4?8:4;});jq.each(terms,function(j,t){var base=t.replace(/(에서는|인가요|인가|이란|은|는|이|가|을|를|의|도|에|요)$/,"");if(base.length<2)return;if(title.indexOf(base)>=0)score+=7;if(keys.indexOf(base)>=0)score+=4;if(body.indexOf(base)>=0)score+=2;});if(score>=4)ranked.push({n:n,score:score});});ranked.sort(function(a,b){return b.score-a.score;});return ranked.filter(function(r){return r.score>=Math.max(4,ranked[0].score*.35);}).slice(0,5);
     }
     function answer(q){var hits=search(q);searching=true;jq("#choices_wrap").prop("hidden",true);jq("#search_results").prop("hidden",!hits.length);jq("#result_list").empty();jq("#dialogue_title").text("질문: "+q);jq("#dialogue").text(hits.length?hits[0].n.dialogue:"등록된 정보에서 정확한 답변을 찾지 못했습니다. 다른 검색어로 질문하거나 대화 선택지를 확인해 주세요.");jq("#detail").text(hits.length?hits[0].n.detail:"").prop("hidden",!hits.length||!hits[0].n.detail);jq("#extra").empty();jq.each(hits,function(i,r){var a=link(r.n.id);a.append(jq("<p>").text(r.n.dialogue));jq("#result_list").append(jq("<li>").append(a));});jq("#back").prop("hidden",false).text("← 이전 대화");status.text(hits.length?hits.length+"개의 관련 정보가 검색되었습니다.":"검색 결과가 없습니다.");focusHeading();}
     jq.getJSON("data/portfolio.json").done(function(data){
@@ -45,7 +45,7 @@
       var initial=route()||"home";render(initial,false);
       if(initial==="home"&&!reduce){jq("#scene").addClass("intro");jq("#skip_intro").prop("hidden",false);jq("#avatar").on("animationend",stopIntro);}else stopIntro();
       jq(window).on("hashchange",function(){var next=route();if(next){stopIntro();render(next,true);}});
-      jq(document).on("click","a[data-node]",function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.which>1)return;var id=jq(this).attr("data-node");if(location.hash===pathFor(id)){e.preventDefault();stopIntro();render(id,true);}});
+      jq(document).on("click",'a[href^="#/"]',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.which>1)return;var href=jq(this).attr("href");if(location.hash===href){e.preventDefault();stopIntro();render(route()||"home",true);}});
       jq("#back").on("click",function(){if(searching){render(current,false);jq("#question").trigger("focus");}else if(byId[current]&&byId[current].parent){location.hash=pathFor(byId[current].parent);}});
       jq("#motion").on("click",function(){setMotion(!reduce);saveSetting("portfolioReduced",reduce?"1":"0");});
       jq("#skip_intro").on("click",function(){stopIntro();focusHeading();});
