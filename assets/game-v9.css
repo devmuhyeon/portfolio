@@ -65,11 +65,11 @@ img{display:block;max-width:100%}
   #dialogue_title .title_separator,#dialogue_title .title_current{color:CanvasText}
 }
 .home #dialogue_title:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-#dialogue{font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;word-break:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;height:auto}
+#dialogue{font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;min-width:0;max-width:100%;height:auto}
 .home #dialogue{font-size:1.125rem;line-height:1.45}
-#dialogue p{font-weight:500;max-width:100%;overflow-wrap:anywhere;white-space:pre-line}
+#dialogue p{word-break:keep-all;font-weight:500;max-width:100%;overflow-wrap:anywhere;white-space:pre-line}
 #dialogue p+p{margin-top:.6em}
-#detail{border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:1.125rem;color:#4d455f;white-space:pre-line;overflow-wrap:anywhere;word-break:normal}
+#detail{border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:1.125rem;color:#4d455f;white-space:pre-line;overflow-wrap:anywhere;word-break:keep-all}
 #extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #extra label{display:block;margin-top:12px}
 #extra input{min-height:44px;max-width:100%}
@@ -232,13 +232,13 @@ img{display:block;max-width:100%}
 /* Conversation transcript: completed turns stay above the active exchange. */
 .conversation_history{list-style:none;margin:0;padding:0}
 .history_turn{min-width:0;display:flow-root}
-.conversation_prompt{width:fit-content;min-width:60%;max-width:92%;margin:0 0 20px auto;padding:16px 20px;border:2px solid #28243f;border-radius:12px 12px 3px 12px;background:#e1dcf3;color:#25233f;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.125rem;line-height:1.5}
+.conversation_prompt{word-break:keep-all;width:fit-content;min-width:60%;max-width:92%;margin:0 0 20px auto;padding:16px 20px;border:2px solid #28243f;border-radius:12px 12px 3px 12px;background:#e1dcf3;color:#25233f;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.125rem;line-height:1.5}
 .prompt_speaker{display:block;font-size:1.125rem;font-weight:800;margin-bottom:6px;color:#514867}
 #prompt_text,.conversation_prompt p{font-weight:500}
 .history_title{font-size:1.125rem;line-height:1.45;color:#514867;margin-bottom:10px;font-weight:700;overflow-wrap:anywhere}
-.history_dialogue{font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+.history_dialogue{word-break:keep-all;font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .history_dialogue p+p{margin-top:.6em}
-.history_detail{border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:1.125rem;color:#4d455f;white-space:pre-line;overflow-wrap:anywhere}
+.history_detail{word-break:keep-all;border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:1.125rem;color:#4d455f;white-space:pre-line;overflow-wrap:anywhere}
 .history_extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:650px){.conversation_prompt{min-width:75%;padding:12px 14px}.history_dialogue{font-size:1.125rem}}
 @media(forced-colors:active){.conversation_prompt{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.prompt_speaker,.history_title,.history_detail{color:CanvasText}}
@@ -251,7 +251,7 @@ img{display:block;max-width:100%}
   .input_module{grid-column:2/5;width:100%}
 }
 
-.history_dialogue p{font-weight:500}
+.history_dialogue p{word-break:keep-all;font-weight:500}
 /* Welcome: mode selection before the first conversation. */
 #game.welcome{grid-template-rows:minmax(0,1fr)}
 
