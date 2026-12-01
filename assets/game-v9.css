@@ -259,7 +259,8 @@ img{display:block;max-width:100%}
 
 /* Tossface: decorative glyphs retain visible labels and screen-reader names. */
 .tf_icon{display:inline-flex;align-items:center;justify-content:center;flex:none;font-family:Tossface,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-weight:400;line-height:1.2;text-decoration:none}
-.choice .tf_icon{font-size:1.5rem;width:1.3em;height:1.3em}
+.choice .tf_icon{font-size:1.5rem;width:1.5em;height:1.5em;background:#66627e;border-radius:6px;padding:3px}
+@media(forced-colors:active){.choice .tf_icon{background:Canvas;border:1px solid CanvasText}}
 .input_icon.tf_icon,.send_module .tf_icon{font-size:1.5rem}
 .tf_credit{margin:20px 0 0;padding-top:12px;border-top:1px solid #cbbec9;color:#4d455f;font-size:.875rem;line-height:1.5}
 .tf_credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
