@@ -101,3 +101,7 @@
 }
 
 .resume_footer_bottom small a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+#classic .resume_contact_links{margin:20px 0 0;padding:0;list-style:none;line-height:1.5;overflow-wrap:anywhere}
+#classic .resume_contact_links a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:3px;max-width:100%;overflow-wrap:anywhere}
+#classic .resume_contact_links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

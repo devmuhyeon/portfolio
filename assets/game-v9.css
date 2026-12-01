@@ -260,3 +260,9 @@ img{display:block;max-width:100%}
 .tf_credit a:focus-visible{outline:2px solid #005dcc;outline-offset:2px}
 @media(max-width:650px){.input_icon.tf_icon{display:none}}
 @media(forced-colors:active){.tf_credit{background:Canvas;color:CanvasText}.tf_credit a{color:LinkText}.tf_credit a:focus-visible{outline-color:Highlight}.send_module .tf_icon{display:none}}
+
+.contact_links{margin-top:16px;padding:0;list-style:none;font-size:1.125rem;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.contact_links li{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;min-width:0}
+#extra .contact_links a{max-width:100%;min-width:0;color:#292743;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#extra .contact_links a:focus-visible{outline:2px solid #005dcc;outline-offset:3px}
+@media(forced-colors:active){#extra .contact_links a{color:LinkText}#extra .contact_links a:focus-visible{outline-color:Highlight}}
