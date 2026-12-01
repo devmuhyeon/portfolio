@@ -76,3 +76,16 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 @media(max-width:900px){.navigation{justify-content:center}.navigation a{min-width:78px;padding:8px;min-height:58px}.scene_wrap{position:relative;inset:auto;z-index:0;width:100%;height:clamp(180px,40vw,310px);border:3px solid var(--line);border-radius:8px;margin-bottom:18px}.scene svg{height:100%;object-fit:contain}.scene_meta{top:10px;left:10px}.scene_label{bottom:8px;left:8px}.main_nav{margin:0 0 16px}.conversation{margin:0;width:min(100%,650px)}.question{width:100%}.layout{align-items:stretch}.conversation{align-self:center}.choices a:before{display:none!important}}
 @media(max-width:480px){#game{padding:12px 12px 20px}.header{padding:10px 12px}.brand{font-size:17px;min-height:58px;padding:6px 10px}.logo{width:38px;height:38px}.header_actions{width:100%}.navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.navigation a{min-width:0;min-height:52px;font-size:13px}.navigation a .nav_icon{font-size:20px}.talk{padding:23px 16px 18px;margin-bottom:20px}.choices a,.results a{padding:10px 12px;font-size:16px}#choices_wrap,#search_results{width:100%}.question{padding:12px}.question_row{flex-wrap:wrap}.question input{flex:1 1 160px}.question button{flex:0 0 auto}.controls{margin-right:0}#classic{margin:12px;padding:16px}}
 @media(forced-colors:active){.navigation a.active{border:3px solid Highlight}.talk,.choices a,.results a{border:2px solid CanvasText}.talk:after{display:none}}
+
+/* Header HUD: identity + menu on one row whenever space permits. */
+.header{max-width:1600px;margin:auto;gap:12px 18px}
+.header .main_nav{margin:0;flex:1 1 auto;min-width:0}
+.header .navigation{justify-content:flex-end}
+.header_actions{margin-left:auto}
+#game{padding-top:38px}
+.conversation{margin-top:8px}
+.scene_meta{top:14px;left:18px}
+@media(min-width:901px){.question{width:min(900px,calc(100vw - 125px))}.header_actions{gap:6px}.header_actions button,.header_actions a{min-height:36px;padding:5px 9px}}
+@media(max-width:900px){.header .main_nav{order:3;flex-basis:100%}.header .navigation{justify-content:center}#game{padding-top:16px}.scene_meta{top:10px;left:10px}}
+@media(max-width:480px){.header .navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.header_actions{width:auto;margin:0}.header_actions button,.header_actions a{min-height:44px}.conversation{margin-top:0}#game{padding-top:12px}}
+@media (prefers-reduced-motion:reduce){.intro #door{transform:scaleX(.14)}}
