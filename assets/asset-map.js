@@ -1,4 +1,4 @@
-/* Image asset paths — PNG artwork, SVG icons and retained dialogue/HUD skins. */
+/* Image asset paths — PNG artwork, SVG icons and retained HUD skins. */
 window.PortfolioAssets = {
   "character-back-side": "assets/art/character/back-side.png",
   "character-back": "assets/art/character/back.png",
@@ -37,9 +37,7 @@ window.PortfolioAssets = {
   "room-rug": "assets/art/room/rug.png",
   "room-shelf": "assets/art/room/shelf.png",
   "room-window": "assets/art/room/window.png",
-  "ui-dialogue": "assets/art/ui/dialogue.svg",
   "ui-header": "assets/art/ui/header.svg",
-  "ui-nameplate": "assets/art/ui/nameplate.svg",
   "ui-nav-active": "assets/art/ui/nav-active.svg",
   "ui-nav-default": "assets/art/ui/nav-default.svg",
   "room-background-source": "assets/art/room/background.png"

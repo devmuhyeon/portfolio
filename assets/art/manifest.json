@@ -221,22 +221,10 @@
     "height": 186,
     "format": "png"
   },
-  "ui-dialogue": {
-    "path": "assets/art/ui/dialogue.svg",
-    "width": 500,
-    "height": 229,
-    "format": "svg"
-  },
   "ui-header": {
     "path": "assets/art/ui/header.svg",
     "width": 453,
     "height": 91,
-    "format": "svg"
-  },
-  "ui-nameplate": {
-    "path": "assets/art/ui/nameplate.svg",
-    "width": 132,
-    "height": 48,
     "format": "svg"
   },
   "ui-nav-active": {

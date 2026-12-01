@@ -1,4 +1,4 @@
-/* V7: choice and question controls use native HTML/CSS; SVG icons only. */
+/* V8: dialogue, choice and question modules use native HTML/CSS. */
 :root {
   font: 16px/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif;
   color:#25233f; color-scheme:light;
@@ -45,8 +45,12 @@ img{display:block;max-width:100%}
 /* Dialogue: independently positioned, with internal overflow for long records. */
 .conversation_module{position:absolute;top:17%;bottom:18.5%;left:27.9%;width:40.8%;padding:12px 14px 12px 12px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;scrollbar-width:thin;scrollbar-color:#655d80 #e8e1ef}
 .conversation_module:focus-visible{outline-offset:-4px}
-.speech_module{position:relative;width:88%;margin:12px 0 4px;padding:clamp(24px,calc(var(--u)*2.5),40px) clamp(20px,calc(var(--u)*3.1),48px) clamp(36px,calc(var(--u)*4.2),65px);min-height:clamp(140px,calc(var(--u)*14),220px);background:var(--asset-ui-dialogue) center/100% 100% no-repeat;overflow-wrap:anywhere}
-.name_module{position:absolute;left:5%;top:-13px;padding:6px 18px;min-width:clamp(92px,calc(var(--u)*9),142px);text-align:center;color:#fff;background:var(--asset-ui-nameplate) center/100% 100% no-repeat;font-size:clamp(16px,calc(var(--u)*1.6),25px);line-height:1.3;font-weight:800}
+.speech_module{position:relative;width:88%;margin:20px 0 28px;padding:clamp(28px,calc(var(--u)*2.5),40px) clamp(20px,calc(var(--u)*3.1),48px) clamp(24px,calc(var(--u)*2.4),38px);min-height:clamp(140px,calc(var(--u)*14),220px);background:#fbf5ef;border:3px solid #28243f;border-radius:24px;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere}
+/* The tail is CSS geometry, independent of text length and panel size. */
+.speech_module::before,.speech_module::after{content:"";position:absolute;pointer-events:none;clip-path:polygon(0 0,100% 0,0 100%)}
+.speech_module::before{left:10px;bottom:-28px;width:43px;height:30px;background:#28243f}
+.speech_module::after{left:14px;bottom:-20px;width:32px;height:24px;background:#fbf5ef}
+.name_module{position:absolute;left:5%;top:-24px;padding:6px 18px;min-width:clamp(92px,calc(var(--u)*9),142px);text-align:center;color:#fff;background:#292743;border:2px solid #e8e3f6;border-radius:18px;box-shadow:0 0 0 2px #28243f;font-size:clamp(16px,calc(var(--u)*1.6),25px);line-height:1.3;font-weight:800}
 #dialogue_title{font-size:clamp(16px,calc(var(--u)*1.4),22px);line-height:1.35;color:#514867;margin-bottom:10px}
 .home #dialogue_title:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #dialogue{font-size:clamp(17px,calc(var(--u)*1.65),26px);font-weight:650;line-height:1.5;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
@@ -116,7 +120,7 @@ img{display:block;max-width:100%}
   .game_shell:not(.classic_mode) #main{flex:1;min-height:0}
   #game{display:grid;grid-template-rows:minmax(0,1fr) auto auto;padding:6px 12px;gap:8px}
   .conversation_module{position:relative;inset:auto;width:min(100%,620px);margin:0 auto;padding:14px 10px;max-height:100%}
-  .speech_module{width:100%;padding:28px 25px 38px;min-height:125px}
+  .speech_module{width:100%;padding:28px 25px 24px;min-height:125px}
   #choice_area,#related{width:100%;margin:0}
   .choice{min-height:44px;padding:8px 15px}
   .choice::before,.choice::after{display:none!important}
@@ -132,7 +136,7 @@ img{display:block;max-width:100%}
   .nav_link{width:59px;height:48px}
   #game{padding:4px 8px;gap:5px}
   .conversation_module{padding:14px 7px 9px}
-  .speech_module{padding:26px 22px 38px}
+  .speech_module{padding:28px 22px 24px}
   #dialogue,.home #dialogue{font-size:18px}
   .choice{font-size:16px;padding:8px 12px}
   .input_module{min-height:60px;grid-template-columns:minmax(0,1fr) 49px;gap:6px;padding:7px 10px}
@@ -154,6 +158,8 @@ img{display:block;max-width:100%}
 @media(forced-colors:active){
   .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,.utility_module button,.utility_module a,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
   .nav_link[aria-current]{border:3px solid Highlight}
+  .speech_module::before,.speech_module::after{display:none}
+  .name_module{box-shadow:none}
   .choice:focus-visible,#results a:focus-visible,#question:focus-visible,.send_module:focus-visible{outline:3px solid Highlight;outline-offset:2px;box-shadow:none}
   .send_module img{display:none}
   .send_module .sr_only{position:static;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}

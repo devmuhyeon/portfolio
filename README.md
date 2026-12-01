@@ -13,3 +13,6 @@ Game screen: width 100%, height 100dvh; dialogue scrolls internally. Very short 
 
 ## V7 — Native choice and question controls
 Choice links/buttons, related results, question frame, input and send button are styled in CSS; only their icons are SVG. The six obsolete UI frame SVGs are removed. Dialogue bubble, profile and top navigation retain their existing art. No dialogue/search event changes.
+
+## V8 — Native dialogue bubble
+The speech bubble, tail and nameplate are rendered in CSS. Dialogue text remains real HTML with natural line wrapping and content-driven height. The two unused SVG skins are removed. Top profile, navigation, data and jQuery interaction logic are unchanged.
