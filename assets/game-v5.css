@@ -1,4 +1,4 @@
-/* V5: independent V3 source-art composition. No legacy CSS imported. */
+/* V6: updated room/character art and independent native SVG UI assets. */
 :root {
   font: 16px/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif;
   color:#25233f; color-scheme:light;
@@ -22,7 +22,7 @@ img{display:block;max-width:100%}
 .game_shell{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;background:#9186a2;overflow:hidden;--u:min(1vw,1.5vh)}
 .scene_layers{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .scene_room{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
-.character{position:absolute;left:15.3%;bottom:22%;height:41.5%;width:auto;max-width:23%;object-fit:contain}
+.character{position:absolute;left:15.3%;bottom:21.4%;height:41.5%;width:auto;max-width:23%;object-fit:contain}
 .scene_books{position:absolute;left:.2%;bottom:4%;width:10%}
 .scene_cat{position:absolute;right:.4%;bottom:5%;width:14%}
 

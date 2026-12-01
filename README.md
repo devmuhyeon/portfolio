@@ -1,11 +1,11 @@
-# Interactive Portfolio — V5
+# Interactive Portfolio — V6
 
-V3 image assets are the only visual source of the interactive mode. The previous style.css and layout.css have been removed, not overridden.
+Updated standalone room and character art, with native SVG UI frames and navigation/choice icons. The previous style.css and layout.css remain removed.
 
 - index.html: newly composed game and conventional resume markup
 - assets/game-v5.css: independent layout, module skins and responsive rules
 - assets/asset-map.js: switch PNG paths to SVG when replacement art is available
-- assets/art/: original V3 image files (unchanged)
+- assets/art/: new 1536×1024 room and 815×1672 character PNGs; vector UI and icon assets; remaining unused or decorative original art
 - assets/app.js: jQuery dialogue, search, navigation and focus management
 - data/portfolio.js: public career data
 

@@ -19,8 +19,8 @@
   },
   "character-original-wave": {
     "path": "assets/art/character/original-wave.png",
-    "width": 222,
-    "height": 424,
+    "width": 815,
+    "height": 1672,
     "format": "png"
   },
   "character-portrait-neutral": {
@@ -60,93 +60,93 @@
     "format": "png"
   },
   "icons-about": {
-    "path": "assets/art/icons/about.png",
-    "width": 39,
-    "height": 42,
-    "format": "png"
+    "path": "assets/art/icons/about.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-career": {
-    "path": "assets/art/icons/career.png",
-    "width": 46,
-    "height": 41,
-    "format": "png"
+    "path": "assets/art/icons/career.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-choice-about": {
-    "path": "assets/art/icons/choice-about.png",
-    "width": 37,
-    "height": 35,
-    "format": "png"
+    "path": "assets/art/icons/choice-about.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-choice-career": {
-    "path": "assets/art/icons/choice-career.png",
-    "width": 37,
-    "height": 35,
-    "format": "png"
+    "path": "assets/art/icons/choice-career.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-choice-chat": {
-    "path": "assets/art/icons/choice-chat.png",
-    "width": 39,
-    "height": 37,
-    "format": "png"
+    "path": "assets/art/icons/choice-chat.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-choice-education": {
-    "path": "assets/art/icons/choice-education.png",
-    "width": 39,
-    "height": 37,
-    "format": "png"
+    "path": "assets/art/icons/choice-education.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-choice-projects": {
-    "path": "assets/art/icons/choice-projects.png",
-    "width": 37,
-    "height": 37,
-    "format": "png"
+    "path": "assets/art/icons/choice-projects.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-choice-skills": {
-    "path": "assets/art/icons/choice-skills.png",
-    "width": 40,
-    "height": 36,
-    "format": "png"
+    "path": "assets/art/icons/choice-skills.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-contact": {
-    "path": "assets/art/icons/contact.png",
-    "width": 45,
-    "height": 40,
-    "format": "png"
+    "path": "assets/art/icons/contact.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-home": {
-    "path": "assets/art/icons/home.png",
-    "width": 41,
-    "height": 45,
-    "format": "png"
+    "path": "assets/art/icons/home.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-input-chat": {
-    "path": "assets/art/icons/input-chat.png",
-    "width": 51,
+    "path": "assets/art/icons/input-chat.svg",
+    "width": 44,
     "height": 44,
-    "format": "png"
+    "format": "svg"
   },
   "icons-projects": {
-    "path": "assets/art/icons/projects.png",
-    "width": 46,
-    "height": 42,
-    "format": "png"
+    "path": "assets/art/icons/projects.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-send": {
-    "path": "assets/art/icons/send.png",
-    "width": 40,
-    "height": 38,
-    "format": "png"
+    "path": "assets/art/icons/send.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "icons-skills": {
-    "path": "assets/art/icons/skills.png",
-    "width": 54,
-    "height": 40,
-    "format": "png"
+    "path": "assets/art/icons/skills.svg",
+    "width": 44,
+    "height": 44,
+    "format": "svg"
   },
   "room-background": {
     "path": "assets/art/room/background-stage.png",
-    "width": 725,
-    "height": 483,
+    "width": 1536,
+    "height": 1024,
     "format": "png"
   },
   "room-books": {
@@ -222,75 +222,75 @@
     "format": "png"
   },
   "ui-choice-active": {
-    "path": "assets/art/ui/choice-active.png",
+    "path": "assets/art/ui/choice-active.svg",
     "width": 398,
     "height": 47,
-    "format": "png"
+    "format": "svg"
   },
   "ui-choice-default": {
-    "path": "assets/art/ui/choice-default.png",
+    "path": "assets/art/ui/choice-default.svg",
     "width": 398,
     "height": 47,
-    "format": "png"
+    "format": "svg"
   },
   "ui-dialogue": {
-    "path": "assets/art/ui/dialogue.png",
+    "path": "assets/art/ui/dialogue.svg",
     "width": 500,
     "height": 229,
-    "format": "png"
+    "format": "svg"
   },
   "ui-header": {
-    "path": "assets/art/ui/header.png",
+    "path": "assets/art/ui/header.svg",
     "width": 453,
     "height": 91,
-    "format": "png"
+    "format": "svg"
   },
   "ui-input-bar": {
-    "path": "assets/art/ui/input-bar.png",
+    "path": "assets/art/ui/input-bar.svg",
     "width": 1077,
     "height": 84,
-    "format": "png"
+    "format": "svg"
   },
   "ui-input-field": {
-    "path": "assets/art/ui/input-field.png",
+    "path": "assets/art/ui/input-field.svg",
     "width": 859,
     "height": 55,
-    "format": "png"
+    "format": "svg"
   },
   "ui-nameplate": {
-    "path": "assets/art/ui/nameplate.png",
+    "path": "assets/art/ui/nameplate.svg",
     "width": 132,
     "height": 48,
-    "format": "png"
+    "format": "svg"
   },
   "ui-nav-active": {
-    "path": "assets/art/ui/nav-active.png",
+    "path": "assets/art/ui/nav-active.svg",
     "width": 112,
     "height": 86,
-    "format": "png"
+    "format": "svg"
   },
   "ui-nav-default": {
-    "path": "assets/art/ui/nav-default.png",
+    "path": "assets/art/ui/nav-default.svg",
     "width": 112,
     "height": 86,
-    "format": "png"
+    "format": "svg"
   },
   "ui-send-button": {
-    "path": "assets/art/ui/send-button.png",
+    "path": "assets/art/ui/send-button.svg",
     "width": 77,
     "height": 58,
-    "format": "png"
+    "format": "svg"
   },
   "room-background-source": {
     "path": "assets/art/room/background.png",
-    "width": 725,
-    "height": 409,
+    "width": 1536,
+    "height": 1024,
     "format": "png"
   },
   "ui-input-frame": {
-    "path": "assets/art/ui/input-frame.png",
+    "path": "assets/art/ui/input-frame.svg",
     "width": 1077,
     "height": 84,
-    "format": "png"
+    "format": "svg"
   }
 }
