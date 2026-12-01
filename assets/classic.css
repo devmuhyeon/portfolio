@@ -10,7 +10,7 @@
 #classic .resume_nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;font-weight:650}
 #classic .resume_nav a:hover{text-decoration:underline}
 #classic .resume_switch{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 15px;border:1px solid #303b31;border-radius:5px;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
-#classic .resume_switch img{width:20px;height:20px}
+#classic .resume_switch .tf_icon{width:20px;height:20px}
 #classic .resume_switch:hover{background:#e6ebe3}
 #classic .resume_hero{padding-block:clamp(56px,9vw,136px) clamp(48px,7vw,96px)}
 #classic .resume_eyebrow{font-size:13px;font-weight:750;letter-spacing:.12em;color:var(--resume_accent);margin:0 0 20px}
@@ -99,3 +99,6 @@
 #classic .resume_project_visual,#classic .resume_lab_grid article,#classic .resume_cta,#classic .resume_tag{border:1px solid CanvasText}
 #classic :where(a,summary,[tabindex]):focus-visible{outline:3px solid Highlight;box-shadow:none}
 }
+
+.resume_switch .tf_icon{font-size:1.5rem;line-height:1.2}
+.resume_footer_bottom small a{color:inherit;text-decoration:underline;text-underline-offset:2px}

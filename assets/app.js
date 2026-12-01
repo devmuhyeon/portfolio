@@ -15,7 +15,8 @@
     function link(id,label){return jq('<a>').attr({href:hashFor(id),'data-node':id}).text(label||byId[id].title);}
     function asset(key){return window.PortfolioAssets[key]||'';}
     function initAssets(){jq.each(window.PortfolioAssets,function(key,path){if(key.indexOf('ui-')===0)jq('html').css('--asset-'+key,'url("'+new URL(path,document.baseURI).href+'")');});jq('[data-asset]').each(function(){jq(this).attr('src',asset(jq(this).attr('data-asset')));});}
-    function icon(name){return jq('<img>').attr({src:asset('icons-'+name),alt:''});}
+    var emojiIcons={home:'🏠',about:'👋',career:'💼',projects:'📁',skills:'💻',contact:'✉️',classic:'🔄','choice-about':'👋','choice-career':'💼','choice-projects':'📁','choice-skills':'💻','choice-contact':'✉️','choice-education':'🎓','choice-chat':'💬'};
+    function icon(name){return jq('<span>').addClass('tossface tf_icon').attr('aria-hidden','true').text(emojiIcons[name]||'💬');}
     function setStatus(t){jq('#status').text(t);}
     function focusHeading(){jq('#dialogue_title').trigger('focus');}
     function setPrompt(text){

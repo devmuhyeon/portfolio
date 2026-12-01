@@ -6,12 +6,13 @@
   <title>김무현 | Interactive Portfolio</title>
   <meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="assets/game-v9.css?v=33">
-  <link rel="stylesheet" href="assets/classic.css?v=23">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/toss/tossface/dist/tossface.css">
+  <link rel="stylesheet" href="assets/game-v9.css?v=34">
+  <link rel="stylesheet" href="assets/classic.css?v=24">
   <script defer src="assets/vendor/jquery-3.6.1.min.js"></script>
   <script defer src="assets/asset-map.js?v=22"></script>
   <script defer src="data/portfolio.js?v=25"></script>
-  <script defer src="assets/app.js?v=27"></script>
+  <script defer src="assets/app.js?v=28"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -23,12 +24,13 @@
   </div>
   <header class="game_header">
     <a class="profile_module" href="#/home">
-      <img data-asset="icons-about" alt="">
+      <span class="tossface tf_icon" aria-hidden="true">👋</span>
       <span class="profile_text"><strong>김무현의 포트폴리오</strong><small>Web Publisher</small></span>
     </a>
     <div class="header_actions">
       <nav id="main_nav" aria-label="주요 메뉴" hidden><ul id="nav_list"></ul></nav>
     </div>
+    <p class="tf_credit">아이콘: <a href="https://toss.im/tossface/copyright">토스팀 제공 토스페이스</a></p>
   </header>
   <main id="main" tabindex="-1">
     <section id="game" aria-label="대화형 포트폴리오" hidden>
@@ -52,10 +54,10 @@
         </section>
       </div>
       <form id="ask" class="input_module">
-        <img class="input_icon" data-asset="icons-input-chat" alt="">
+        <span class="input_icon tossface tf_icon" aria-hidden="true">💬</span>
         <label for="question" class="sr_only">직접 질문하기</label>
         <input type="search" id="question" required maxlength="200" placeholder="궁금한 점을 자유롭게 물어보세요! (예: 주요 프로젝트는?)" aria-describedby="search_hint">
-        <button type="submit" class="send_module"><img data-asset="icons-send" alt=""><span class="sr_only">질문 전송</span></button>
+        <button type="submit" class="send_module"><span class="tossface tf_icon" aria-hidden="true">📨</span><span class="sr_only">질문 전송</span></button>
         <p class="sr_only" id="search_hint">등록된 공개 경력 정보에서 검색합니다. 생성형 AI는 연결되어 있지 않습니다.</p>
       </form>
       <p id="status" class="sr_only" role="status" aria-atomic="true"></p>
@@ -67,7 +69,7 @@
           <nav aria-label="일반모드 주요 메뉴"><ul class="resume_nav">
             <li><a href="#classic_about" data-resume-scroll>About</a></li><li><a href="#classic_work" data-resume-scroll>Work</a></li><li><a href="#classic_skills" data-resume-scroll>Skills</a></li><li><a href="#classic_journey" data-resume-scroll>Journey</a></li><li><a href="#classic_contact" data-resume-scroll>Contact</a></li>
           </ul></nav>
-          <a href="#/home" id="game_link" class="resume_switch" hidden><img data-asset="icons-classic" alt="">대화형</a>
+          <a href="#/home" id="game_link" class="resume_switch" hidden><span class="tossface tf_icon" aria-hidden="true">🔄</span>대화형</a>
         </div>
       </header>
       <div id="classic_top" class="resume_wrap resume_hero" tabindex="-1">
@@ -109,7 +111,7 @@
           <ol class="resume_timeline"><li><p>2025.06 — 시작</p><div><h3>플레이스씨앤디</h3><p>대리 · 웹퍼블리셔</p><p>고용정보망 통합 유지관리 및 운영지원사업 / 고용24</p></div></li><li><p>2022.09 — 2025.03</p><div><h3>소프트상상</h3><p>개발사업부 · 웹디자인 및 퍼블리싱</p><p>기업·공공기관 웹사이트 구축 및 운영, 웹 카탈로그</p></div></li><li><p>2020.03 — 2021.10</p><div><h3>모태안여성병원</h3><p>총무 및 수술실 업무 (웹 분야 이전 경력)</p></div></li><li><p>2014.03 — 2020.02</p><div><h3>대전대학교 의료경영학과</h3><p>Adobe Certified Associate Photoshop 및 Premiere Pro · 2019 대청호 콘텐츠 공모전 금상</p></div></li></ol>
         </section>
       </div>
-      <footer id="classic_contact" class="resume_footer" tabindex="-1" aria-labelledby="resume_contact_title"><div class="resume_wrap"><p class="resume_eyebrow">05 / CONTACT</p><h2 id="resume_contact_title">Let's talk<span>.</span></h2><p>채용 및 프로젝트 관련 문의는 공개 GitHub 프로필을 이용해 주세요.</p><a class="resume_cta" href="https://github.com/devmuhyeon">GitHub <span aria-hidden="true">↗</span></a><div class="resume_footer_bottom"><small>© 2026 Kim Muhyeon Portfolio</small><a href="#classic_top" data-resume-scroll>맨 위로 <span aria-hidden="true">↑</span></a></div></div></footer>
+      <footer id="classic_contact" class="resume_footer" tabindex="-1" aria-labelledby="resume_contact_title"><div class="resume_wrap"><p class="resume_eyebrow">05 / CONTACT</p><h2 id="resume_contact_title">Let's talk<span>.</span></h2><p>채용 및 프로젝트 관련 문의는 공개 GitHub 프로필을 이용해 주세요.</p><a class="resume_cta" href="https://github.com/devmuhyeon">GitHub <span aria-hidden="true">↗</span></a><div class="resume_footer_bottom"><small>© 2026 Kim Muhyeon Portfolio · <a href="https://toss.im/tossface/copyright">토스팀 제공 토스페이스 사용</a></small><a href="#classic_top" data-resume-scroll>맨 위로 <span aria-hidden="true">↑</span></a></div></div></footer>
     </section>
   </main>
 </div>
