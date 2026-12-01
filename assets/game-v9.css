@@ -45,7 +45,15 @@ img{display:block;max-width:100%}
 /* Dialogue: independently positioned, with internal overflow for long records. */
 .conversation_module{position:absolute;top:17%;bottom:18.5%;left:27.9%;width:40.8%;padding:12px 14px 12px 12px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;scrollbar-width:thin;scrollbar-color:#655d80 #e8e1ef}
 .conversation_module:focus-visible{outline-offset:-4px}
-.speech_module{display:flow-root;position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:0;max-height:none;margin:0 0 16px;padding:clamp(16px,calc(var(--u)*1.8),28px);border:3px solid #28243f;border-radius:20px;background-color:#fbf5ef;background-image:none;box-shadow:0 2px 0 #28243f;overflow:visible;overflow-wrap:anywhere}
+.speech_module{display:flow-root;position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:0;max-height:none;margin:0 0 32px;padding:clamp(16px,calc(var(--u)*1.8),28px);border:3px solid #28243f;border-radius:20px;background-color:#fbf5ef;background-image:none;box-shadow:0 2px 0 #28243f;overflow:visible;overflow-wrap:anywhere}
+/* CSS-only speech tail. Keep its space outside the natural-height panel. */
+.speech_module::before,.speech_module::after{content:"";position:absolute;pointer-events:none;clip-path:polygon(0 0,100% 0,0 100%)}
+.speech_module::before{left:20px;bottom:-24px;width:38px;height:27px;background:#28243f}
+.speech_module::after{left:23px;bottom:-16px;width:29px;height:20px;background:#fbf5ef}
+@media(forced-colors:active){
+  .speech_module::before{forced-color-adjust:none;background:CanvasText}
+  .speech_module::after{forced-color-adjust:none;background:Canvas}
+}
 .name_module{display:table;position:static;max-width:100%;min-width:0;margin:0 0 12px;padding:5px 18px;background-color:#292743;background-image:none;color:#fff;border:2px solid #e8e3f6;border-radius:18px;box-shadow:0 0 0 2px #28243f;font-size:clamp(16px,calc(var(--u)*1.6),25px);line-height:1.3;font-weight:800;overflow-wrap:anywhere}
 #dialogue_title{font-size:clamp(16px,calc(var(--u)*1.4),22px);line-height:1.35;color:#514867;margin-bottom:10px}
 .home #dialogue_title:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
