@@ -68,7 +68,7 @@ img{display:block;max-width:100%}
 .home #dialogue_title:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 #dialogue{font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;word-break:normal;overflow-wrap:anywhere;min-width:0;max-width:100%;height:auto}
 .home #dialogue{font-size:1.125rem;line-height:1.45}
-#dialogue p{max-width:100%;overflow-wrap:anywhere;white-space:pre-line}
+#dialogue p{font-weight:500;max-width:100%;overflow-wrap:anywhere;white-space:pre-line}
 #dialogue p+p{margin-top:.6em}
 #detail{border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:1.125rem;color:#4d455f;white-space:pre-line;overflow-wrap:anywhere;word-break:normal}
 #extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
@@ -252,3 +252,5 @@ img{display:block;max-width:100%}
   .conversation_module{grid-column:3/5;justify-self:start;width:calc(100% + 24px);max-width:none;min-width:0}
   .input_module{grid-column:2/5;width:100%}
 }
+
+.history_dialogue p{font-weight:500}
