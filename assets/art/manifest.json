@@ -155,12 +155,6 @@
     "height": 90,
     "format": "png"
   },
-  "room-cat": {
-    "path": "assets/art/room/cat.png",
-    "width": 136,
-    "height": 113,
-    "format": "png"
-  },
   "room-desk": {
     "path": "assets/art/room/desk.png",
     "width": 261,

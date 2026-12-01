@@ -26,7 +26,6 @@ window.PortfolioAssets = {
   "icons-skills": "assets/art/icons/skills.svg",
   "room-background": "assets/art/room/background-stage.png",
   "room-books": "assets/art/room/books.png",
-  "room-cat": "assets/art/room/cat.png",
   "room-desk": "assets/art/room/desk.png",
   "room-door": "assets/art/room/door.png",
   "room-exclamation": "assets/art/room/exclamation.png",
