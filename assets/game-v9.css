@@ -74,7 +74,7 @@ img{display:block;max-width:100%}
 .return_module{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:16px 0 0;max-width:100%}
 .return_actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-left:auto;min-width:0;max-width:100%}
 .dialogue_tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px;flex:1 1 180px;min-width:0;max-width:100%;padding:0;margin:0;list-style:none}
-.dialogue_tags li{max-width:100%;min-width:0;padding:4px 8px;border-radius:6px;background:#e5dff0;color:#514867;font-size:.875rem;font-weight:500;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.dialogue_tags li{max-width:100%;min-width:0;padding:4px 8px;border-radius:6px;background:#fff;color:#514867;font-size:.875rem;font-weight:500;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .history_speech .dialogue_tags{margin-top:16px}
 @media(max-width:650px){.return_module{flex-direction:column;align-items:stretch}.dialogue_tags{flex:0 1 auto;width:100%}.return_actions{align-self:flex-end}}
 @media(forced-colors:active){.dialogue_tags li{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
