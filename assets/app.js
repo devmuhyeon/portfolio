@@ -50,7 +50,8 @@
     function stopIntro(){clearTimeout(introTimer);jq('.game_shell').removeClass('intro');}
     function setMotion(value){reduced=value;jq('html').toggleClass('reduce',value);if(value)stopIntro();try{localStorage.setItem('portfolioReduce',value?'1':'0');}catch(e){}}
     function go(id,restore){pendingFocus=restore||null;var h=id==='classic'?'#/classic':hashFor(id);if(location.hash===h){render(id,true);}else{location.hash=h;}}
-    function showChoice(id,label){label=label||byId[id].choice||byId[id].title;var a=link(id,label).addClass('choice');jq('#choices').append(jq('<li>').append(a));}
+    function dialogueIcon(name){return jq('<svg xmlns="http://www.w3.org/2000/svg" class="portfolio_icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#portfolio_icon_'+name+'"></use></svg>');}
+    function showChoice(id,label){label=label||byId[id].choice||byId[id].title;var a=link(id,label).addClass('choice');if(trail(id).length===2)a.prepend(dialogueIcon(id));jq('#choices').append(jq('<li>').append(a));}
     function render(id,move){
       var old=current;stopIntro(false);
       if(id==='classic'){if(current!=='classic'&&hasTurn)lastGame={id:current,scroll:jq('#dialogue_area').scrollTop()};pendingPrompt='';current=id;jq('.game_shell').addClass('classic_mode');jq('#game').prop('hidden',true);jq('#classic').prop('hidden',false).scrollTop(0);jq('#nav_list a').removeAttr('aria-current');if(move)jq('#classic_title').trigger('focus');pendingFocus=null;return;}
@@ -71,11 +72,11 @@
 
       jq('#choices').empty();
       if(welcome){
-        jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'start_dialogue'}).addClass('choice').text('대화형 포트폴리오 시작하기 (현재 방식)')));
-        jq('#choices').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('choice').text('기본형 포트폴리오로 전환하기')));
+        jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'start_dialogue'}).addClass('choice').append(dialogueIcon('chat'),document.createTextNode('대화형 포트폴리오 시작하기 (현재 방식)'))));
+        jq('#choices').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('choice').append(dialogueIcon('classic'),document.createTextNode('기본형 포트폴리오로 전환하기'))));
       }else if(id==='home'){
         showChoice('about');showChoice('career');showChoice('projects');showChoice('skills');showChoice('contact');
-        jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'ask_shortcut'}).addClass('choice').text('직접 질문하고 싶어요!')));
+        jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'ask_shortcut'}).addClass('choice').append(dialogueIcon('chat'),document.createTextNode('직접 질문하고 싶어요!'))));
       }else{
         var options=(kids[id]&&kids[id].length)?kids[id]:(kids[n.parent]||[]);
         jq.each(options,function(_,k){if(k!==id)showChoice(k,byId[k].choice||byId[k].title);});

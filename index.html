@@ -6,15 +6,25 @@
   <title>김무현 | Interactive Portfolio</title>
   <meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="assets/game-v9.css?v=60">
+  <link rel="stylesheet" href="assets/game-v9.css?v=61">
   <link rel="stylesheet" href="assets/classic.css?v=26">
   <script defer src="assets/vendor/jquery-3.6.1.min.js"></script>
   <script defer src="assets/asset-map.js?v=23"></script>
   <script defer src="data/portfolio.js?v=27"></script>
-  <script defer src="assets/app.js?v=38"></script>
+  <script defer src="assets/app.js?v=39"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
+<svg class="portfolio_icon_sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="portfolio_icon_about" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></symbol>
+  <symbol id="portfolio_icon_career" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 13l9 3 9-3M10 13h4v4h-4z"/></symbol>
+  <symbol id="portfolio_icon_projects" viewBox="0 0 24 24"><path d="M3 6h7l2 3h9v11H3zM3 9h9"/></symbol>
+  <symbol id="portfolio_icon_skills" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 21h22M9 8l-3 3 3 3m6-6 3 3-3 3"/></symbol>
+  <symbol id="portfolio_icon_contact" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="portfolio_icon_chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></symbol>
+  <symbol id="portfolio_icon_classic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h6"/></symbol>
+  <symbol id="portfolio_icon_send" viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 4-9-4-9Zm4 9h14"/></symbol>
+</svg>
 <div class="game_shell classic_mode">
   <div class="scene_layers" aria-hidden="true">
     <img class="scene_room" data-asset="room-background" alt="">
@@ -52,8 +62,9 @@
       </div>
       <form id="ask" class="input_module">
         <label for="question" class="sr_only">직접 질문하기</label>
+        <svg class="portfolio_icon input_icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#portfolio_icon_chat"></use></svg>
         <input type="search" id="question" required maxlength="200" placeholder="궁금한 점을 자유롭게 물어보세요! (예: 주요 프로젝트는?)" aria-describedby="search_hint">
-        <button type="submit" class="send_module"><span><span class="sr_only">질문 </span>전송</span></button>
+        <button type="submit" class="send_module"><svg class="portfolio_icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#portfolio_icon_send"></use></svg><span><span class="sr_only">질문 </span>전송</span></button>
         <p class="sr_only" id="search_hint">등록된 공개 경력 정보에서 검색합니다. 생성형 AI는 연결되어 있지 않습니다.</p>
       </form>
       <p id="status" class="sr_only" role="status" aria-atomic="true"></p>
