@@ -19,6 +19,8 @@
     function icon(name){return jq('<span>').addClass('tossface tf_icon').attr('aria-hidden','true').text(emojiIcons[name]||'💬');}
     function setStatus(t){jq('#status').text(t);}
     function focusHeading(){jq('#dialogue_title').trigger('focus');}
+    function setTags(labels){var list=jq('#dialogue_tags').empty();jq.each(labels,function(_,label){list.append(jq('<li>').append(jq('<span>').attr('aria-hidden','true').text('#'),document.createTextNode(label)));});list.prop('hidden',!labels.length);}
+    function topicLabels(id){return jq.map(trail(id).slice(1),function(k){return byId[k].title;});}
     function setPrompt(text){
       jq('#prompt_text').text(text||'');jq('#current_prompt').prop('hidden',!text);
     }
@@ -29,7 +31,7 @@
       if(question)item.append(jq('<div>').addClass('conversation_prompt').append(jq('<span>').addClass('prompt_speaker').text('나'),jq('<p>').text(question)));
       var bubble=jq('<div>').addClass('speech_module history_speech');
       bubble.append(jq('<div>').addClass('name_module').text('김무현'));
-      bubble.append(jq('<p>').addClass('history_title').text(jq('#dialogue_title').text()));
+      bubble.append(jq('<p>').addClass('sr_only').text(jq('#dialogue_title').text()));
       var body=jq('<div>').addClass('history_dialogue');
       // Retain paragraph breaks and original text without duplicating active controls.
       if(jq('#dialogue p').length){jq('#dialogue p').each(function(){body.append(jq('<p>').text(jq(this).text()));});}
@@ -38,6 +40,7 @@
       if(!jq('#detail').prop('hidden'))bubble.append(jq('<p>').addClass('history_detail').text(jq('#detail').text()));
       jq('#extra a').each(function(){var label=jq(this).text(),href=jq(this).attr('href');if(/^https?:\/\//i.test(href||'')){bubble.append(jq('<p>').addClass('history_extra').append(jq('<a>').attr('href',href).text(label)));}else if(label){bubble.append(jq('<p>').addClass('history_extra').text(label));}});
 
+      if(!jq('#dialogue_tags').prop('hidden')&&jq('#dialogue_tags li').length){bubble.append(jq('#dialogue_tags').clone().removeAttr('id'));}
       item.append(bubble);jq('#conversation_history').append(item).prop('hidden',false);
     }
     function scrollLatest(){
@@ -62,9 +65,7 @@
       jq('#related').prop('hidden',true);jq('#results').empty();jq('#extra').empty();
       current=id;var p=trail(id);hasTurn=!welcome;jq('#contact_credit').prop('hidden',p[1]!=='contact');jq('#game').toggleClass('welcome',welcome);jq('#ask').prop('hidden',welcome);
       jq('.game_shell').removeClass('classic_mode');jq('#classic').prop('hidden',true);jq('#game').prop('hidden',false).toggleClass('home',id==='home');jq('#nav_list a').removeAttr('aria-current').filter(function(){return jq(this).attr('data-node')===(p[1]||'home');}).attr('aria-current','true');
-      var title=jq('#dialogue_title').empty();
-      if(id==='home'){title.text('첫 만남');}
-      else{jq.each(p.slice(1),function(i,k){if(i)title.append(jq('<span>').addClass('title_separator').text(' / '));if(k===id)title.append(jq('<span>').addClass('title_current').text(byId[k].title));else title.append(link(k));});}
+      var labels=topicLabels(id);jq('#dialogue_title').text(labels.length?labels.join(' / '):'첫 만남');setTags(labels);
       jq('#dialogue').empty();jq.each((welcome?'안녕하세요.\n\n웹퍼블리셔 김무현입니다.\n\n제 포트폴리오는 대화형과 기본형, 두 가지 방식으로 구성되어 있습니다.\n\n원하시는 방식으로 저의 이야기와 경험을 살펴보실 수 있으며, 열람 중에도 우측 상단의 전환 버튼을 통해 자유롭게 방식을 변경하실 수 있습니다.':n.dialogue).split('\n\n'),function(_,part){jq('#dialogue').append(jq('<p>').text(part));});jq('#detail').text(n.detail).prop('hidden',!n.detail);
       if(n.url)jq('#extra').append(jq('<a>').attr('href',n.url).text(n.title+' 사이트 방문'));
       if(id==='resume')jq('#extra').append(jq('<a>').attr('href','#/classic').text('일반 이력서 열람'));
@@ -94,7 +95,7 @@
     function search(q){var query=normalize(q),compact=query.replace(/ /g,''),terms=query.split(' ').filter(function(t){return t.length>=2&&!/^(어떤|있나요|있습니까|알려주세요|무엇|무엇인가요|어떻게|해주세요|궁금해요|가능한가요|대해서|대한|경험이|있어요|하나요)$/.test(t);}),ranks=[];if(!query)return ranks;
       jq.each(data,function(_,n){if(n.id==='home')return;var score=0,title=normalize(n.title),keys=normalize(n.keywords),body=normalize(n.dialogue+' '+n.detail+' '+n.choice);jq.each(keys.split(' ').concat([title]),function(_,w){if(w.length>=2&&compact.indexOf(w.replace(/ /g,''))>=0)score+=w.length>=4?8:4;});jq.each(terms,function(_,w){var b=w.replace(/(에서는|인가요|인가|이란|은|는|이|가|을|를|의|도|에|요)$/,'');if(b.length<2)return;if(title.indexOf(b)>=0)score+=7;if(keys.indexOf(b)>=0)score+=4;if(body.indexOf(b)>=0)score+=2;});if(score>=4)ranks.push({n:n,s:score});});ranks.sort(function(a,b){return b.s-a.s;});return ranks.filter(function(r){return r.s>=Math.max(4,ranks[0].s*.35);}).slice(0,5);
     }
-    function answer(q){jq('#contact_credit').prop('hidden',true);started=true;jq('#game').removeClass('welcome');jq('#ask').prop('hidden',false);var hits=search(q),top=hits[0]&&hits[0].n;archiveTurn();setPrompt(q);hasTurn=true;pendingPrompt='';searching=true;stopIntro(false);jq('#game').removeClass('home');jq('#dialogue_title').text('질문: '+q);jq('#dialogue').text(top?top.dialogue:'아쉽지만 해당 질문에 대해 준비된 답변이 없습니다.\n\n이 포트폴리오는 AI가 실시간으로 답변을 생성하는 방식이 아닌, 제가 직접 준비한 자료를 바탕으로 답변을 제공하는 방식으로 구성되어 있습니다.\n\n다른 질문을 해주시거나, 제공된 선택지를 통해 저에 대해 조금 더 알아보시는 건 어떨까요?');jq('#detail').text(top?top.detail:'').prop('hidden',!top||!top.detail);jq('#extra').empty();jq('#choices').empty();if(!top){jq.each(['about','career','projects','skills','contact'],function(_,id){showChoice(id);});}jq('#choice_area').prop('hidden',!!top);jq('#related').prop('hidden',!hits.length);jq('#results').empty();jq.each(hits,function(_,r){jq('#results').append(jq('<li>').append(link(r.n.id).append(jq('<span>').text(r.n.dialogue))));});jq('#return_module,#back,#home_link').prop('hidden',false);setStatus(hits.length?hits.length+'개의 관련 정보가 검색되었습니다.':'검색 결과가 없습니다.');focusHeading();scrollLatest();}
+    function answer(q){jq('#contact_credit').prop('hidden',true);started=true;jq('#game').removeClass('welcome');jq('#ask').prop('hidden',false);var hits=search(q),top=hits[0]&&hits[0].n;archiveTurn();setPrompt(q);hasTurn=true;pendingPrompt='';searching=true;stopIntro(false);jq('#game').removeClass('home');jq('#dialogue_title').text('질문: '+q);setTags(top?topicLabels(top.id):['직접 질문']);jq('#dialogue').text(top?top.dialogue:'아쉽지만 해당 질문에 대해 준비된 답변이 없습니다.\n\n이 포트폴리오는 AI가 실시간으로 답변을 생성하는 방식이 아닌, 제가 직접 준비한 자료를 바탕으로 답변을 제공하는 방식으로 구성되어 있습니다.\n\n다른 질문을 해주시거나, 제공된 선택지를 통해 저에 대해 조금 더 알아보시는 건 어떨까요?');jq('#detail').text(top?top.detail:'').prop('hidden',!top||!top.detail);jq('#extra').empty();jq('#choices').empty();if(!top){jq.each(['about','career','projects','skills','contact'],function(_,id){showChoice(id);});}jq('#choice_area').prop('hidden',!!top);jq('#related').prop('hidden',!hits.length);jq('#results').empty();jq.each(hits,function(_,r){jq('#results').append(jq('<li>').append(link(r.n.id).append(jq('<span>').text(r.n.dialogue))));});jq('#return_module,#back,#home_link').prop('hidden',false);setStatus(hits.length?hits.length+'개의 관련 정보가 검색되었습니다.':'검색 결과가 없습니다.');focusHeading();scrollLatest();}
     function back(){if(searching){pendingPrompt='이전 대화';render(current,false);jq('#question').trigger('focus');}else if(byId[current]&&byId[current].parent){pendingPrompt='이전 대화';go(byId[current].parent,current);}}
     initAssets();initNav();var first=route()||'home';render(first,false);
     try{reduced=localStorage.getItem('portfolioReduce')==='1';}catch(e){}if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)reduced=true;setMotion(reduced);
