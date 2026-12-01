@@ -92,7 +92,6 @@ img{display:block;max-width:100%}
   .return_module button:focus-visible,.return_module a:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
 }
 
-.classic_heading a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border:0;background:var(--asset-ui-header) center/100% 100% no-repeat;color:white;text-decoration:none;font-size:14px;font-weight:700}
 #related_title{font-size:16px;color:white;background:var(--nav);padding:6px 10px;margin:8px 0;border-radius:5px}
 #results a{display:block;background:#efeff8;border:3px solid #28243f;border-radius:8px;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;padding:14px 18px;color:var(--ink);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
 #results a span{display:block;font-size:15px;font-weight:450;line-height:1.55;margin-top:5px}
@@ -108,7 +107,6 @@ img{display:block;max-width:100%}
 .send_module:hover{background:#3e50b6}
 .send_module:active{background:#3445a1;box-shadow:inset 0 0 0 2px #d8ddff}
 .header_actions{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:clamp(6px,1vw,14px);min-width:0;width:100%}
-#skip_intro{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;min-height:36px;padding:5px 12px;border:2px solid #211e39;border-radius:8px;background:#302b4b;color:#fff;font-weight:700;font-size:13px}
 
 /* Preserve visible focus even when hover/active shadows are applied. */
 .choice:focus-visible,#results a:focus-visible,#question:focus-visible,.send_module:focus-visible{outline:3px solid #005dcc;outline-offset:2px;box-shadow:0 0 0 5px #fff}
@@ -116,15 +114,6 @@ img{display:block;max-width:100%}
 /* Conventional resume is a separate view, not part of game styling. */
 .classic_mode{background:#f7f3ee;grid-template-rows:minmax(0,1fr)}
 .classic_mode .scene_layers,.classic_mode .game_header{display:none}
-#classic{height:100%;min-height:0;overflow:auto;padding:clamp(16px,4vw,48px);overscroll-behavior:contain;background:#f7f3ee}
-.classic_heading,#classic_content{max-width:960px;margin:auto}
-.classic_heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#classic h1{font-size:28px}
-#classic h2{font-size:22px;margin:18px 0 12px}
-#classic h3{font-size:18px;margin:14px 0 6px}
-#classic p{margin:6px 0}
-#classic article{padding:20px;margin:18px 0;border:1px solid #c8bfcd;border-radius:8px;background:#fff}
-#classic .record{border-top:1px solid #ded5df;padding:10px 0}
 .intro .character{animation:arrive .95s steps(8,end) both}
 @keyframes arrive{from{transform:translateX(-38%);opacity:0}to{transform:none;opacity:1}}
 .reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
@@ -176,7 +165,7 @@ img{display:block;max-width:100%}
   #game{min-height:280px}
 }
 @media(forced-colors:active){
-  .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,#skip_intro,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
+  .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
   .profile_module{box-shadow:none}
   .profile_module>img{background:#efeff8;border:2px solid CanvasText;forced-color-adjust:none}
   .profile_module:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
