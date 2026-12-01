@@ -83,7 +83,8 @@
       pendingFocus=null;
     }
     // Root choices intentionally use the original six-option layout.
-    function initNav(){jq.each(['home','about','career','projects','skills','contact'],function(_,id){jq('#nav_list').append(jq('<li>').append(link(id,rootLabels[id]).addClass('nav_link').prepend(icon(rootIcons[id]))));});jq('#nav_list').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('nav_link').append(icon('classic'),document.createTextNode('기본형'))));jq('#main_nav,#game_link').prop('hidden',false);}
+    function navIcon(name){return jq('<img>').attr({src:asset('icons-'+name),alt:''});}
+    function initNav(){jq.each(['home','about','career','projects','skills','contact'],function(_,id){jq('#nav_list').append(jq('<li>').append(link(id,rootLabels[id]).addClass('nav_link').prepend(navIcon(rootIcons[id]))));});jq('#nav_list').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('nav_link').append(navIcon('classic'),document.createTextNode('기본형'))));jq('#main_nav,#game_link').prop('hidden',false);}
 
     jq(document).on('click','[data-resume-scroll]',function(e){var target=jq(jq(this).attr('href'));if(!target.length)return;e.preventDefault();target.trigger('focus');target[0].scrollIntoView({block:'start',behavior:'auto'});});
     function normalize(s){return String(s||'').toLowerCase().replace(/[^0-9a-z가-힣.]+/g,' ').trim();}
