@@ -76,7 +76,10 @@
       }else if(id==='home'){
         showChoice('about');showChoice('career');showChoice('projects');showChoice('skills');showChoice('contact');
         jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'ask_shortcut'}).addClass('choice').append(icon('choice-chat'),document.createTextNode('직접 질문하고 싶어요!'))));
-      }else{jq.each(kids[id]||[],function(_,k){showChoice(k,byId[k].choice||byId[k].title);});}
+      }else{
+        var options=(kids[id]&&kids[id].length)?kids[id]:(kids[n.parent]||[]);
+        jq.each(options,function(_,k){if(k!==id)showChoice(k,byId[k].choice||byId[k].title);});
+      }
       jq('#choice_area').prop('hidden',!jq('#choices li').length);jq('#return_module,#back,#home_link').prop('hidden',id==='home');
       if(move){var restore=pendingFocus||(byId[old]&&byId[old].parent===id?old:null);var target=jq('#choices [data-node]').filter(function(){return jq(this).attr('data-node')===restore;});if(target.length){target.trigger('focus');setStatus(n.title+' 대화로 돌아왔습니다.');}else{focusHeading();scrollLatest();}}
       else{scrollLatest();}
