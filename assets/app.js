@@ -64,15 +64,14 @@
       var title=jq('#dialogue_title').empty();
       if(id==='home'){title.text('첫 만남');}
       else{jq.each(p.slice(1),function(i,k){if(i)title.append(jq('<span>').addClass('title_separator').text(' / '));if(k===id)title.append(jq('<span>').addClass('title_current').text(byId[k].title));else title.append(link(k));});}
-      jq('#dialogue').empty();jq.each((welcome?'안녕하세요.\n\n웹퍼블리셔 김무현입니다.\n\n제 포트폴리오는 대화형과 기본형, 두 가지 방식으로 구성되어 있습니다.\n\n원하시는 방식으로 저의 이야기와 경험을 살펴보실 수 있습니다.':n.dialogue).split('\n\n'),function(_,part){jq('#dialogue').append(jq('<p>').text(part));});jq('#detail').text(n.detail).prop('hidden',!n.detail);
+      jq('#dialogue').empty();jq.each((welcome?'안녕하세요.\n\n웹퍼블리셔 김무현입니다.\n\n제 포트폴리오는 대화형과 기본형, 두 가지 방식으로 구성되어 있습니다.\n\n원하시는 방식으로 저의 이야기와 경험을 살펴보실 수 있으며, 열람 중에도 우측 상단의 전환 버튼을 통해 자유롭게 방식을 변경하실 수 있습니다.':n.dialogue).split('\n\n'),function(_,part){jq('#dialogue').append(jq('<p>').text(part));});jq('#detail').text(n.detail).prop('hidden',!n.detail);
       if(n.url)jq('#extra').append(jq('<a>').attr('href',n.url).text(n.title+' 사이트 방문'));
       if(id==='resume')jq('#extra').append(jq('<a>').attr('href','#/classic').text('일반 이력서 열람'));
 
-      jq('#choices').empty();jq('#mode_hint').remove();
+      jq('#choices').empty();
       if(welcome){
         jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'start_dialogue'}).addClass('choice').append(icon('choice-chat'),document.createTextNode('대화형 포트폴리오 시작하기 (현재 방식)'))));
         jq('#choices').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('choice').append(icon('classic'),document.createTextNode('기본형 포트폴리오로 전환하기'))));
-        jq('#choice_area').append(jq('<p>').attr('id','mode_hint').text('열람 중에도 우측 상단의 전환 버튼을 통해 언제든지 열람 방식을 변경하실 수 있습니다.'));
       }else if(id==='home'){
         showChoice('about');showChoice('career');showChoice('projects');showChoice('skills');showChoice('contact');
         jq('#choices').append(jq('<li>').append(jq('<button>').attr({type:'button',id:'ask_shortcut'}).addClass('choice').append(icon('choice-chat'),document.createTextNode('직접 질문하고 싶어요!'))));
