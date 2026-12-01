@@ -45,7 +45,7 @@ img{display:block;max-width:100%}
 /* Dialogue: a dedicated grid column, with internal overflow for long records. */
 .conversation_module{grid-column:2;grid-row:1;justify-self:center;align-self:stretch;width:min(100%,720px);min-width:0;min-height:0;padding:12px 10px 14px 12px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;scrollbar-gutter:stable}
 .conversation_module:focus-visible{outline-offset:-4px}
-.speech_module{display:flow-root;position:relative;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:auto;min-height:0;max-height:none;margin:0 0 30px;padding:clamp(14px,calc(var(--u)*1.4),24px);border:3px solid #28243f;border-radius:20px;background-color:#fbf5ef;background-image:none;box-shadow:0 2px 0 #28243f;overflow:visible;overflow-wrap:anywhere}
+.speech_module{display:flow-root;position:relative;box-sizing:border-box;width:88%;max-width:100%;min-width:0;height:auto;min-height:0;max-height:none;margin:0 0 30px;padding:clamp(14px,calc(var(--u)*1.4),24px);border:3px solid #28243f;border-radius:20px;background-color:#fbf5ef;background-image:none;box-shadow:0 2px 0 #28243f;overflow:visible;overflow-wrap:anywhere}
 /* CSS-only speech tail. Keep its space outside the natural-height panel. */
 .speech_module::before,.speech_module::after{content:"";position:absolute;pointer-events:none;clip-path:polygon(0 0,100% 0,0 100%)}
 .speech_module::before{left:20px;bottom:-24px;width:38px;height:27px;background:#28243f}
@@ -229,14 +229,14 @@ img{display:block;max-width:100%}
 /* Conversation transcript: completed turns stay above the active exchange. */
 .conversation_history{list-style:none;margin:0;padding:0}
 .history_turn{min-width:0;display:flow-root}
-.conversation_prompt{word-break:keep-all;width:fit-content;min-width:60%;max-width:92%;margin:0 0 20px auto;padding:16px 20px;border:2px solid #28243f;border-radius:12px 12px 3px 12px;background:#e1dcf3;color:#25233f;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.125rem;line-height:1.5}
+.conversation_prompt{word-break:keep-all;width:88%;min-width:0;max-width:100%;margin:0 0 20px auto;padding:16px 20px;border:2px solid #28243f;border-radius:12px 12px 3px 12px;background:#e1dcf3;color:#25233f;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.125rem;line-height:1.5}
 
 #prompt_text,.conversation_prompt p{font-weight:500}
 .history_dialogue{word-break:keep-all;font-size:1.125rem;font-weight:500;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
 .history_dialogue p+p{margin-top:.6em}
 .history_detail{word-break:keep-all;border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:1.125rem;color:#4d455f;white-space:pre-line;overflow-wrap:anywhere}
 .history_extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
-@media(max-width:650px){.conversation_prompt{min-width:75%;padding:12px 14px}.history_dialogue{font-size:1.125rem}}
+@media(max-width:650px){.speech_module,.conversation_prompt{width:92%}.conversation_prompt{padding:12px 14px}.history_dialogue{font-size:1.125rem}}
 @media(forced-colors:active){.conversation_prompt{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.prompt_speaker,.history_detail{color:CanvasText}}
 
 /* Desktop: preserve right-aligned dialogue width and center vertically when content fits. */

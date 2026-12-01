@@ -29,7 +29,7 @@
     function archiveTurn(){
       if(!hasTurn)return;
       var item=jq('<li>').addClass('history_turn'), question=jq('#prompt_text').text();
-      if(question)item.append(jq('<div>').addClass('conversation_prompt').append(jq('<span>').addClass('prompt_speaker').text('사용자'),jq('<p>').text(question)));
+      if(question)item.append(jq('<div>').addClass('conversation_prompt').append(jq('<span>').addClass('prompt_speaker').text('방문자'),jq('<p>').text(question)));
       var bubble=jq('<div>').addClass('speech_module history_speech');
       bubble.append(jq('<div>').addClass('name_module').text('김무현'));
       bubble.append(jq('<p>').addClass('sr_only').text(jq('#dialogue_title').text()));
