@@ -76,7 +76,7 @@ img{display:block;max-width:100%}
 #extra input{min-height:44px;max-width:100%}
 #choice_area,#related{width:92%;margin:0 0 0 8%;min-width:0}
 #choices,#results{display:grid;gap:8px}
-.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.6),56px);padding:6px clamp(10px,1.3vw,20px);border:3px solid #28243f;background:#efeff8;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;color:var(--ink);text-align:left;text-decoration:none;font-size:1.125rem;font-weight:750;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
+.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.6),56px);padding:6px clamp(10px,1.3vw,20px);border:3px solid #28243f;background:#efeff8;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;color:var(--ink);text-align:left;text-decoration:none;font-size:1rem;font-weight:750;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
 .choice img{width:clamp(24px,calc(var(--u)*2.5),38px);height:clamp(24px,calc(var(--u)*2.5),38px);object-fit:contain;flex:none}
 .choice:hover,.choice:focus-visible,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
 .choice:hover::before,.choice:focus-visible::before,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::before{content:"";position:absolute;left:-25px;top:50%;width:22px;height:26px;transform:translateY(-50%);background:#28243f;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none}
@@ -145,7 +145,7 @@ img{display:block;max-width:100%}
   .conversation_module{padding:8px 8px 12px}
   .speech_module{padding:14px}
   #dialogue,.home #dialogue{font-size:1.125rem}
-  .choice{font-size:1.125rem;padding:8px 12px}
+  .choice{font-size:1rem;padding:8px 12px}
   .input_module{grid-template-columns:minmax(0,1fr) 49px;gap:6px;padding:7px 10px}
   .input_icon{display:none}
   #question{font-size:16px;padding:8px 10px}
