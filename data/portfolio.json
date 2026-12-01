@@ -1,0 +1,392 @@
+[
+  {
+    "id": "home",
+    "parent": "",
+    "title": "처음으로",
+    "dialogue": "안녕하세요.\n저는 퍼블리셔 김무현입니다.\n저에 대해 궁금하신가요?",
+    "detail": "",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "about",
+    "parent": "home",
+    "title": "자기소개",
+    "dialogue": "저는 디자인과 개발 사이에서 사용성, 접근성, 유지보수성을 고려하는 웹퍼블리셔입니다.",
+    "detail": "",
+    "choice": "자기소개를 부탁드려요.",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "profile",
+    "parent": "about",
+    "title": "프로필",
+    "dialogue": "웹에이전시에서 디자인과 퍼블리싱 업무를 시작했습니다. 현재 고용24의 PC·모바일 서비스 구축 및 운영 업무를 담당하고 있습니다.",
+    "detail": "2022년 9월부터 웹 분야 실무 시작. 2026년 12월 기준 관련 경력 약 4년.",
+    "choice": "",
+    "url": "",
+    "keywords": "경력 몇년 몇 년 연차 퍼블리셔 언제 시작"
+  },
+  {
+    "id": "values",
+    "parent": "about",
+    "title": "업무 철학",
+    "dialogue": "누구나 접근할 수 있고, 동료가 유지보수하기 쉬운 웹을 만드는 것을 중요하게 생각합니다.",
+    "detail": "시맨틱 마크업, 키보드 접근, 일관된 UI, 협업.",
+    "choice": "",
+    "url": "",
+    "keywords": "장점 강점 철학 협업 유지보수"
+  },
+  {
+    "id": "education",
+    "parent": "about",
+    "title": "학력 및 자격",
+    "dialogue": "대전대학교 의료경영학과 졸업. Adobe Certified Associate Photoshop 및 Premiere Pro 자격을 취득했습니다.",
+    "detail": "2014.03~2020.02 · ACA 2019.07",
+    "choice": "",
+    "url": "",
+    "keywords": "학교 학력 대학 자격증 aca"
+  },
+  {
+    "id": "career",
+    "parent": "home",
+    "title": "경력",
+    "dialogue": "웹디자인과 퍼블리싱을 거쳐 현재 공공서비스 운영 업무를 수행하고 있습니다. 어떤 회사의 경력이 궁금하신가요?",
+    "detail": "",
+    "choice": "어떤 경력을 가지고 있나요?",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "place",
+    "parent": "career",
+    "title": "플레이스씨앤디",
+    "dialogue": "고용정보망 통합 유지관리 및 운영지원사업에 참여하여 고용24의 PC·Mobile 적응형 화면을 구축하고 개선하고 있습니다.",
+    "detail": "2025.06~현재 · 대리 · 웹퍼블리셔. 신규 서비스 구축, 유지관리, 접근성 심사 대응.",
+    "choice": "",
+    "url": "",
+    "keywords": "현재 회사 재직 고용24 소속 직급 대리 운영 유지보수"
+  },
+  {
+    "id": "soft",
+    "parent": "career",
+    "title": "소프트상상",
+    "dialogue": "기업 및 공공기관의 웹사이트 신규 구축, 리뉴얼, 유지보수와 웹 카탈로그 작업을 수행했습니다.",
+    "detail": "2022.09~2025.03 · 개발사업부 · 웹디자인 및 퍼블리싱.",
+    "choice": "",
+    "url": "",
+    "keywords": "이전 회사 에이전시 디자인 경력"
+  },
+  {
+    "id": "hospital",
+    "parent": "career",
+    "title": "모태안여성병원",
+    "dialogue": "웹 분야 이전에는 병원의 원무관리부 및 수술실에서 근무했습니다.",
+    "detail": "2020.03~2021.10 · 총무 및 수술실 업무.",
+    "choice": "",
+    "url": "",
+    "keywords": "병원 이전 직장 직무전환"
+  },
+  {
+    "id": "projects",
+    "parent": "home",
+    "title": "프로젝트",
+    "dialogue": "공공서비스 운영부터 기업 홈페이지 제작까지 다양한 프로젝트에 참여했습니다. 어떤 종류의 프로젝트를 살펴볼까요?",
+    "detail": "",
+    "choice": "어떤 프로젝트를 진행했나요?",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "public",
+    "parent": "projects",
+    "title": "공공기관 구축·운영",
+    "dialogue": "공공기관의 콘텐츠 전달성과 서비스 운영 특성을 고려한 프로젝트입니다.",
+    "detail": "",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "work24",
+    "parent": "public",
+    "title": "고용24",
+    "dialogue": "PC·Mobile 적응형 웹 퍼블리싱, 신규 서비스 화면 구축 및 기존 서비스 개선을 담당하고 있습니다.",
+    "detail": "2025.06~현재 · 고용정보망 통합 유지관리 및 운영지원사업. 웹 접근성 품질인증 대응 포함.",
+    "choice": "",
+    "url": "https://www.work24.go.kr/",
+    "keywords": "고용24 워크24 work24 공공기관 운영 적응형 유지보수"
+  },
+  {
+    "id": "jincheon",
+    "parent": "public",
+    "title": "진천군청 및 부속사이트",
+    "dialogue": "본사이트 및 부속사이트의 메인·서브페이지 디자인과 공통 레이아웃, UI 요소를 설계했습니다. 부속사이트는 반응형 퍼블리싱도 담당했습니다.",
+    "detail": "2023.11~2024.04 · 약 6개월.",
+    "choice": "",
+    "url": "https://www.jincheon.go.kr/",
+    "keywords": "진천 군청 반응형 공공기관"
+  },
+  {
+    "id": "media",
+    "parent": "public",
+    "title": "충북미디어교육센터",
+    "dialogue": "서브페이지 콘텐츠 디자인 및 퍼블리싱을 담당했습니다.",
+    "detail": "2024.12",
+    "choice": "",
+    "url": "http://cmec.softss.co.kr/",
+    "keywords": ""
+  },
+  {
+    "id": "science",
+    "parent": "public",
+    "title": "삼척어린이과학관",
+    "dialogue": "서브페이지 콘텐츠 디자인 및 퍼블리싱을 수행했습니다.",
+    "detail": "2023.09",
+    "choice": "",
+    "url": "https://scsci.or.kr/",
+    "keywords": ""
+  },
+  {
+    "id": "access",
+    "parent": "projects",
+    "title": "웹 접근성",
+    "dialogue": "페이지별 접근성 오류 분석, 수정 요청, 반영 결과 검수 및 품질인증 대응 경험이 있습니다.",
+    "detail": "",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "cert",
+    "parent": "access",
+    "title": "고용24 웹 접근성 품질인증",
+    "dialogue": "2025년 고용24 PC·Mobile 웹 접근성 품질인증 획득에 기여했습니다.",
+    "detail": "PC 97.4% · Mobile 97.5%. 개인 점수가 아닌 해당 서비스의 심사 결과입니다.",
+    "choice": "",
+    "url": "",
+    "keywords": "접근성 인증 심사 점수 획득 97.4 97.5 모바일"
+  },
+  {
+    "id": "review",
+    "parent": "access",
+    "title": "접근성 전수조사",
+    "dialogue": "PC·Mobile 약 2,000페이지를 전수조사하고 오류 및 개선 필요사항을 문서화하여 개발 담당자에게 전달했습니다. 수정 결과 재검수도 수행했습니다.",
+    "detail": "2025년 품질인증 대응 실무.",
+    "choice": "",
+    "url": "",
+    "keywords": "접근성 전수조사 2000 2천 오류 수정 협업 개발자"
+  },
+  {
+    "id": "ux",
+    "parent": "projects",
+    "title": "UI/UX 검증",
+    "dialogue": "사용자 행동 데이터를 수집하여 UI 개선안 검증을 지원하는 도구를 제작했습니다.",
+    "detail": "",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "ut",
+    "parent": "ux",
+    "title": "PC GNB 사용자 테스트 도구",
+    "dialogue": "A/B/C/D 그룹 무작위 배정, 그룹별 과업 시나리오, 제한시간, 클릭 경로, 수행시간, 응답 및 의견 수집 기능을 구현했습니다.",
+    "detail": "2026.06 · 실제 UT에 활용 · Google Sheets 연동 자동 저장.",
+    "choice": "",
+    "url": "",
+    "keywords": "gnb ut 사용자테스트 사용자 테스트 abcd 구글 시트 google sheets 데이터 설문 클릭 메뉴"
+  },
+  {
+    "id": "company",
+    "parent": "projects",
+    "title": "기업 웹사이트",
+    "dialogue": "기업별 콘텐츠 특성을 고려한 홈페이지, 웹 카탈로그, UI 디자인 작업입니다.",
+    "detail": "",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "corporate",
+    "parent": "company",
+    "title": "기업 홈페이지 퍼블리싱",
+    "dialogue": "케이아이오티, 글로벌시스템스, 부자컴퍼니, 에크맥스 알마즈, 오알켐, 삼정리맨, KSC산업, 이솔루션즈, 제천 모빌리티, 웰토트, 보성알앤디, 에스엔에스, 테크윈 글로벌 용접센터, 노바머터리얼즈, PS테크, 지디웍스, 태산기계공업, 두드림, 조선기기, 한테크, 코코넛필터, 엘메카 등의 서브페이지 디자인 또는 퍼블리싱에 참여했습니다.",
+    "detail": "2023~2025 · 프로젝트마다 담당 범위 상이.",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "catalog",
+    "parent": "company",
+    "title": "웹 카탈로그",
+    "dialogue": "에코디엠랩, 와이케이신터링, 지에스테크, 티톱이앤지, 코씨드바이오팜, 신양, SMI 웹 카탈로그를 제작했습니다.",
+    "detail": "2022~2023",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "design",
+    "parent": "company",
+    "title": "웹 UI 및 영상 디자인",
+    "dialogue": "그라운드 메인페이지, 에스앤뉴 메인·서브 레이아웃 디자인을 수행했습니다. 글로벌시스템스, KSC산업, 소프트상상의 비주얼 영상 제작 또는 편집에 참여했습니다.",
+    "detail": "2024년",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "skills",
+    "parent": "home",
+    "title": "보유 기술",
+    "dialogue": "HTML, CSS, jQuery 기반 화면 구현과 웹 접근성, 디자인 경험을 갖추고 있습니다. 어떤 기술이 궁금하신가요?",
+    "detail": "",
+    "choice": "어떤 기술을 다룰 수 있나요?",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "markup",
+    "parent": "skills",
+    "title": "HTML · CSS",
+    "dialogue": "시맨틱 마크업과 반응형·적응형 레이아웃을 구현합니다.",
+    "detail": "HTML5, CSS3, 웹 표준, 반응형 웹, 적응형 웹.",
+    "choice": "",
+    "url": "",
+    "keywords": "html css 마크업 시맨틱 반응형 적응형"
+  },
+  {
+    "id": "script",
+    "parent": "skills",
+    "title": "JavaScript · jQuery",
+    "dialogue": "UI 인터랙션, 이벤트 처리, 사용자 테스트 도구 및 공통 컴포넌트 구현에 활용합니다.",
+    "detail": "JavaScript, jQuery, Git. JSP 환경과 퍼블리싱 연계 경험.",
+    "choice": "",
+    "url": "",
+    "keywords": "javascript jquery 자바스크립트 제이쿼리 js 스크립트 git 깃 jsp"
+  },
+  {
+    "id": "a11y",
+    "parent": "skills",
+    "title": "웹 접근성",
+    "dialogue": "키보드 접근, 포커스 관리, 의미 있는 마크업과 ARIA 속성을 고려해 UI를 구현하고 검수합니다.",
+    "detail": "KWCAG 및 웹 접근성 품질인증 실무 경험.",
+    "choice": "",
+    "url": "",
+    "keywords": "웹접근성 웹 접근성 aria wcag kwcag 키보드 스크린리더 포커스"
+  },
+  {
+    "id": "visual",
+    "parent": "skills",
+    "title": "디자인 도구",
+    "dialogue": "Figma, Photoshop, Illustrator 등 UI 및 콘텐츠 디자인 도구를 활용합니다.",
+    "detail": "Premiere Pro, After Effects 영상 작업 경험.",
+    "choice": "",
+    "url": "",
+    "keywords": "figma 피그마 포토샵 photoshop illustrator 디자인 영상"
+  },
+  {
+    "id": "lab",
+    "parent": "home",
+    "title": "개발 실험실",
+    "dialogue": "반복 업무를 줄이고 유지보수성을 높이는 공통 UI와 업무 지원 기능을 제작하고 있습니다.",
+    "detail": "",
+    "choice": "직접 만든 기능을 보고 싶어요.",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "datepicker",
+    "parent": "lab",
+    "title": "공통 Datepicker",
+    "dialogue": "PC·Mobile 환경에서 재사용 가능한 jQuery 기반 공통 달력 컴포넌트를 개발하고 있습니다.",
+    "detail": "2026.11~ · 개발 단계. 운영 배포 및 최종 검증 여부는 별도 확인 필요.",
+    "choice": "",
+    "url": "",
+    "keywords": "달력 날짜 datepicker 데이트피커 라이브러리 공통 컴포넌트"
+  },
+  {
+    "id": "dpTypes",
+    "parent": "datepicker",
+    "title": "지원 유형",
+    "dialogue": "단일 날짜, 다중 날짜, 월 선택, 주말 제외 날짜 선택을 지원하도록 설계했습니다.",
+    "detail": "주말 및 공휴일 추가·제외 옵션, 다중 선택 적용 버튼.",
+    "choice": "",
+    "url": "",
+    "keywords": "다중 단일 월 선택 공휴일 주말"
+  },
+  {
+    "id": "dpAccess",
+    "parent": "datepicker",
+    "title": "접근성 및 공통화",
+    "dialogue": "키보드 방향키, Enter, Space, Tab, ESC 및 포커스 복귀를 고려하고 다중 인스턴스 관리 구조로 설계했습니다.",
+    "detail": "공통 CSS·JS 및 버튼 기반 적용 구조. 최종 보조기기 검증 전.",
+    "choice": "",
+    "url": "",
+    "keywords": "달력 접근성 키보드 포커스 프로토타입 인스턴스"
+  },
+  {
+    "id": "dpDemo",
+    "parent": "datepicker",
+    "title": "컴포넌트 데모",
+    "dialogue": "이 포트폴리오에는 별도로 제작한 공개용 단일 날짜 선택 예제를 제공합니다.",
+    "detail": "실무용 내부 소스가 아닌 공개용 브라우저 기본 날짜 입력 예제입니다.",
+    "choice": "",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "automation",
+    "parent": "lab",
+    "title": "업무관리 자동화",
+    "dialogue": "Google Sheets 기반 업무 데이터 관리 및 보고용 자동 집계 기능을 구성하고 있습니다.",
+    "detail": "업무 효율화 목적. 정량적 성과는 미기재.",
+    "choice": "",
+    "url": "",
+    "keywords": "업무 자동화 스프레드시트 google sheets 구글시트"
+  },
+  {
+    "id": "report",
+    "parent": "automation",
+    "title": "주간 업무 집계",
+    "dialogue": "업무 일정과 완료 상태를 기반으로 주간보고용 데이터를 자동 추출하는 수식과 데이터 구조를 설계했습니다.",
+    "detail": "Google Sheets · LET, REDUCE 등.",
+    "choice": "",
+    "url": "",
+    "keywords": "주간보고 보고서 자동집계 수식"
+  },
+  {
+    "id": "contact",
+    "parent": "home",
+    "title": "연락처",
+    "dialogue": "포트폴리오 및 채용 관련 문의는 공개된 GitHub 프로필을 이용해 주세요.",
+    "detail": "",
+    "choice": "연락하려면 어떻게 해야 하나요?",
+    "url": "",
+    "keywords": ""
+  },
+  {
+    "id": "github",
+    "parent": "contact",
+    "title": "GitHub",
+    "dialogue": "공개 가능한 개인 프로젝트와 소스코드를 확인하실 수 있습니다.",
+    "detail": "",
+    "choice": "",
+    "url": "https://github.com/devmuhyeon",
+    "keywords": "깃허브 github 연락 문의 이메일"
+  },
+  {
+    "id": "resume",
+    "parent": "contact",
+    "title": "이력서 보기",
+    "dialogue": "일반 열람 모드에서 경력과 프로젝트를 한 번에 확인할 수 있습니다.",
+    "detail": "연락용 이메일 및 PDF 이력서는 공개 여부 확인 후 추가 예정.",
+    "choice": "",
+    "url": "",
+    "keywords": "이력서 pdf 연락처"
+  }
+]
