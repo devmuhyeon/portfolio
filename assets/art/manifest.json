@@ -1,0 +1,296 @@
+{
+  "character-back-side": {
+    "path": "assets/art/character/back-side.png",
+    "width": 88,
+    "height": 149,
+    "format": "png"
+  },
+  "character-back": {
+    "path": "assets/art/character/back.png",
+    "width": 75,
+    "height": 149,
+    "format": "png"
+  },
+  "character-front": {
+    "path": "assets/art/character/front.png",
+    "width": 85,
+    "height": 149,
+    "format": "png"
+  },
+  "character-original-wave": {
+    "path": "assets/art/character/original-wave.png",
+    "width": 222,
+    "height": 424,
+    "format": "png"
+  },
+  "character-portrait-neutral": {
+    "path": "assets/art/character/portrait-neutral.png",
+    "width": 93,
+    "height": 87,
+    "format": "png"
+  },
+  "character-portrait-sleep": {
+    "path": "assets/art/character/portrait-sleep.png",
+    "width": 96,
+    "height": 112,
+    "format": "png"
+  },
+  "character-portrait-smile": {
+    "path": "assets/art/character/portrait-smile.png",
+    "width": 95,
+    "height": 113,
+    "format": "png"
+  },
+  "character-portrait-surprise": {
+    "path": "assets/art/character/portrait-surprise.png",
+    "width": 97,
+    "height": 111,
+    "format": "png"
+  },
+  "character-side": {
+    "path": "assets/art/character/side.png",
+    "width": 85,
+    "height": 149,
+    "format": "png"
+  },
+  "character-wave": {
+    "path": "assets/art/character/wave.png",
+    "width": 176,
+    "height": 329,
+    "format": "png"
+  },
+  "icons-about": {
+    "path": "assets/art/icons/about.png",
+    "width": 39,
+    "height": 42,
+    "format": "png"
+  },
+  "icons-career": {
+    "path": "assets/art/icons/career.png",
+    "width": 46,
+    "height": 41,
+    "format": "png"
+  },
+  "icons-choice-about": {
+    "path": "assets/art/icons/choice-about.png",
+    "width": 37,
+    "height": 35,
+    "format": "png"
+  },
+  "icons-choice-career": {
+    "path": "assets/art/icons/choice-career.png",
+    "width": 37,
+    "height": 35,
+    "format": "png"
+  },
+  "icons-choice-chat": {
+    "path": "assets/art/icons/choice-chat.png",
+    "width": 39,
+    "height": 37,
+    "format": "png"
+  },
+  "icons-choice-education": {
+    "path": "assets/art/icons/choice-education.png",
+    "width": 39,
+    "height": 37,
+    "format": "png"
+  },
+  "icons-choice-projects": {
+    "path": "assets/art/icons/choice-projects.png",
+    "width": 37,
+    "height": 37,
+    "format": "png"
+  },
+  "icons-choice-skills": {
+    "path": "assets/art/icons/choice-skills.png",
+    "width": 40,
+    "height": 36,
+    "format": "png"
+  },
+  "icons-contact": {
+    "path": "assets/art/icons/contact.png",
+    "width": 45,
+    "height": 40,
+    "format": "png"
+  },
+  "icons-home": {
+    "path": "assets/art/icons/home.png",
+    "width": 41,
+    "height": 45,
+    "format": "png"
+  },
+  "icons-input-chat": {
+    "path": "assets/art/icons/input-chat.png",
+    "width": 51,
+    "height": 44,
+    "format": "png"
+  },
+  "icons-projects": {
+    "path": "assets/art/icons/projects.png",
+    "width": 46,
+    "height": 42,
+    "format": "png"
+  },
+  "icons-send": {
+    "path": "assets/art/icons/send.png",
+    "width": 40,
+    "height": 38,
+    "format": "png"
+  },
+  "icons-skills": {
+    "path": "assets/art/icons/skills.png",
+    "width": 54,
+    "height": 40,
+    "format": "png"
+  },
+  "room-background": {
+    "path": "assets/art/room/background-stage.png",
+    "width": 725,
+    "height": 483,
+    "format": "png"
+  },
+  "room-books": {
+    "path": "assets/art/room/books.png",
+    "width": 102,
+    "height": 90,
+    "format": "png"
+  },
+  "room-cat": {
+    "path": "assets/art/room/cat.png",
+    "width": 136,
+    "height": 113,
+    "format": "png"
+  },
+  "room-desk": {
+    "path": "assets/art/room/desk.png",
+    "width": 261,
+    "height": 201,
+    "format": "png"
+  },
+  "room-door": {
+    "path": "assets/art/room/door.png",
+    "width": 150,
+    "height": 253,
+    "format": "png"
+  },
+  "room-exclamation": {
+    "path": "assets/art/room/exclamation.png",
+    "width": 69,
+    "height": 63,
+    "format": "png"
+  },
+  "room-lamp": {
+    "path": "assets/art/room/lamp.png",
+    "width": 99,
+    "height": 79,
+    "format": "png"
+  },
+  "room-noticeboard": {
+    "path": "assets/art/room/noticeboard.png",
+    "width": 87,
+    "height": 94,
+    "format": "png"
+  },
+  "room-picture": {
+    "path": "assets/art/room/picture.png",
+    "width": 77,
+    "height": 85,
+    "format": "png"
+  },
+  "room-plant": {
+    "path": "assets/art/room/plant.png",
+    "width": 106,
+    "height": 172,
+    "format": "png"
+  },
+  "room-rug": {
+    "path": "assets/art/room/rug.png",
+    "width": 110,
+    "height": 41,
+    "format": "png"
+  },
+  "room-shelf": {
+    "path": "assets/art/room/shelf.png",
+    "width": 139,
+    "height": 103,
+    "format": "png"
+  },
+  "room-window": {
+    "path": "assets/art/room/window.png",
+    "width": 205,
+    "height": 186,
+    "format": "png"
+  },
+  "ui-choice-active": {
+    "path": "assets/art/ui/choice-active.png",
+    "width": 398,
+    "height": 47,
+    "format": "png"
+  },
+  "ui-choice-default": {
+    "path": "assets/art/ui/choice-default.png",
+    "width": 398,
+    "height": 47,
+    "format": "png"
+  },
+  "ui-dialogue": {
+    "path": "assets/art/ui/dialogue.png",
+    "width": 500,
+    "height": 229,
+    "format": "png"
+  },
+  "ui-header": {
+    "path": "assets/art/ui/header.png",
+    "width": 453,
+    "height": 91,
+    "format": "png"
+  },
+  "ui-input-bar": {
+    "path": "assets/art/ui/input-bar.png",
+    "width": 1077,
+    "height": 84,
+    "format": "png"
+  },
+  "ui-input-field": {
+    "path": "assets/art/ui/input-field.png",
+    "width": 859,
+    "height": 55,
+    "format": "png"
+  },
+  "ui-nameplate": {
+    "path": "assets/art/ui/nameplate.png",
+    "width": 132,
+    "height": 48,
+    "format": "png"
+  },
+  "ui-nav-active": {
+    "path": "assets/art/ui/nav-active.png",
+    "width": 112,
+    "height": 86,
+    "format": "png"
+  },
+  "ui-nav-default": {
+    "path": "assets/art/ui/nav-default.png",
+    "width": 112,
+    "height": 86,
+    "format": "png"
+  },
+  "ui-send-button": {
+    "path": "assets/art/ui/send-button.png",
+    "width": 77,
+    "height": 58,
+    "format": "png"
+  },
+  "room-background-source": {
+    "path": "assets/art/room/background.png",
+    "width": 725,
+    "height": 409,
+    "format": "png"
+  },
+  "ui-input-frame": {
+    "path": "assets/art/ui/input-frame.png",
+    "width": 1077,
+    "height": 84,
+    "format": "png"
+  }
+}

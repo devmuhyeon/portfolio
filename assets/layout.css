@@ -1,0 +1,45 @@
+/* Layout v3: source-art scene is independent from the interaction layer. */
+.game_shell{background:#8d82a3;isolation:isolate}
+.art{z-index:-1}
+.room{object-fit:fill}
+.hud{background:transparent;border:0;gap:12px;padding:clamp(8px,1.05vw,16px);align-items:flex-start}
+.identity{width:clamp(300px,29.5vw,454px);min-height:clamp(62px,5.9vw,91px);padding:8px 18px;gap:12px}
+.identity strong{font-size:clamp(16px,1.7vw,25px)}
+.hud ul{gap:8px}
+.nav_link{width:clamp(64px,7.5vw,115px);min-height:clamp(60px,5.5vw,85px)}
+.game{padding:clamp(8px,1vw,16px) 0 1.2vh;gap:8px;grid-template-rows:minmax(0,1fr) auto auto}
+.character{left:15.2%;bottom:22.1%;height:41.5%;max-width:23%;object-fit:contain}
+.books{left:0;bottom:3.7%;width:10.5%}
+.cat{right:.2%;bottom:5.5%;width:14%}
+.dialogue_area{width:39.2%;max-width:690px;margin:0 0 0 27.7%;padding:16px 15px 8px;transform:none;align-self:center;scrollbar-gutter:stable;min-width:0}
+.talk{width:93%;padding:clamp(24px,2.2vw,34px) clamp(22px,3vw,46px) clamp(36px,3.8vw,58px);margin:10px 0 7px;min-height:0;background-color:transparent}
+.home .talk{margin-top:16px}
+.home .talk_text{font-size:clamp(19px,1.85vw,29px);line-height:1.38}
+.talk_text{font-weight:650;font-size:clamp(17px,1.65vw,25px);line-height:1.55}
+.home .choice_area,.choice_area,#related{width:88%;margin-left:12%;margin-right:0}
+.choice{min-height:clamp(44px,3.85vw,59px);padding:7px 18px;gap:clamp(8px,1.6vw,24px);font-size:clamp(16px,1.55vw,24px);border-radius:8px}
+.choice_area ul,#results{gap:5px}
+.ask{width:min(71%,1090px);min-height:clamp(62px,6.5vw,100px);padding:clamp(10px,1.15vw,18px) clamp(12px,2.1vw,32px);background:var(--asset-ui-input-frame) center/100% 100% no-repeat;gap:0;display:grid;grid-template-columns:8% minmax(0,1fr) 8%;align-items:center;border:0}
+.ask .chat_icon{visibility:hidden;pointer-events:none;width:100%;height:auto}
+.ask input{background:transparent;border:0;border-radius:7px;min-width:0;width:100%;min-height:44px;padding:8px 14px;color:#24243f;font-size:clamp(16px,1.45vw,22px)}
+.ask .send{width:100%;height:100%;min-width:44px;min-height:44px;justify-self:center;align-self:center;display:grid;place-items:center}
+.ask .send img{visibility:hidden;pointer-events:none;width:65%;max-height:40px;object-fit:contain}
+.ask .send:hover{filter:brightness(1.1);background:#ffffff24;border-radius:8px}
+.settings{gap:8px}.settings button,.settings a{min-height:32px}
+.dialogue_area:focus-visible{outline-offset:-3px}
+@media(min-width:1001px) and (max-height:820px){.hud{padding:8px 16px}.identity{min-height:58px}.nav_link{min-height:58px}.nav_link img{height:25px}.dialogue_area{align-self:stretch;padding-top:12px}.talk{padding-top:25px;padding-bottom:38px}.home .talk_text{font-size:clamp(18px,1.6vw,24px)}.choice{min-height:44px;font-size:clamp(16px,1.35vw,20px)}.ask{min-height:62px;padding-top:8px;padding-bottom:8px}.game{gap:5px}}
+@media(max-width:1000px){.hud{background:#4d496bbd;align-items:center;justify-content:center;gap:6px}.identity{width:auto;min-width:275px;max-width:100%;min-height:50px}.hud nav{flex-basis:100%}.nav_link{width:clamp(58px,11.8vw,92px);min-height:50px}.dialogue_area{width:min(70%,630px);margin:0 auto;padding:15px 10px 8px;align-self:stretch}.talk{width:100%;padding:24px 25px 36px}.home .choice_area,.choice_area,#related{width:100%;margin:0}.game{padding:6px 2% 5px;gap:5px}.ask{width:min(95%,800px);min-height:64px;padding:8px 15px;grid-template-columns:8% minmax(0,1fr) 10%}.character{left:5%;height:36%;bottom:24%}.room{object-fit:cover}}
+@media(max-width:650px){.hud{padding:6px;gap:4px}.identity{min-width:0;width:auto;min-height:42px;padding:6px 12px;gap:7px}.identity strong{font-size:16px}.hud nav{flex-basis:100%;width:100%;overflow-x:auto}.hud ul{gap:4px;padding:4px;justify-content:flex-start}.nav_link{width:59px;min-height:44px;font-size:12px}.nav_link img{height:18px}.dialogue_area{width:100%;padding:13px 8px 8px}.talk{padding:24px 20px 36px}.home .talk_text,.talk_text{font-size:18px}.choice{min-height:44px;padding:8px 12px;font-size:16px}.game{padding:4px 8px 5px}.ask{width:100%;padding:7px 9px;min-height:60px;grid-template-columns:0 minmax(0,1fr) 49px;gap:5px;background:var(--asset-ui-header) center/100% 100% no-repeat}.ask input{background:#f2eff7;border:2px solid #302d48;font-size:16px;padding:7px 9px}.ask .send{background:var(--asset-ui-send-button) center/100% 100% no-repeat;border-radius:6px}.character{opacity:.55;left:2%;bottom:28%;height:31%}.books,.cat{display:none}}
+@media(max-height:390px){.game_shell{overflow:auto}.main_area{min-height:300px}.game{min-height:300px}}
+@media(forced-colors:active){.ask input,.ask .send{background:Canvas!important;border:2px solid CanvasText;color:CanvasText}.ask .send img{visibility:visible}.ask .send .sr_only{position:static;clip:auto;width:auto;height:auto;white-space:normal;overflow:visible;margin:0}.ask{grid-template-columns:0 minmax(0,1fr) auto}.choice,.nav_link,.talk{border:2px solid CanvasText!important}.nav_link[aria-current],.choice:focus-visible{border:3px solid Highlight!important}}
+
+/* The input bar uses separate source-art modules, not a flattened screenshot. */
+.ask{background:var(--asset-ui-input-frame) center/100% 100% no-repeat;grid-template-columns:7% minmax(0,1fr) 8%;gap:clamp(6px,.8vw,12px)}
+.ask .chat_icon{visibility:visible;justify-self:center;width:clamp(24px,3vw,48px);height:auto}
+.ask input{background:var(--asset-ui-input-field) center/100% 100% no-repeat;min-height:clamp(44px,4vw,61px);padding-inline:15px}
+.ask .send{background:transparent!important;border:0;min-height:44px;height:auto;aspect-ratio:77/58}
+.ask .send img{visibility:visible;width:100%;max-height:none;height:auto}
+@media(max-width:650px){.ask{grid-template-columns:minmax(0,1fr) 49px;gap:6px}.ask .chat_icon{display:none}.ask input{min-height:44px;font-size:16px;padding-inline:10px}}
+@media(forced-colors:active){.ask input,.ask .send{background:Canvas!important;border:2px solid CanvasText}.ask .send img{display:none}.ask .send .sr_only{position:static;clip:auto;width:auto;height:auto;white-space:normal}}
+@media(max-width:650px){.room{object-position:23% center}.character{opacity:1;left:6%;bottom:12%;height:18%;max-width:25%}}
+@media(max-width:650px) and (max-height:720px){.character{display:none}}
