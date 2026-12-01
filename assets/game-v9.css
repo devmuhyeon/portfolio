@@ -232,7 +232,7 @@ img{display:block;max-width:100%}
 .conversation_prompt{position:relative;word-break:keep-all;width:88%;min-width:0;max-width:100%;margin:0 0 30px auto;padding:16px 20px;border:2px solid #28243f;border-radius:12px 12px 3px 12px;background:#e1dcf3;color:#25233f;box-shadow:0 2px 0 #28243f;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.125rem;line-height:1.5}
 .conversation_prompt::before,.conversation_prompt::after{content:"";position:absolute;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%)}
 .conversation_prompt::before{right:20px;bottom:-24px;width:38px;height:26px;background:#28243f}
-.conversation_prompt::after{right:22px;bottom:-17px;width:30px;height:19px;background:#e1dcf3}
+.conversation_prompt::after{right:22px;bottom:-18px;width:36px;height:22px;background:#e1dcf3}
 @media(forced-colors:active){.conversation_prompt::before{forced-color-adjust:none;background:CanvasText}.conversation_prompt::after{forced-color-adjust:none;background:Canvas}}
 
 #prompt_text,.conversation_prompt p{font-weight:500}
