@@ -243,3 +243,11 @@ img{display:block;max-width:100%}
 .history_extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:650px){.history_dialogue{font-size:18px}}
 @media(forced-colors:active){.conversation_prompt{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.prompt_speaker,.history_title,.history_detail{color:CanvasText}}
+
+/* Desktop: expand the dialogue to the right, aligned to the input track.
+   The centered original dialogue start stays fixed; the scrollbar has its own space. */
+@media (min-width:1001px){
+  #game{--chat_input_width:min(100%,72vw,1120px);--chat_original_width:min(46%,720px);--chat_side_width:max(0px,calc((var(--chat_input_width) - var(--chat_original_width)) / 2));grid-template-columns:minmax(0,1fr) var(--chat_side_width) var(--chat_original_width) var(--chat_side_width) minmax(0,1fr)}
+  .conversation_module{grid-column:3/5;justify-self:start;width:calc(100% + 24px);max-width:none;min-width:0}
+  .input_module{grid-column:2/5;width:100%}
+}
