@@ -1,0 +1,155 @@
+/* V5: independent V3 source-art composition. No legacy CSS imported. */
+:root {
+  font: 16px/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  color:#25233f; color-scheme:light;
+  --ink:#25233f; --nav:#292743; --paper:#fbf5ef; --focus:#005dcc;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p,ol,ul{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:#27458a;text-underline-offset:3px}
+img{display:block;max-width:100%}
+:where(a,button,input,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px;box-shadow:0 0 0 6px #fff}
+.sr_only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;top:8px;left:8px;transform:translateY(-200%);padding:12px;background:#fff;color:#111;z-index:20}
+.skip:focus{transform:none}
+
+/* Scene: the room, character and props are exclusively V3 image assets. */
+.game_shell{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;background:#9186a2;overflow:hidden;--u:min(1vw,1.5vh)}
+.scene_layers{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.scene_room{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
+.character{position:absolute;left:15.3%;bottom:22%;height:41.5%;width:auto;max-width:23%;object-fit:contain}
+.scene_books{position:absolute;left:.2%;bottom:4%;width:10%}
+.scene_cat{position:absolute;right:.4%;bottom:5%;width:14%}
+
+/* HUD: original profile and navigation skins. */
+.game_header{position:absolute;z-index:3;top:1.5%;left:1.1%;right:1.1%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.profile_module{display:flex;align-items:center;gap:clamp(7px,calc(var(--u)*.8),13px);flex:none;width:30%;min-height:clamp(58px,calc(var(--u)*5.9),91px);padding:8px 1.5%;text-decoration:none;background:var(--asset-ui-header) center/100% 100% no-repeat;color:#fff}
+.profile_module>img{width:clamp(33px,calc(var(--u)*4.2),63px);height:auto;flex:none}
+.profile_text{min-width:0;flex:1}
+.profile_text strong{display:block;font-size:clamp(15px,calc(var(--u)*1.65),26px);line-height:1.25;overflow-wrap:anywhere}
+.profile_text small{display:block;font-size:clamp(12px,calc(var(--u)*1.3),20px);line-height:1.3;margin-top:2px}
+.hearts{color:#ff91b4;font-size:clamp(12px,calc(var(--u)*1.35),21px);white-space:nowrap}
+#main_nav{min-width:0}
+#nav_list{display:flex;gap:clamp(5px,calc(var(--u)*.5),9px)}
+.nav_link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:clamp(65px,7.5vw,118px);height:clamp(52px,calc(var(--u)*5.55),86px);padding:5px;color:#fff;background:var(--asset-ui-nav-default) center/100% 100% no-repeat;text-decoration:none;font-weight:750;font-size:clamp(12px,calc(var(--u)*1.15),18px);line-height:1.2}
+.nav_link img{width:auto;height:clamp(19px,calc(var(--u)*2.45),38px);object-fit:contain}
+.nav_link[aria-current],.nav_link:hover,.nav_link:focus-visible{background-image:var(--asset-ui-nav-active);color:var(--ink)}
+#main,#game{height:100%;min-height:0}
+#main:focus-visible{outline-offset:-5px}
+
+/* Dialogue: independently positioned, with internal overflow for long records. */
+.conversation_module{position:absolute;top:17%;bottom:18.5%;left:27.9%;width:40.8%;padding:12px 14px 12px 12px;overflow:auto;overscroll-behavior:contain;scroll-padding:12px;scrollbar-width:thin;scrollbar-color:#655d80 #e8e1ef}
+.conversation_module:focus-visible{outline-offset:-4px}
+.speech_module{position:relative;width:88%;margin:12px 0 4px;padding:clamp(24px,calc(var(--u)*2.5),40px) clamp(20px,calc(var(--u)*3.1),48px) clamp(36px,calc(var(--u)*4.2),65px);min-height:clamp(140px,calc(var(--u)*14),220px);background:var(--asset-ui-dialogue) center/100% 100% no-repeat;overflow-wrap:anywhere}
+.name_module{position:absolute;left:5%;top:-13px;padding:6px 18px;min-width:clamp(92px,calc(var(--u)*9),142px);text-align:center;color:#fff;background:var(--asset-ui-nameplate) center/100% 100% no-repeat;font-size:clamp(16px,calc(var(--u)*1.6),25px);line-height:1.3;font-weight:800}
+#dialogue_title{font-size:clamp(16px,calc(var(--u)*1.4),22px);line-height:1.35;color:#514867;margin-bottom:10px}
+.home #dialogue_title:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#dialogue{font-size:clamp(17px,calc(var(--u)*1.65),26px);font-weight:650;line-height:1.5;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere}
+.home #dialogue{font-size:clamp(19px,calc(var(--u)*1.9),30px);line-height:1.4}
+#dialogue p+p{margin-top:.6em}
+#detail{border-top:1px solid #cbbec9;margin-top:12px;padding-top:10px;font-size:clamp(15px,calc(var(--u)*1.2),19px);color:#4d455f;white-space:pre-line}
+#extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+#extra label{display:block;margin-top:12px}
+#extra input{min-height:44px;max-width:100%}
+#crumb{display:flex;flex-wrap:wrap;gap:5px;color:#fff;background:var(--nav);padding:7px 12px;font-size:14px;margin:0 0 15px;border-radius:5px;width:fit-content;max-width:100%}
+#crumb a{color:#fff}
+#crumb li+li::before{content:"/";margin-right:5px}
+#choice_area,#related{width:85%;margin-left:13%}
+#choices,#results{display:grid;gap:clamp(4px,calc(var(--u)*.4),7px)}
+.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.95),62px);padding:8px 6%;border:0;background:var(--asset-ui-choice-default) center/100% 100% no-repeat;color:var(--ink);text-align:left;text-decoration:none;font-size:clamp(16px,calc(var(--u)*1.6),25px);font-weight:750;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
+.choice img{width:clamp(24px,calc(var(--u)*2.5),38px);height:clamp(24px,calc(var(--u)*2.5),38px);object-fit:contain;flex:none}
+.choice:hover,.choice:focus-visible,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice{background-image:var(--asset-ui-choice-active)}
+.choice:hover::before,.choice:focus-visible::before,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::before{content:"▶";position:absolute;left:-20px;top:50%;transform:translateY(-50%);font-size:22px;color:#ffe5a1;text-shadow:1px 1px #29243f,-1px -1px #29243f}
+.return_module{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:12px 2% 0}
+.return_module button,.return_module a,.utility_module button,.utility_module a,.classic_heading a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 12px;border:0;background:var(--asset-ui-header) center/100% 100% no-repeat;color:white;text-decoration:none;font-size:14px;font-weight:700}
+#related_title{font-size:16px;color:white;background:var(--nav);padding:6px 10px;margin:8px 0;border-radius:5px}
+#results a{display:block;background:var(--asset-ui-choice-default) center/100% 100% no-repeat;padding:14px 18px;color:var(--ink);font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+#results a span{display:block;font-size:15px;font-weight:450;line-height:1.55;margin-top:5px}
+#results a:hover,#results a:focus-visible{background-image:var(--asset-ui-choice-active)}
+
+/* Bottom question bar: independent frame, field, icon and send skin. */
+.input_module{position:absolute;z-index:2;left:13.6%;right:15.4%;bottom:5.4%;display:grid;grid-template-columns:7% minmax(0,1fr) 8%;align-items:center;gap:clamp(6px,calc(var(--u)*.8),12px);min-height:clamp(60px,calc(var(--u)*6.5),100px);padding:clamp(9px,calc(var(--u)*1.1),17px) clamp(14px,calc(var(--u)*2.2),34px);background:var(--asset-ui-input-frame) center/100% 100% no-repeat}
+.input_icon{width:clamp(25px,calc(var(--u)*3.1),48px);justify-self:center}
+#question{width:100%;min-width:0;min-height:clamp(44px,calc(var(--u)*4.05),63px);padding:8px 16px;border:0;background:var(--asset-ui-input-field) center/100% 100% no-repeat;font-size:clamp(16px,calc(var(--u)*1.45),22px);color:var(--ink)}
+#question::placeholder{color:#605a76;opacity:1}
+.send_module{display:grid;place-items:center;width:100%;min-width:44px;min-height:44px;aspect-ratio:77/58;padding:8px;border:0;background:var(--asset-ui-send-button) center/100% 100% no-repeat}
+.send_module img{width:62%;height:auto}
+.send_module:hover{filter:brightness(1.1)}
+.utility_module{position:absolute;z-index:2;bottom:.6%;left:0;right:0;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.utility_module button,.utility_module a{min-height:32px;padding:4px 10px;font-size:13px}
+
+/* Conventional resume is a separate view, not part of game styling. */
+.classic_mode{background:#f7f3ee}
+.classic_mode .scene_layers,.classic_mode .game_header{display:none}
+#classic{height:100%;overflow:auto;padding:clamp(16px,4vw,48px);overscroll-behavior:contain;background:#f7f3ee}
+.classic_heading,#classic_content{max-width:960px;margin:auto}
+.classic_heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#classic h1{font-size:28px}
+#classic h2{font-size:22px;margin:18px 0 12px}
+#classic h3{font-size:18px;margin:14px 0 6px}
+#classic p{margin:6px 0}
+#classic article{padding:20px;margin:18px 0;border:1px solid #c8bfcd;border-radius:8px;background:#fff}
+#classic .record{border-top:1px solid #ded5df;padding:10px 0}
+.intro .character{animation:arrive .95s steps(8,end) both}
+@keyframes arrive{from{transform:translateX(-38%);opacity:0}to{transform:none;opacity:1}}
+.reduce *,.reduce *::before,.reduce *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Mobile / short view: reflow rather than shrink text or hide information. */
+@media(max-width:1000px){
+  .game_shell:not(.classic_mode){display:flex;flex-direction:column}
+  .game_header{position:relative;inset:auto;flex:none;flex-wrap:wrap;justify-content:center;padding:8px;gap:8px}
+  .profile_module{width:auto;max-width:100%;min-height:52px;padding:8px 14px}
+  #main_nav{flex-basis:100%;overflow-x:auto;padding:5px}
+  #nav_list{width:max-content;margin:auto}
+  .nav_link{width:clamp(58px,11vw,90px);height:52px}
+  .game_shell:not(.classic_mode) #main{flex:1;min-height:0}
+  #game{display:grid;grid-template-rows:minmax(0,1fr) auto auto;padding:6px 12px;gap:8px}
+  .conversation_module{position:relative;inset:auto;width:min(100%,620px);margin:0 auto;padding:14px 10px;max-height:100%}
+  .speech_module{width:100%;padding:28px 25px 38px;min-height:125px}
+  #choice_area,#related{width:100%;margin:0}
+  .choice{min-height:44px;padding:8px 15px}
+  .choice::before{display:none}
+  .input_module{position:relative;inset:auto;width:min(100%,800px);justify-self:center;padding:9px 14px;grid-template-columns:7% minmax(0,1fr) 10%}
+  .utility_module{position:relative;inset:auto}
+  .scene_room{object-fit:cover}
+  .character{left:4%;height:30%;bottom:20%}
+}
+@media(max-width:650px){
+  .game_header{padding:5px 6px;gap:4px}
+  .profile_module{min-height:48px}
+  #nav_list{gap:4px}
+  .nav_link{width:59px;height:48px}
+  #game{padding:4px 8px;gap:5px}
+  .conversation_module{padding:14px 7px 9px}
+  .speech_module{padding:26px 22px 38px}
+  #dialogue,.home #dialogue{font-size:18px}
+  .choice{font-size:16px;padding:8px 12px}
+  .input_module{min-height:60px;grid-template-columns:minmax(0,1fr) 49px;gap:6px;padding:7px 10px}
+  .input_icon{display:none}
+  #question{font-size:16px;padding:8px 10px}
+  .scene_books,.scene_cat,.character{display:none}
+  .utility_module button,.utility_module a{min-height:32px}
+}
+@media(max-height:650px) and (min-width:1001px){
+  .conversation_module{top:16%;bottom:21%}
+  .input_module{bottom:7%}
+  .speech_module{min-height:0}
+}
+@media(max-height:390px){
+  .game_shell:not(.classic_mode){overflow:auto;min-height:0}
+  .game_shell:not(.classic_mode) #main{min-height:290px}
+  #game{min-height:290px}
+}
+@media(forced-colors:active){
+  .profile_module,.nav_link,.speech_module,.name_module,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,.utility_module button,.utility_module a,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
+  .nav_link[aria-current]{border:3px solid Highlight}
+  .send_module img{display:none}
+  .send_module .sr_only{position:static;width:auto;height:auto;clip:auto;white-space:normal;overflow:visible}
+  .choice::before{display:none!important}
+}

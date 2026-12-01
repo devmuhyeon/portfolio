@@ -1,9 +1,74 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>김무현 | Interactive Portfolio</title><meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css"><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/layout.css"><script defer src="assets/vendor/jquery-3.6.1.min.js"></script><script defer src="assets/asset-map.js"></script><script defer src="data/portfolio.js"></script><script defer src="assets/app.js"></script></head>
-<body><a class="skip" href="#main">본문 바로가기</a><div class="game_shell"><div class="art" aria-hidden="true"><img class="room" data-asset="room-background" alt=""><img class="character" id="character" data-asset="character-original-wave" alt=""><img class="books" data-asset="room-books" alt=""><img class="cat" data-asset="room-cat" alt=""></div>
-<header class="hud"><a class="identity" href="#/home"><img data-asset="character-portrait-neutral" alt=""><span><strong>김무현의 포트폴리오</strong><small>Web Publisher</small></span><span class="hearts" aria-hidden="true">♥ ♥ ♥</span></a><nav id="main_nav" aria-label="주요 메뉴" hidden><ul id="nav_list"></ul></nav></header>
-<main id="main" tabindex="-1" class="main_area">
-<section id="game" class="game" aria-label="대화형 포트폴리오" hidden>
-<div class="dialogue_area" id="dialogue_area" role="region" aria-label="대화 및 선택지" tabindex="0"><nav aria-label="현재 위치" id="crumb_wrap" hidden><ol class="crumb" id="crumb"></ol></nav><section class="talk" aria-labelledby="dialogue_title"><div class="speaker">김무현</div><h1 id="dialogue_title" tabindex="-1" class="dialogue_title">첫 만남</h1><div class="talk_text" id="dialogue"></div><p id="detail" class="detail" hidden></p><div id="extra"></div></section><section class="choice_area" id="choice_area" aria-labelledby="choice_heading"><h2 id="choice_heading" class="sr_only">대화 선택지</h2><ul id="choices"></ul></section><section id="related" aria-labelledby="related_title" hidden><h2 id="related_title">관련 정보</h2><ul id="results"></ul></section><div class="controls"><button type="button" id="back" hidden>← 이전 대화</button><a href="#/home" id="home_link" hidden>처음으로</a></div></div>
-<form class="ask" id="ask"><img class="chat_icon" data-asset="icons-input-chat" alt=""><label class="sr_only" for="question">직접 질문하기</label><input type="search" id="question" required maxlength="200" placeholder="궁금한 점을 자유롭게 물어보세요! (예: 주요 프로젝트는?)" aria-describedby="search_hint"><button class="send" type="submit"><img data-asset="icons-send" alt=""><span class="sr_only">질문 전송</span></button><p id="search_hint" class="sr_only">등록된 공개 경력 정보에서 검색합니다. 생성형 AI는 연결되어 있지 않습니다.</p></form><div class="settings"><button type="button" id="motion" aria-pressed="false">모션 줄이기</button><button type="button" id="skip_intro" hidden>인트로 건너뛰기</button><a href="#/classic">일반 모드</a></div><p role="status" id="status" class="sr_only" aria-atomic="true"></p></section>
-<section id="classic" class="classic" aria-labelledby="classic_title"><div class="classic_top"><h1 id="classic_title" tabindex="-1">김무현 | 웹퍼블리셔</h1><a href="#/home" id="game_link" hidden>대화형 모드</a></div><div id="classic_content"><h2>경력</h2><p>플레이스씨앤디 · 2025.06~현재 · 고용24 웹퍼블리셔</p><p>소프트상상 · 2022.09~2025.03 · 웹디자인 및 퍼블리싱</p><h2>대표 프로젝트</h2><p>고용24 웹 접근성 품질인증 대응 및 GNB 사용자 테스트 도구, 진천군청 및 부속사이트 구축.</p><h2>보유 기술</h2><p>HTML, CSS, JavaScript, jQuery, Git, 웹 접근성.</p><a href="https://github.com/devmuhyeon">GitHub 프로필</a></div><noscript>JavaScript가 비활성화되어 일반 열람 모드를 표시합니다.</noscript></section></main></div></body></html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김무현 | Interactive Portfolio</title>
+  <meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+  <link rel="stylesheet" href="assets/game-v5.css">
+  <script defer src="assets/vendor/jquery-3.6.1.min.js"></script>
+  <script defer src="assets/asset-map.js"></script>
+  <script defer src="data/portfolio.js"></script>
+  <script defer src="assets/app.js?v=5"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="game_shell classic_mode">
+  <div class="scene_layers" aria-hidden="true">
+    <img class="scene_room" data-asset="room-background" alt="">
+    <img class="character" data-asset="character-original-wave" alt="">
+    <img class="scene_books" data-asset="room-books" alt="">
+    <img class="scene_cat" data-asset="room-cat" alt="">
+  </div>
+  <header class="game_header">
+    <a class="profile_module" href="#/home">
+      <img data-asset="character-portrait-neutral" alt="">
+      <span class="profile_text"><strong>김무현의 포트폴리오</strong><small>Web Publisher</small></span>
+      <span class="hearts" aria-hidden="true">♥ ♥ ♥</span>
+    </a>
+    <nav id="main_nav" aria-label="주요 메뉴" hidden><ul id="nav_list"></ul></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="game" aria-label="대화형 포트폴리오" hidden>
+      <div id="dialogue_area" class="conversation_module" role="region" aria-label="대화 및 선택지" tabindex="0">
+        <nav id="crumb_wrap" aria-label="현재 위치" hidden><ol id="crumb"></ol></nav>
+        <section class="speech_module" aria-labelledby="dialogue_title">
+          <div class="name_module">김무현</div>
+          <h1 id="dialogue_title" tabindex="-1">첫 만남</h1>
+          <div id="dialogue"></div>
+          <p id="detail" hidden></p>
+          <div id="extra"></div>
+        </section>
+        <section id="choice_area" aria-labelledby="choice_heading">
+          <h2 id="choice_heading" class="sr_only">대화 선택지</h2>
+          <ul id="choices"></ul>
+        </section>
+        <section id="related" aria-labelledby="related_title" hidden>
+          <h2 id="related_title">관련 정보</h2><ul id="results"></ul>
+        </section>
+        <div class="return_module"><button type="button" id="back" hidden>← 이전 대화</button><a id="home_link" href="#/home" hidden>처음으로</a></div>
+      </div>
+      <form id="ask" class="input_module">
+        <img class="input_icon" data-asset="icons-input-chat" alt="">
+        <label for="question" class="sr_only">직접 질문하기</label>
+        <input type="search" id="question" required maxlength="200" placeholder="궁금한 점을 자유롭게 물어보세요! (예: 주요 프로젝트는?)" aria-describedby="search_hint">
+        <button type="submit" class="send_module"><img data-asset="icons-send" alt=""><span class="sr_only">질문 전송</span></button>
+        <p class="sr_only" id="search_hint">등록된 공개 경력 정보에서 검색합니다. 생성형 AI는 연결되어 있지 않습니다.</p>
+      </form>
+      <div class="utility_module">
+        <button type="button" id="motion" aria-pressed="false">모션 줄이기</button>
+        <button type="button" id="skip_intro" hidden>인트로 건너뛰기</button>
+        <a href="#/classic">일반 모드</a>
+      </div>
+      <p id="status" class="sr_only" role="status" aria-atomic="true"></p>
+    </section>
+    <section id="classic" aria-labelledby="classic_title">
+      <header class="classic_heading"><h1 id="classic_title" tabindex="-1">김무현 | 웹퍼블리셔</h1><a href="#/home" id="game_link" hidden>대화형 모드</a></header>
+      <div id="classic_content"><h2>경력</h2><p>플레이스씨앤디 · 2025.06~현재 · 고용24 웹퍼블리셔</p><p>소프트상상 · 2022.09~2025.03 · 웹디자인 및 퍼블리싱</p><h2>대표 프로젝트</h2><p>고용24 웹 접근성 품질인증 대응 및 GNB 사용자 테스트 도구, 진천군청 및 부속사이트 구축.</p><h2>보유 기술</h2><p>HTML, CSS, JavaScript, jQuery, Git, 웹 접근성.</p><a href="https://github.com/devmuhyeon">GitHub 프로필</a></div>
+      <noscript><p>JavaScript가 비활성화되어 일반 열람 모드를 표시합니다.</p></noscript>
+    </section>
+  </main>
+</div>
+</body>
+</html>

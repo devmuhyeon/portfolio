@@ -1,7 +1,7 @@
 /* global jQuery, PORTFOLIO_DATA */
 (function (jq) {
   'use strict';
-  if (!jq || !window.PORTFOLIO_DATA) return;
+  if (!jq || !window.PORTFOLIO_DATA || !window.PortfolioAssets) return;
   jq(function () {
     var data = jq.map(window.PORTFOLIO_DATA, function(r){return {id:r[0],parent:r[1],title:r[2],dialogue:r[3]||'',detail:r[4]||'',choice:r[5]||'',url:r[6]||'',keywords:r[7]||''};});
     var byId = Object.create(null), kids = Object.create(null), current = 'home', searching = false, composing = false, reduced = false, pendingFocus = null, introTimer;
@@ -24,9 +24,9 @@
     function showChoice(id,label){label=label||byId[id].choice||byId[id].title;var kind=choiceIcons[id]||choiceIcons[trail(id)[1]]||'choice-chat';var a=link(id,label).addClass('choice').prepend(icon(kind));jq('#choices').append(jq('<li>').append(a));}
     function render(id,move){
       var old=current;searching=false;stopIntro(false);jq('#related').prop('hidden',true);jq('#results').empty();jq('#extra').empty();
-      if(id==='classic'){current=id;jq('#game').prop('hidden',true);jq('#classic').prop('hidden',false);jq('#nav_list a').removeAttr('aria-current');if(move)jq('#classic_title').trigger('focus');pendingFocus=null;return;}
+      if(id==='classic'){current=id;jq('.game_shell').addClass('classic_mode');jq('#game').prop('hidden',true);jq('#classic').prop('hidden',false);jq('#nav_list a').removeAttr('aria-current');if(move)jq('#classic_title').trigger('focus');pendingFocus=null;return;}
       var n=byId[id]||byId.home;id=n.id;current=id;var p=trail(id);
-      jq('#classic').prop('hidden',true);jq('#game').prop('hidden',false).toggleClass('home',id==='home');jq('#nav_list a').removeAttr('aria-current').filter(function(){return jq(this).attr('data-node')===(p[1]||'home');}).attr('aria-current','true');
+      jq('.game_shell').removeClass('classic_mode');jq('#classic').prop('hidden',true);jq('#game').prop('hidden',false).toggleClass('home',id==='home');jq('#nav_list a').removeAttr('aria-current').filter(function(){return jq(this).attr('data-node')===(p[1]||'home');}).attr('aria-current','true');
       jq('#crumb_wrap').prop('hidden',id==='home');jq('#crumb').empty();jq.each(p,function(i,k){var item=jq('<li>');if(i===p.length-1)item.attr('aria-current','page').text(byId[k].title);else item.append(link(k));jq('#crumb').append(item);});
       jq('#dialogue_title').text(id==='home'?'첫 만남':n.title);jq('#dialogue').empty();jq.each(n.dialogue.split('\n\n'),function(_,part){jq('#dialogue').append(jq('<p>').text(part));});jq('#detail').text(n.detail).prop('hidden',!n.detail);
       if(n.url)jq('#extra').append(jq('<a>').attr('href',n.url).text(n.title+' 사이트 방문'));
