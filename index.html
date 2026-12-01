@@ -6,11 +6,11 @@
   <title>김무현 | Interactive Portfolio</title>
   <meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="assets/game-v9.css?v=10">
+  <link rel="stylesheet" href="assets/game-v9.css?v=11">
   <script defer src="assets/vendor/jquery-3.6.1.min.js"></script>
   <script defer src="assets/asset-map.js?v=8"></script>
   <script defer src="data/portfolio.js"></script>
-  <script defer src="assets/app.js?v=5"></script>
+  <script defer src="assets/app.js?v=11"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -39,6 +39,7 @@
           <div id="dialogue"></div>
           <p id="detail" hidden></p>
           <div id="extra"></div>
+          <div class="return_module" id="return_module" hidden><button type="button" id="back" hidden>← 이전 대화</button><a id="home_link" href="#/home" hidden>처음으로</a></div>
         </section>
         <section id="choice_area" aria-labelledby="choice_heading">
           <h2 id="choice_heading" class="sr_only">대화 선택지</h2>
@@ -47,7 +48,6 @@
         <section id="related" aria-labelledby="related_title" hidden>
           <h2 id="related_title">관련 정보</h2><ul id="results"></ul>
         </section>
-        <div class="return_module"><button type="button" id="back" hidden>← 이전 대화</button><a id="home_link" href="#/home" hidden>처음으로</a></div>
       </div>
       <form id="ask" class="input_module">
         <img class="input_icon" data-asset="icons-input-chat" alt="">
