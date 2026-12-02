@@ -2,15 +2,17 @@
 .presentation_mode{grid-template-rows:minmax(0,1fr)}
 .presentation_mode .scene_layers,.presentation_mode .game_header{display:none}
 .presentation{position:relative;isolation:isolate;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;color:#25233f;background:#817590}
-.presentation_scene{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.presentation_scene{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;container-type:size}
 .presentation_room{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:brightness(.78)}
 .presentation_prop{position:absolute;object-fit:fill;max-width:none;pointer-events:none}
 .presentation_rug{left:2.25%;top:79.33%;width:36.25%;height:20%}
 .presentation_bookshelf{left:2.19%;top:17.33%;width:13.44%;height:49.78%}
 .presentation_desk{left:0;top:67.33%;width:12.81%;height:18.78%}
 .presentation_plant{left:2.38%;top:52.56%;width:6.5%;height:18.11%}
-.presentation_beam{left:16.25%;top:11.22%;width:80%;height:71.11%;animation:projector_light .55s ease-out both}
-.presentation_projector{left:3.81%;top:3.11%;width:16.25%;height:13.89%}
+/* Lens center (202,73) in projector.svg's 260×125 viewBox.
+   Match the contained projector artwork at every scene aspect ratio. */
+.presentation_beam{--beam_x:calc(11.935% + min(4.5cqw,8.00064cqh));--beam_y:calc(10.055% + min(.65625cqw,1.16676cqh));left:16.435%;top:11.222%;width:79.6275%;height:71.108%;left:var(--beam_x);top:var(--beam_y);width:calc(96.0625% - var(--beam_x));height:calc(82.33% - var(--beam_y));animation:projector_light .55s ease-out both}
+.presentation_projector{left:3.81%;top:3.11%;width:16.25%;height:13.89%;object-fit:contain}
 .presentation_housing{left:25.75%;top:8.56%;width:71.875%;height:5.56%}
 .presentation_character{left:16.125%;top:42.78%;width:10.625%;height:41.11%;object-fit:contain;object-position:center bottom}
 .presentation_screen{position:absolute;left:27.3125%;top:13.22%;width:68.75%;height:69.11%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;background:url("art/presentation/screen-surface.svg?v=3") center/contain no-repeat;animation:screen_unroll .5s ease-out both}
@@ -41,22 +43,20 @@
 .presentation_details{margin-top:auto;min-width:0}
 .presentation_details summary{cursor:pointer}
 .presentation_details p+p{margin-top:10px}
-.presentation_caption{position:absolute;left:29%;bottom:4%;width:65%;margin:0;padding:12px 20px;border:2px solid #292743;border-radius:12px;background:#fbf5ef;color:#292743;font-size:1rem;line-height:1.5}
-.presentation_caption strong{margin-right:12px}
 .presentation :focus-visible,.presentation_open:focus-visible{outline:3px solid #005dcc;outline-offset:3px}
 @keyframes projector_light{from{opacity:0}to{opacity:1}}
 @keyframes screen_unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(max-width:1250px){.presentation_projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1000px),(max-height:480px){
  .presentation_mode.game_shell{grid-template-rows:minmax(0,1fr);overflow:hidden}
- .presentation_scene .presentation_prop,.presentation_caption{display:none}
+ .presentation_scene .presentation_prop{display:none}
  .presentation_screen{inset:12px;width:auto;height:auto;background:#fbf9f5;border:3px solid #292743;border-radius:12px}
  .presentation_screen_inner{width:100%;height:100%;margin:0;padding:clamp(10px,2vw,18px)}
 }
 @media(max-width:650px){.presentation_projects{grid-template-columns:minmax(0,1fr)}.presentation_screen{inset:8px}.presentation_header{gap:6px}.presentation_close{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.presentation_screen,.presentation_beam{animation:none}}
 .reduce .presentation_screen,.reduce .presentation_beam{animation:none}
-@media(forced-colors:active){.presentation_scene{display:none}.presentation_screen{background:Canvas;border:2px solid CanvasText}.presentation,.presentation_eyebrow,.presentation_note,.presentation_category,.presentation_card_note{color:CanvasText}.presentation_card,.presentation_caption{background:Canvas;color:CanvasText;border-color:CanvasText}.presentation_close,.presentation_open{background:ButtonFace;color:ButtonText;border-color:ButtonText}.presentation_link,.presentation_details summary{color:LinkText}.presentation :focus-visible,.presentation_open:focus-visible{outline-color:Highlight}}
+@media(forced-colors:active){.presentation_scene{display:none}.presentation_screen{background:Canvas;border:2px solid CanvasText}.presentation,.presentation_eyebrow,.presentation_note,.presentation_category,.presentation_card_note{color:CanvasText}.presentation_card{background:Canvas;color:CanvasText;border-color:CanvasText}.presentation_close,.presentation_open{background:ButtonFace;color:ButtonText;border-color:ButtonText}.presentation_link,.presentation_details summary{color:LinkText}.presentation :focus-visible,.presentation_open:focus-visible{outline-color:Highlight}}
 
 /* Fit cards to the actual inner width rather than the viewport width. */
 @container project_content (min-width:760px){.presentation_projects{grid-template-columns:repeat(3,minmax(0,1fr))}}
