@@ -6,13 +6,14 @@
   <title>김무현 | Interactive Portfolio</title>
   <meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="assets/game-v9.css?v=65">
+  <link rel="stylesheet" href="assets/game-v9.css?v=66">
   <link rel="stylesheet" href="assets/presentation.css?v=7">
+  <link rel="stylesheet" href="assets/basic.css?v=1">
   <script defer src="assets/vendor/jquery-3.6.1.min.js"></script>
   <script defer src="assets/asset-map.js?v=26"></script>
   <script defer src="data/portfolio.js?v=28"></script>
   <script defer src="data/projects.js?v=1"></script>
-  <script defer src="assets/app.js?v=43"></script>
+  <script defer src="assets/app.js?v=44"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -23,6 +24,7 @@
   <symbol id="portfolio_icon_skills" viewBox="0 0 24 24"><path d="M7 6 2 12l5 6M17 6l5 6-5 6M15 3 9 21"/></symbol>
   <symbol id="portfolio_icon_contact" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="portfolio_icon_chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></symbol>
+  <symbol id="portfolio_icon_classic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h6"/></symbol>
   <symbol id="portfolio_icon_projector" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v5M8 21h8M7 7h10M7 10h6"/></symbol>
   <symbol id="portfolio_icon_send" viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 4-9-4-9Zm4 9h14"/></symbol>
 </svg>
@@ -95,6 +97,24 @@
           </div>
           <div id="presentation_detail" class="presentation_scroll" role="region" aria-label="프로젝트 상세" tabindex="0" hidden></div>
         </div>
+      </div>
+    </section>
+    <section id="classic" class="basic_view" aria-labelledby="basic_title" hidden>
+      <header class="basic_header"><a class="basic_brand" href="#basic_title" data-basic-scroll>KMH<span>.</span></a><nav aria-label="기본형 주요 메뉴"><a href="#basic_about" data-basic-scroll>소개</a><a href="#basic_work" data-basic-scroll>프로젝트</a><a href="#basic_lab" data-basic-scroll>기술</a><a href="#basic_contact" data-basic-scroll>연락처</a></nav><a href="#/home" id="game_link" class="basic_switch">대화형 <span aria-hidden="true">↗</span></a></header>
+      <div class="basic_wrap">
+        <div class="basic_hero">
+          <div class="basic_hero_text"><p class="basic_label">WEB PUBLISHER / UI ENGINEERING</p><h1 id="basic_title" tabindex="-1">KIM<br>MUHYEON<span>.</span></h1><p>누구나 사용할 수 있는 웹을 설계하고 구현합니다.</p><a href="#basic_work" data-basic-scroll>프로젝트 살펴보기 ↓</a></div>
+          <div class="basic_visual" aria-hidden="true"><div class="basic_grid"></div><div class="basic_cube"><div class="basic_face basic_front">HTML</div><div class="basic_face basic_right">CSS</div><div class="basic_face basic_top">UI</div><div class="basic_face basic_back"></div><div class="basic_face basic_left"></div><div class="basic_face basic_bottom"></div></div><p>STRUCTURE / INTERACTION / ACCESSIBILITY</p></div>
+        </div>
+        <section class="basic_section" aria-labelledby="basic_about"><p class="basic_label">01 / ABOUT</p><h2 id="basic_about" tabindex="-1">구조를 이해하고,<br>사용성을 구현합니다.</h2><p>웹표준과 웹접근성을 기준으로 PC·모바일 화면을 구현합니다. 웹에이전시의 신규 구축부터 고용24의 대규모 공공서비스 운영까지 경험했습니다.</p><div class="basic_metrics"><div><strong>35</strong><span>웹에이전시 참여 프로젝트</span></div><div><strong>2,000+</strong><span>웹 접근성 조사 페이지(약)</span></div><div><strong>97.4 / 97.5%</strong><span>고용24 PC·모바일 품질인증 결과</span></div></div><ol class="basic_timeline"><li><strong>의료 분야</strong><p>원무관리부 총무팀 및 수술 지원 경험</p></li><li><strong>소프트상상</strong><p>웹디자인 · 반응형 웹 구축 · 퍼블리싱</p></li><li><strong>고용24 사업단</strong><p>PC·모바일 적응형 웹 · 공통 UI · 웹 접근성</p></li></ol></section>
+        <section class="basic_section" aria-labelledby="basic_work"><p class="basic_label">02 / SELECTED WORK</p><h2 id="basic_work" tabindex="-1">주요 프로젝트</h2><p>프로젝트 이미지는 실제 화면이 아닌 개념도입니다.</p><ul class="basic_projects"><li><article class="basic_project"><img src="assets/art/presentation/projects/work24.svg" alt="" width="480" height="270"><div><p class="basic_label">01 / 공공서비스 운영</p><h3>고용24 통합 유지관리</h3><p>PC·모바일 적응형 화면 구축, 신규 서비스 및 기존 UI 개선.</p><a href="https://www.work24.go.kr/">고용24 통합 유지관리 사이트 방문 ↗</a></div></article></li>
+<li><article class="basic_project"><img src="assets/art/presentation/projects/jincheon.svg" alt="" width="480" height="270"><div><p class="basic_label">02 / 공공기관 구축</p><h3>진천군청</h3><p>메인·서브페이지 디자인, 공통 레이아웃 및 UI 설계, 부속사이트 반응형 퍼블리싱.</p><a href="https://www.jincheon.go.kr/">진천군청 사이트 방문 ↗</a></div></article></li>
+<li><article class="basic_project"><img src="assets/art/presentation/projects/cert.svg" alt="" width="480" height="270"><div><p class="basic_label">03 / 웹 접근성 품질인증</p><h3>고용24 웹 접근성 대응</h3><p>약 2,000페이지 조사, 오류 문서화 및 재검수. 서비스 품질인증 획득에 기여.</p><p>97.4% / 97.5%는 서비스의 PC·모바일 심사 결과입니다.</p></div></article></li>
+<li><article class="basic_project"><img src="assets/art/presentation/projects/ut.svg" alt="" width="480" height="270"><div><p class="basic_label">04 / UI/UX 검증</p><h3>전체 메뉴 및 GNB 개선 사후평가</h3><p>오프라인 UT를 온라인으로 전환해 두 평가 합산 약 1,500명 규모로 확대하고 운영 비용 절감에 기여.</p></div></article></li>
+<li><article class="basic_project"><img src="assets/art/presentation/projects/datepicker.svg" alt="" width="480" height="270"><div><p class="basic_label">05 / 공통 UI 개선</p><h3>공통 Datepicker 라이브러리</h3><p>웹 접근성, PC·모바일 환경 및 적용 편의성을 고려한 공통 UI 라이브러리 구축.</p></div></article></li>
+<li><article class="basic_project"><img src="assets/art/presentation/projects/automation.svg" alt="" width="480" height="270"><div><p class="basic_label">06 / 업무 효율화</p><h3>팀 통합 업무관리 시스템</h3><p>JSON 기반 데이터 연계로 팀 전체의 업무 현황, 일정 및 보고 자료 통합 관리.</p></div></article></li></ul></section>
+        <section class="basic_section" aria-labelledby="basic_lab"><p class="basic_label">03 / UI &amp; ACCESSIBILITY</p><h2 id="basic_lab" tabindex="-1">기술을 경험하다.</h2><div class="basic_lab"><div><h3>시맨틱 마크업</h3><p>HTML5의 의미 있는 구조와 키보드 탐색을 고려합니다.</p><details><summary>마크업 예시 열기</summary><pre><code>&lt;button type="button"&gt;선택&lt;/button&gt;</code></pre><p>네이티브 버튼은 Enter와 Space 입력을 기본 지원합니다.</p></details></div><div><h3>반응형 레이아웃</h3><p>CSS Grid와 Flexbox로 다양한 화면을 지원합니다.</p><div class="basic_demo" aria-hidden="true"><span></span><span></span><span></span></div></div><div><h3>웹 접근성</h3><p>명확한 포커스, 대체 텍스트, 명도 대비, 모션 감소 설정을 고려합니다.</p><a href="#basic_contact" data-basic-scroll>키보드로 다음 영역 이동</a></div></div></section>
+        <section class="basic_section basic_contact" aria-labelledby="basic_contact"><p class="basic_label">04 / CONTACT</p><h2 id="basic_contact" tabindex="-1">함께 더 나은 웹을.</h2><p><a href="mailto:dev.muhyeon@gmail.com">dev.muhyeon@gmail.com</a></p><p><a href="tel:+821029893792">010-2989-3792</a></p><p><a href="https://github.com/devmuhyeon">GitHub ↗</a></p></section>
       </div>
     </section>
   </main>
