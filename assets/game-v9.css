@@ -267,3 +267,7 @@ img{display:block;max-width:100%}
 .send_module .portfolio_icon{width:28px;height:28px}
 @media(max-width:650px){.input_icon{display:none}}
 @media(forced-colors:active){.input_icon{color:CanvasText}.portfolio_icon{stroke:currentColor}}
+
+/* Previously selected dialogue choices remain fully interactive. */
+#choices .choice.is_visited{color:#62616e}
+@media(forced-colors:active){#choices .choice.is_visited{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}}

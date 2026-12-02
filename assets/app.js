@@ -5,6 +5,7 @@
   jq(function () {
     var data = jq.map(window.PORTFOLIO_DATA, function(r){return {id:r[0],parent:r[1],title:r[2],dialogue:r[3]||'',detail:r[4]||'',choice:r[5]||'',url:r[6]||'',keywords:r[7]||''};});
     var byId = Object.create(null), kids = Object.create(null), current = 'home', searching = false, composing = false, reduced = false, pendingFocus = null, introTimer, hasTurn = false, pendingPrompt = '', started = false, lastGame = null;
+    var visitedChoices=Object.create(null);
     var rootIcons={home:'home',about:'about',career:'career',projects:'projects',skills:'skills',contact:'contact',education:'choice-education',question:'choice-chat'};
     var rootLabels={home:'처음으로',about:'소개',career:'경력',projects:'프로젝트',skills:'스킬',contact:'연락하기'};
     jq.each(data,function(_,n){byId[n.id]=n;(kids[n.parent]||(kids[n.parent]=[])).push(n.id);});
@@ -51,7 +52,7 @@
     function setMotion(value){reduced=value;jq('html').toggleClass('reduce',value);if(value)stopIntro();try{localStorage.setItem('portfolioReduce',value?'1':'0');}catch(e){}}
     function go(id,restore){pendingFocus=restore||null;var h=id==='classic'?'#/classic':hashFor(id);if(location.hash===h){render(id,true);}else{location.hash=h;}}
     function dialogueIcon(name){return jq('<svg xmlns="http://www.w3.org/2000/svg" class="portfolio_icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#portfolio_icon_'+name+'"></use></svg>');}
-    function showChoice(id,label){label=label||byId[id].choice||byId[id].title;var a=link(id,label).addClass('choice');if(trail(id).length===2)a.prepend(dialogueIcon(id));jq('#choices').append(jq('<li>').append(a));}
+    function showChoice(id,label){label=label||byId[id].choice||byId[id].title;var a=link(id,label).addClass('choice');if(visitedChoices[id])a.addClass('is_visited').attr('aria-label',label+' (이미 선택한 대화)');if(trail(id).length===2)a.prepend(dialogueIcon(id));jq('#choices').append(jq('<li>').append(a));}
 
     var presentationOpener=null,presentationScroll=0,projectOpener=null,projectListScroll=0;
     function addPresentationButton(id){
@@ -171,7 +172,7 @@
     try{reduced=localStorage.getItem('portfolioReduce')==='1';}catch(e){}if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)reduced=true;setMotion(reduced);
     if(first==='home'&&!reduced){jq('.game_shell').addClass('intro');introTimer=setTimeout(function(){stopIntro();},1050);}
     jq(window).on('hashchange',function(){var id=route();if(id)render(id,true);});
-    jq(document).on('click','a[href^="#/"]',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.which>1)return;var h=jq(this).attr('href');if(h!=='#/classic'){pendingPrompt=jq(this).closest('#results').length?((byId[jq(this).attr('data-node')]||{}).title||jq.trim(jq(this).text())):jq.trim(jq(this).text());}else{pendingPrompt='';}if(h===location.hash){e.preventDefault();render(route()||'home',true);}});
+    jq(document).on('click','a[href^="#/"]',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.which>1)return;var choiceId=jq(this).attr('data-node');if(jq(this).is('#choices .choice')&&choiceId&&byId[choiceId])visitedChoices[choiceId]=true;var h=jq(this).attr('href');if(h!=='#/classic'){pendingPrompt=jq(this).closest('#results').length?((byId[jq(this).attr('data-node')]||{}).title||jq.trim(jq(this).text())):jq.trim(jq(this).text());}else{pendingPrompt='';}if(h===location.hash){e.preventDefault();render(route()||'home',true);}});
     jq(document).on('click','#start_dialogue',function(){started=true;pendingPrompt='';render('home',true);});
     jq('#game_link').on('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.which>1)return;e.preventDefault();go(lastGame?lastGame.id:'home');});
     jq('#back').on('click',back);jq(document).on('click','#ask_shortcut',function(){jq('#question').trigger('focus');});
