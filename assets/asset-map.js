@@ -19,7 +19,7 @@ window.PortfolioAssets = {
   "icons-choice-projects": "assets/art/icons/choice-projects.svg",
   "icons-choice-skills": "assets/art/icons/choice-skills.svg",
   "icons-contact": "assets/art/icons/contact.svg",
-  "icons-home": "assets/art/icons/home.svg?v=3",
+  "icons-home": "assets/art/icons/home.svg?v=4",
   "icons-input-chat": "assets/art/icons/input-chat.svg",
   "icons-projects": "assets/art/icons/projects.svg",
   "icons-send": "assets/art/icons/send.svg",
