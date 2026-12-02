@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#817590"/><stop offset="1" stop-color="#a79aaf"/></linearGradient><linearGradient id="floor" x2="0" y2="1"><stop stop-color="#8e7180"/><stop offset="1" stop-color="#b08e93"/></linearGradient></defs>
+<path fill="url(#wall)" d="M0 0H1600V690H0Z"/>
+<path fill="#6e617e" d="M0 0H1600V30H0Z"/>
+<path fill="#b6a9bd" d="M0 30H1600V38H0Z"/>
+<path d="M0 40H1600M0 650H1600" fill="none" stroke="#72657f" stroke-width="3"/>
+<path fill="#94839e" d="M0 44H26V650H0ZM1574 44H1600V650H1574Z"/>
+<path fill="#695469" d="M0 650H1600V684H0Z"/><path fill="#c0a4ad" d="M0 650H1600V656H0Z"/>
+<path fill="url(#floor)" d="M0 684H1600V900H0Z"/>
+<g fill="none" stroke="#765e71" stroke-width="2" opacity=".55"><path d="M0 730H1600M0 791H1600M0 866H1600"/><path d="M235 684L0 900M460 684L335 900M685 684L664 900M910 684L995 900M1135 684L1324 900M1360 684L1600 900"/></g>
+<path d="M0 684H1600" stroke="#5d4d65" stroke-width="5"/>
+</svg>
