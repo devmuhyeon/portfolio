@@ -15,7 +15,7 @@
 .presentation_projector{left:3.81%;top:3.11%;width:16.25%;height:13.89%;object-fit:contain}
 .presentation_housing{left:25.75%;top:8.56%;width:71.875%;height:5.56%}
 .presentation_character{left:16.125%;top:42.78%;width:10.625%;height:41.11%;object-fit:contain;object-position:center bottom}
-.presentation_screen{position:absolute;left:27.3125%;top:13.22%;width:68.75%;height:69.11%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;background:url("art/presentation/screen-surface.svg?v=3") center/contain no-repeat;animation:screen_unroll .5s ease-out both}
+.presentation_screen{position:absolute;left:27.3125%;top:13.22%;width:68.75%;height:69.11%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;background:url("art/presentation/screen-surface.svg?v=4") center/contain no-repeat;animation:screen_unroll .5s ease-out both}
 /* Match the SVG's 1100:622 intrinsic ratio without enlarging the screen. */
 .presentation_screen_inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);flex:0 0 auto;min-width:0;min-height:0;width:100%;height:100%;width:min(100cqw,176.8488cqh);height:min(100cqh,56.5455cqw);max-width:100%;max-height:100%;margin:0;padding:clamp(12px,1.7cqw,24px);padding-bottom:calc(clamp(12px,1.7cqw,24px) + 2.75cqh);gap:8px;overflow:hidden;container-type:inline-size;container-name:project_content}
 .presentation_header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;max-width:100%;overflow-wrap:anywhere}
