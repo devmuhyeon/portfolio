@@ -6,14 +6,13 @@
   <title>김무현 | Interactive Portfolio</title>
   <meta name="description" content="웹퍼블리셔 김무현의 대화형 경력 포트폴리오">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-  <link rel="stylesheet" href="assets/game-v9.css?v=64">
-  <link rel="stylesheet" href="assets/classic.css?v=26">
+  <link rel="stylesheet" href="assets/game-v9.css?v=65">
   <link rel="stylesheet" href="assets/presentation.css?v=7">
   <script defer src="assets/vendor/jquery-3.6.1.min.js"></script>
-  <script defer src="assets/asset-map.js?v=25"></script>
-  <script defer src="data/portfolio.js?v=27"></script>
+  <script defer src="assets/asset-map.js?v=26"></script>
+  <script defer src="data/portfolio.js?v=28"></script>
   <script defer src="data/projects.js?v=1"></script>
-  <script defer src="assets/app.js?v=42"></script>
+  <script defer src="assets/app.js?v=43"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -24,11 +23,10 @@
   <symbol id="portfolio_icon_skills" viewBox="0 0 24 24"><path d="M7 6 2 12l5 6M17 6l5 6-5 6M15 3 9 21"/></symbol>
   <symbol id="portfolio_icon_contact" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="portfolio_icon_chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h7"/></symbol>
-  <symbol id="portfolio_icon_classic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h6"/></symbol>
   <symbol id="portfolio_icon_projector" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v5M8 21h8M7 7h10M7 10h6"/></symbol>
   <symbol id="portfolio_icon_send" viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 4-9-4-9Zm4 9h14"/></symbol>
 </svg>
-<div class="game_shell classic_mode">
+<div class="game_shell">
   <div class="scene_layers" aria-hidden="true">
     <img class="scene_room" data-asset="room-background" alt="">
     <img class="character" data-asset="character-original-wave" alt="">
@@ -98,57 +96,6 @@
           <div id="presentation_detail" class="presentation_scroll" role="region" aria-label="프로젝트 상세" tabindex="0" hidden></div>
         </div>
       </div>
-    </section>
-    <section id="classic" aria-labelledby="classic_title">
-      <header class="resume_header">
-        <div class="resume_wrap resume_header_inner">
-          <a class="resume_brand" href="#classic_top" data-resume-scroll>KMH<span>.</span><span class="sr_only"> 포트폴리오 상단</span></a>
-          <nav aria-label="일반모드 주요 메뉴"><ul class="resume_nav">
-            <li><a href="#classic_about" data-resume-scroll>About</a></li><li><a href="#classic_work" data-resume-scroll>Work</a></li><li><a href="#classic_skills" data-resume-scroll>Skills</a></li><li><a href="#classic_journey" data-resume-scroll>Journey</a></li><li><a href="#classic_contact" data-resume-scroll>Contact</a></li>
-          </ul></nav>
-          <a href="#/home" id="game_link" class="resume_switch" hidden><img data-asset="icons-classic" alt="">대화형</a>
-        </div>
-      </header>
-      <div id="classic_top" class="resume_wrap resume_hero" tabindex="-1">
-        <p class="resume_eyebrow">WEB PUBLISHER <span>·</span> PORTFOLIO 2026</p>
-        <h1 id="classic_title" tabindex="-1">KIM<br>MUHYEON<span>.</span><span class="sr_only"> 김무현</span></h1>
-        <div class="resume_hero_bottom">
-          <p class="resume_intro">경험을 쌓고, 본질을 고민하며,<br>더 나은 방식을 만드는 사람.</p>
-          <div><p>웹 표준과 접근성을 기반으로 공공서비스 및 기업 웹사이트의 화면을 구현하고 운영하는 웹퍼블리셔 김무현입니다.</p><a class="resume_cta" href="#classic_work" data-resume-scroll>작업 보기 <span aria-hidden="true">↘</span></a></div>
-        </div>
-      </div>
-      <div class="resume_band"><div class="resume_wrap resume_metrics">
-        <div><strong>4<span>년+</span></strong><p>웹 분야 실무 경력</p><small>2022.09 시작 · 2026.12 기준</small></div>
-        <div><strong>2,000<span>+</span></strong><p>접근성 조사 규모 (약)</p><small>고용24 PC·Mobile 페이지</small></div>
-        <div><strong>97.4<span>%</span> / 97.5<span>%</span></strong><p>고용24 웹 접근성 심사 결과</p><small>2025년 PC / Mobile · 서비스 전체 점수</small></div>
-      </div></div>
-      <div id="classic_content" class="resume_wrap">
-        <section id="classic_about" class="resume_section resume_about" tabindex="-1" aria-labelledby="resume_about_title">
-          <p class="resume_eyebrow">01 / ABOUT</p><h2 id="resume_about_title">경험을 쌓고,<br>더 나은 방식을 고민합니다.</h2>
-          <div class="resume_about_grid"><p class="resume_lead">의료경영학, 병원 총무 및 수술 보조, 웹디자인을 거쳐 웹퍼블리셔가 되었습니다. 서로 다른 경험들이 쌓여 지금의 업무 방식과 판단 기준을 만들었습니다.</p><div><p>기존 방식의 이유를 고민하고, 더 나은 구조를 찾는 것을 좋아합니다. 웹 접근성과 유지보수성을 고려하며, 결과물이 실제 업무 개선으로 이어질 때 성취감을 느낍니다.</p><a class="resume_text_link" href="#classic_journey" data-resume-scroll>경력 자세히 보기 <span aria-hidden="true">↗</span></a></div></div>
-        </section>
-        <section id="classic_work" class="resume_section" tabindex="-1" aria-labelledby="resume_work_title">
-          <p class="resume_eyebrow">02 / SELECTED WORK</p><div class="resume_section_head"><h2 id="resume_work_title">Selected work.</h2><p>공공서비스 운영, 접근성 개선, 사용자 테스트 및 웹사이트 구축.</p></div>
-          <div class="resume_projects">
-            <article class="resume_project"><div class="resume_project_visual work_blue" aria-hidden="true"><small>01 / PUBLIC SERVICE</small><b>고용24<span>.</span></b><span>PC · MOBILE / WEB PUBLISHING</span></div><div class="resume_project_body"><p class="resume_meta">2025.06 시작 · 공공서비스 운영</p><h3>고용24 통합 유지관리</h3><p>PC·Mobile 적응형 화면 구축, 신규 서비스 및 기존 UI 개선.</p><a href="https://www.work24.go.kr/" class="resume_text_link">고용24 사이트 방문 <span aria-hidden="true">↗</span></a></div></article>
-            <article class="resume_project"><div class="resume_project_visual work_green" aria-hidden="true"><small>02 / ACCESSIBILITY</small><b>97.4 / 97.5<span>%</span></b><span>PC / MOBILE · 2025</span></div><div class="resume_project_body"><p class="resume_meta">2025 · 웹 접근성 품질인증</p><h3>고용24 웹 접근성 대응</h3><p>약 2,000페이지 조사, 오류 문서화 및 수정 결과 재검수. 서비스 품질인증 획득에 기여.</p><details><summary>세부 역할 보기</summary><p>페이지별 오류 분석과 개선 필요사항을 개발 담당자에게 전달하고 반영 결과를 확인했습니다. 점수는 개인 성과가 아닌 해당 서비스의 심사 결과입니다.</p></details></div></article>
-            <article class="resume_project"><div class="resume_project_visual work_purple" aria-hidden="true"><small>03 / USER TEST</small><b>1,500<span>명 규모</span></b><span>USER TEST / ONLINE</span></div><div class="resume_project_body"><p class="resume_meta">2026.06 · UI/UX 검증</p><h3>전체 메뉴 및 GNB 개선 사후평가</h3><p>오프라인 UT를 온라인으로 전환하여 두 평가 합산 약 1,500명 규모로 확대하고 운영 비용 절감에 기여했습니다.</p><details><summary>세부 역할 보기</summary><p>과업 수행시간과 클릭 경로 및 응답 수집, 웹사이트·Google Apps Script·Google Sheets 연동으로 데이터를 자동 축적했습니다. 호스팅 및 도메인 비용만으로 조사 환경을 운영했습니다.</p></details></div></article>
-            <article class="resume_project"><div class="resume_project_visual work_sand" aria-hidden="true"><small>04 / PUBLIC WEBSITE</small><b>진천군청<span>.</span></b><span>DESIGN / RESPONSIVE WEB</span></div><div class="resume_project_body"><p class="resume_meta">2023.11–2024.04 · 공공기관 구축</p><h3>진천군청</h3><p>메인·서브페이지 디자인, 공통 레이아웃 및 UI 설계, 부속사이트 반응형 퍼블리싱.</p><a class="resume_text_link" href="https://www.jincheon.go.kr/">진천군청 사이트 방문 <span aria-hidden="true">↗</span></a></div></article>
-            <article class="resume_project"><div class="resume_project_visual work_green" aria-hidden="true"><small>05 / COMPONENT</small><b>Datepicker.</b><span>COMMON UI / JQUERY</span></div><div class="resume_project_body"><p class="resume_meta">공통 UI 개선</p><h3>공통 Datepicker 라이브러리</h3><p>기능 및 디자인 요구사항에 맞춘 라이브러리를 구축하고 웹 접근성, PC·모바일 환경, 적용 편의성을 고려했습니다.</p><a class="resume_text_link" href="#/projects/datepicker">대화형 상세 보기 <span aria-hidden="true">↗</span></a></div></article>
-            <article class="resume_project"><div class="resume_project_visual work_purple" aria-hidden="true"><small>06 / WORKFLOW</small><b>JSON.</b><span>TEAM / WORK MANAGEMENT</span></div><div class="resume_project_body"><p class="resume_meta">업무 효율화</p><h3>팀 통합 업무관리 시스템</h3><p>JSON 기반 업무 데이터 연계로 반복적인 수기 입력을 줄이고 팀 전체의 업무 현황, 일정 및 보고 자료를 통합 관리하도록 구축했습니다.</p><a class="resume_text_link" href="#/projects/automation">대화형 상세 보기 <span aria-hidden="true">↗</span></a></div></article>
-          </div>
-          <details class="resume_more"><summary>그 외 참여 프로젝트</summary><div id="resume_other_work"><article><h3>충북미디어교육센터</h3><p>2024.12 · 서브페이지 콘텐츠 디자인 및 퍼블리싱</p></article><article><h3>삼척어린이과학관</h3><p>2023.09 · 서브페이지 콘텐츠 디자인 및 퍼블리싱</p></article><article><h3>기업 웹사이트 및 웹 카탈로그</h3><p>기업별 제품·기술 콘텐츠 디자인 및 퍼블리싱, 웹 카탈로그 제작, 메인 비주얼 영상 제작 및 편집 등 35건의 에이전시 프로젝트에 참여했습니다.</p></article></div></details>
-        </section>
-        <section id="classic_skills" class="resume_section" tabindex="-1" aria-labelledby="resume_skills_title">
-          <p class="resume_eyebrow">03 / WHAT I DO</p><h2 id="resume_skills_title">What I do.</h2>
-          <div class="resume_skills"><article><span>01</span><h3>Web Publishing</h3><p>HTML · CSS · 시맨틱 마크업 · 반응형·적응형 웹</p></article><article><span>02</span><h3>UI Development</h3><p>JavaScript · jQuery · 공통 컴포넌트 · JSP 연계</p></article><article><span>03</span><h3>Web Accessibility</h3><p>키보드 접근 · 포커스 관리 · ARIA · 품질인증 대응</p></article><article><span>04</span><h3>Design &amp; Collaboration</h3><p>Figma · Photoshop · Illustrator · Premiere Pro · After Effects</p></article><article><span>05</span><h3>AI 활용</h3><p>직접 요구사항과 구조를 설계하고 AI를 보조적으로 활용하며 결과를 검증합니다.</p></article><article><span>06</span><h3>개발 환경</h3><p>PHP · JSP · Eclipse 기반 IDE · 형상관리 프로그램</p></article></div>
-        </section>
-        <section id="classic_journey" class="resume_section" tabindex="-1" aria-labelledby="resume_journey_title">
-          <p class="resume_eyebrow">04 / JOURNEY</p><h2 id="resume_journey_title">Career journey.</h2>
-          <ol class="resume_timeline"><li><p>2025.06 — 시작</p><div><h3>플레이스씨앤디</h3><p>대리 · 웹퍼블리셔</p><p>고용정보망 통합 유지관리 및 운영지원사업 / 고용24</p></div></li><li><p>2022.09 — 2025.03</p><div><h3>소프트상상</h3><p>개발사업부 · 웹디자인 및 퍼블리싱</p><p>기업·공공기관 웹사이트 구축 및 운영, 웹 카탈로그</p></div></li><li><p>2020.03 — 2021.10</p><div><h3>모태안여성병원</h3><p>총무 및 수술실 업무 (웹 분야 이전 경력)</p></div></li><li><p>2014.03 — 2020.02</p><div><h3>대전대학교 의료경영학과</h3><p>Adobe Certified Associate Photoshop 및 Premiere Pro · 2019 대청호 콘텐츠 공모전 금상</p></div></li></ol>
-        </section>
-      </div>
-      <footer id="classic_contact" class="resume_footer" tabindex="-1" aria-labelledby="resume_contact_title"><div class="resume_wrap"><p class="resume_eyebrow">05 / CONTACT</p><h2 id="resume_contact_title">Let's talk<span>.</span></h2><p>포트폴리오 및 채용 관련 문의는 아래 이메일 또는 휴대폰 번호로 연락해 주세요.</p><ul class="resume_contact_links"><li>이메일 : <a href="mailto:dev.muhyeon@gmail.com">dev.muhyeon@gmail.com</a></li><li>휴대폰 : <a href="tel:+821029893792">010-2989-3792</a></li></ul><a class="resume_cta" href="https://github.com/devmuhyeon">GitHub <span aria-hidden="true">↗</span></a><div class="resume_footer_bottom"><small>© 2026 Kim Muhyeon Portfolio</small><a href="#classic_top" data-resume-scroll>맨 위로 <span aria-hidden="true">↑</span></a></div></div></footer>
     </section>
   </main>
 </div>
