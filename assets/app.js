@@ -165,7 +165,7 @@
     }
     // Root choices intentionally use the original six-option layout.
     function navIcon(name){return jq('<img>').attr({src:asset('icons-'+name),alt:''});}
-    function initNav(){jq.each(['home','about','career','projects','skills','contact'],function(_,id){jq('#nav_list').append(jq('<li>').append(link(id,rootLabels[id]).addClass('nav_link').prepend(navIcon(rootIcons[id]))));});jq('#nav_list').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('nav_link').append(dialogueIcon('classic'),document.createTextNode('기본형'))));jq('#main_nav').prop('hidden',false);}
+    function initNav(){jq.each(['home','about','career','projects','skills','contact'],function(_,id){jq('#nav_list').append(jq('<li>').append(link(id,rootLabels[id]).addClass('nav_link').prepend(navIcon(rootIcons[id]))));});jq('#nav_list').append(jq('<li>').append(jq('<a>').attr('href','#/classic').addClass('nav_link').append(navIcon('classic'),document.createTextNode('기본형'))));jq('#main_nav').prop('hidden',false);}
 
     function normalize(s){return String(s||'').toLowerCase().replace(/[^0-9a-z가-힣.]+/g,' ').trim();}
     function search(q){var query=normalize(q),compact=query.replace(/ /g,''),terms=query.split(' ').filter(function(t){return t.length>=2&&!/^(어떤|있나요|있습니까|알려주세요|무엇|무엇인가요|어떻게|해주세요|궁금해요|가능한가요|대해서|대한|경험이|있어요|하나요)$/.test(t);}),ranks=[];if(!query)return ranks;

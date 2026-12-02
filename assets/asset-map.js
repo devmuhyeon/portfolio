@@ -39,5 +39,6 @@ window.PortfolioAssets = {
   "ui-header": "assets/art/ui/header.svg",
   "ui-nav-active": "assets/art/ui/nav-active.svg",
   "ui-nav-default": "assets/art/ui/nav-default.svg",
-  "room-background-source": "assets/art/room/background.png"
+  "room-background-source": "assets/art/room/background.png",
+  "icons-classic": "assets/art/icons/classic.svg?v=23"
 };
