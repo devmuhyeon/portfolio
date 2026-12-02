@@ -168,28 +168,28 @@ img{display:block;max-width:100%}
 
 /* Native retro scrollbars: preserve browser scrolling and accessibility. */
 @media (forced-colors: none) {
-  :is(.conversation_module,#main_nav,#classic,.game_shell) {
+  :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll) {
     scrollbar-width: auto;
     scrollbar-color: #bdb5e3 #302b4b;
   }
 
   /* Chromium and Safari: detailed track and thumb, without image assets. */
   @supports selector(::-webkit-scrollbar) {
-    :is(.conversation_module,#main_nav,#classic,.game_shell) {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll) {
       scrollbar-width: auto;
       scrollbar-color: auto;
     }
-    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll)::-webkit-scrollbar {
       width: 14px;
       height: 14px;
     }
-    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-track {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll)::-webkit-scrollbar-track {
       background: #302b4b;
       border: 1px solid #211e39;
       border-radius: 7px;
       box-shadow: inset 0 0 0 1px #625b82;
     }
-    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll)::-webkit-scrollbar-thumb {
       cursor: grab;
       background: #bdb5e3;
       border: 2px solid #302b4b;
@@ -198,23 +198,23 @@ img{display:block;max-width:100%}
       min-height: 36px;
       min-width: 36px;
     }
-    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb:hover {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll)::-webkit-scrollbar-thumb:hover {
       cursor: grab;
       background: #ffe69a;
       box-shadow: inset 0 0 0 1px #fff3c2;
     }
-    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-thumb:active {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll)::-webkit-scrollbar-thumb:active {
       cursor: grabbing;
       background: #f4ce73;
       box-shadow: inset 0 1px 0 #b48e44;
     }
-    :is(.conversation_module,#main_nav,#classic,.game_shell)::-webkit-scrollbar-corner {
+    :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll)::-webkit-scrollbar-corner {
       background: #302b4b;
     }
   }
 }
 @media (forced-colors: active) {
-  :is(.conversation_module,#main_nav,#classic,.game_shell) {
+  :is(.conversation_module,#main_nav,#classic,.game_shell,.presentation_scroll) {
     scrollbar-color: auto;
     scrollbar-width: auto;
   }
