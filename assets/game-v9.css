@@ -280,3 +280,10 @@ img{display:block;max-width:100%}
 @media(forced-colors:active){#choices .choice.is_visited{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}}
 
 .nav_link .portfolio_icon{width:clamp(19px,calc(var(--u)*2.45),38px);height:clamp(19px,calc(var(--u)*2.45),38px)}
+
+/* Keep official identifiers legible on a neutral background. */
+.game_shell img.project_logo {
+  padding: clamp(12px, 3vw, 28px) clamp(14px, 5vw, 45px);
+  object-fit: scale-down;
+  background: #fff;
+}

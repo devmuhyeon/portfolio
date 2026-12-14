@@ -21,3 +21,5 @@ The speech bubble, tail and nameplate are rendered in CSS. Dialogue text remains
 
 - 대화형 배경은 `index.html`의 `.scene_background`에서 선택합니다. 좁고 긴 화면(650px 이하, 가로·세로 비율 9:20 이하), 일반 모바일 세로 화면, 태블릿, 데스크톱 순으로 분기합니다.
 - 대표 이미지는 `data/projects.js`에서 프로젝트의 `image` 경로만 바꾸면 기본형과 대화형에 함께 반영됩니다. 실제 화면을 넣을 때는 `imageCaption`을 화면 설명으로 바꾸고, 본문에 없는 정보가 이미지에 있으면 `imageAlt`에 설명을 입력합니다.
+
+- 대표 이미지 출처는 [진천군청 누리집](https://www.jincheon.go.kr/)의 진천군 로고와 [한국고용정보원 고용24 앱](https://apps.apple.com/kr/app/id6478366140)의 공식 아이콘입니다. 로고에는 `imageType: "logo"`를 지정합니다.

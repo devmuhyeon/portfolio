@@ -6,13 +6,13 @@ window.PORTFOLIO_PROJECTS = [
     "category": "공공서비스 운영",
     "text": "JSP 기반 대국민 고용서비스의 PC·모바일 화면을 구축하고 운영했습니다.",
     "url": "https://www.work24.go.kr/",
-    "image": "assets/art/presentation/projects/work24.svg",
+    "image": "assets/art/presentation/projects/work24-official-icon.jpg",
+    "imageType": "logo",
     "work": [
       "Figma 시안을 바탕으로 신규 서비스를 구현하고 기존 화면을 개선했습니다.",
       "디자인·개발 담당자와 공통 UI 적용 범위를 조율하고 변경 화면을 운영 환경에서 검수했습니다."
     ],
-    "stack": "HTML · CSS · jQuery · JSP · Figma",
-    "imageCaption": "프로젝트 개념도"
+    "stack": "HTML · CSS · jQuery · JSP · Figma"
   },
   {
     "id": "cert",
@@ -72,11 +72,11 @@ window.PORTFOLIO_PROJECTS = [
     "category": "공공기관 구축",
     "text": "진천군청 웹사이트의 메인·서브 화면 디자인과 부속사이트 반응형 퍼블리싱에 참여했습니다.",
     "url": "https://www.jincheon.go.kr/",
-    "image": "assets/art/presentation/projects/jincheon.svg",
+    "image": "assets/art/presentation/projects/jincheon-official-logo.png",
+    "imageType": "logo",
     "work": [
       "공통 레이아웃과 UI 구조를 설계하고 화면별 콘텐츠를 시안에 맞게 구성했습니다."
     ],
-    "stack": "웹 UI 디자인 · 반응형 퍼블리싱",
-    "imageCaption": "프로젝트 개념도"
+    "stack": "웹 UI 디자인 · 반응형 퍼블리싱"
   }
 ];

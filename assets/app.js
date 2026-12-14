@@ -60,7 +60,7 @@
       jq('#extra').append(jq('<button>').attr({type:'button','data-presentation-open':'','aria-controls':'presentation'}).addClass('presentation_open').append(dialogueIcon('projector'),document.createTextNode('프로젝트 살펴보기')));
     }
     function projectImage(project, className){
-      return jq('<img>').attr({
+      var image=jq('<img>').attr({
         src:project.image,
         alt:project.imageAlt||'',
         width:480,
@@ -68,6 +68,8 @@
         loading:'lazy',
         decoding:'async'
       }).addClass(className);
+      if(project.imageType==='logo')image.addClass('project_logo');
+      return image;
     }
     function projectFigure(project, imageClass, captionClass){
       var figure=jq('<figure>').append(projectImage(project,imageClass));
