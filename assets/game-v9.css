@@ -283,7 +283,7 @@ img{display:block;max-width:100%}
 
 /* Keep official identifiers legible on a neutral background. */
 .game_shell img.project_logo {
-  padding: clamp(12px, 3vw, 28px) clamp(14px, 5vw, 45px);
-  object-fit: scale-down;
+  padding: clamp(14px, 2vw, 24px) clamp(20px, 5vw, 56px);
+  object-fit: contain;
   background: #fff;
 }

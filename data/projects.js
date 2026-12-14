@@ -6,7 +6,7 @@ window.PORTFOLIO_PROJECTS = [
     "category": "공공서비스 운영",
     "text": "JSP 기반 대국민 고용서비스의 PC·모바일 화면을 구축하고 운영했습니다.",
     "url": "https://www.work24.go.kr/",
-    "image": "assets/art/presentation/projects/work24-official-icon.jpg",
+    "image": "assets/art/presentation/projects/work24-horizontal-logo.png",
     "imageType": "logo",
     "work": [
       "Figma 시안을 바탕으로 신규 서비스를 구현하고 기존 화면을 개선했습니다.",
@@ -19,13 +19,14 @@ window.PORTFOLIO_PROJECTS = [
     "title": "고용24 웹 접근성 대응",
     "category": "웹 접근성 품질인증",
     "text": "퍼블리싱팀 2명이 고용24 PC·모바일 화면 약 2,000페이지를 조사했습니다.",
-    "image": "assets/art/presentation/projects/cert.svg",
+    "image": "assets/art/presentation/projects/wa-certification-mark.png",
+    "imageType": "logo",
+    "imageAlt": "과학기술정보통신부 웹 접근성 품질인증(WA) 마크",
     "work": [
       "접근성 오류마다 재현 위치와 개선 기준을 정리해 담당 개발사에 전달하고 수정 화면을 재검수했습니다.",
       "2025년 고용24 웹접근성 품질인증 심사 결과는 PC 97.4%, 모바일 97.5%였습니다."
     ],
-    "stack": "KWCAG · 키보드 탐색 · 시맨틱 마크업",
-    "imageCaption": "프로젝트 개념도"
+    "stack": "KWCAG · 키보드 탐색 · 시맨틱 마크업"
   },
   {
     "id": "ut",
