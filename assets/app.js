@@ -83,7 +83,11 @@
     }
     function projectLink(project){
       if(!project.url||!/^https?:\/\//i.test(project.url))return null;
-      return jq('<a>').attr('href',project.url).text(project.title+' 사이트 방문');
+      return jq('<a>').attr({
+        href:project.url,
+        target:'_blank',
+        rel:'noopener'
+      }).text(project.title+' 사이트 방문 (새 창)');
     }
     function renderBasicProjects(){
       var list=jq('#basic_projects');
