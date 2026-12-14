@@ -59,17 +59,17 @@
       if(!window.PORTFOLIO_PROJECTS||trail(id)[1]!=='projects')return;
       jq('#extra').append(jq('<button>').attr({type:'button','data-presentation-open':'','aria-controls':'presentation'}).addClass('presentation_open').append(dialogueIcon('projector'),document.createTextNode('프로젝트 살펴보기')));
     }
-    function projectImage(project, className){
+    function projectImage(project, className, decorative){
       var image=jq('<img>').attr({
         src:project.image,
-        alt:project.imageAlt||'',
-        width:480,
-        height:270,
+        alt:decorative?'':project.imageAlt||'',
         loading:'lazy',
         decoding:'async'
-      }).addClass(className);
-      if(project.imageType==='logo')image.addClass('project_logo');
-      return image;
+      });
+      if(project.imageType==='logo'){
+        return jq('<span>').addClass(className+' project_logo_frame').append(image.addClass('project_logo'));
+      }
+      return image.attr({width:480,height:270}).addClass(className);
     }
     function projectFigure(project, imageClass, captionClass){
       var figure=jq('<figure>').append(projectImage(project,imageClass));
@@ -118,7 +118,7 @@
       jq.each(window.PORTFOLIO_PROJECTS||[],function(_,p){
         var card=jq('<article>').addClass('presentation_card');
         var button=jq('<button>').attr({type:'button','data-project-id':p.id,'aria-label':p.title+' 상세 보기','aria-controls':'presentation_detail'}).addClass('presentation_card_button');
-        if(p.image)button.append(projectImage(p,'presentation_thumbnail').attr('alt',''));
+        if(p.image)button.append(projectImage(p,'presentation_thumbnail',true));
         var body=jq('<span>').addClass('presentation_card_body');
         body.append(jq('<span>').addClass('presentation_category').text(p.category),jq('<span>').addClass('presentation_card_title').text(p.title),jq('<span>').addClass('presentation_description').text(p.text),jq('<span>').addClass('presentation_card_more').text('상세 보기'));
         list.append(jq('<li>').append(card.append(button.append(body))));
@@ -207,8 +207,8 @@
         var options=(kids[id]&&kids[id].length)?kids[id]:(kids[n.parent]||[]);
         jq.each(options,function(_,k){if(k!==id)showChoice(k,byId[k].choice||byId[k].title);});
       }
-      jq('#choice_area').prop('hidden',!jq('#choices li').length);jq('#return_module,#back,#home_link').prop('hidden',id==='home');
-      if(move){var restore=pendingFocus||(byId[old]&&byId[old].parent===id?old:null);var target=jq('#choices [data-node]').filter(function(){return jq(this).attr('data-node')===restore;});if(target.length){target.trigger('focus');setStatus(n.title+' 대화로 돌아왔습니다.');}else{focusHeading();scrollLatest();}}
+      jq('#choice_area').prop('hidden',!jq('#choices li').length);jq('#return_module,#back,#dialogue_footer').prop('hidden',id==='home');
+      if(move){var restore=pendingFocus||(id!=='home'&&byId[old]&&byId[old].parent===id?old:null);var target=jq('#choices [data-node]').filter(function(){return jq(this).attr('data-node')===restore;});if(target.length){target.trigger('focus');setStatus(n.title+' 대화로 돌아왔습니다.');}else{focusHeading();scrollLatest();}}
       else{scrollLatest();}
       pendingFocus=null;
     }
@@ -220,7 +220,7 @@
     function search(q){var query=normalize(q),compact=query.replace(/ /g,''),terms=query.split(' ').filter(function(t){return t.length>=2&&!/^(어떤|있나요|있습니까|알려주세요|무엇|무엇인가요|어떻게|해주세요|궁금해요|가능한가요|대해서|대한|경험이|있어요|하나요)$/.test(t);}),ranks=[];if(!query)return ranks;
       jq.each(data,function(_,n){if(n.id==='home')return;var score=0,title=normalize(n.title),keys=normalize(n.keywords),body=normalize(n.dialogue+' '+n.detail+' '+n.choice);jq.each(keys.split(' ').concat([title]),function(_,w){if(w.length>=2&&compact.indexOf(w.replace(/ /g,''))>=0)score+=w.length>=4?8:4;});jq.each(terms,function(_,w){var b=w.replace(/(에서는|인가요|인가|이란|은|는|이|가|을|를|의|도|에|요)$/,'');if(b.length<2)return;if(title.indexOf(b)>=0)score+=7;if(keys.indexOf(b)>=0)score+=4;if(body.indexOf(b)>=0)score+=2;});if(score>=4)ranks.push({n:n,s:score});});ranks.sort(function(a,b){return b.s-a.s;});return ranks.filter(function(r){return r.s>=Math.max(4,ranks[0].s*.35);}).slice(0,5);
     }
-    function answer(q){started=true;jq('#game').removeClass('welcome');jq('#ask').prop('hidden',false);var hits=search(q),top=hits[0]&&hits[0].n;archiveTurn();setPrompt(q);hasTurn=true;pendingPrompt='';searching=true;stopIntro(false);jq('#game').removeClass('home');jq('#dialogue_title').text('질문: '+q);setTags(top?topicLabels(top.id):['직접 질문']);jq('#dialogue').text(top?top.dialogue:'아쉽지만 해당 질문에 대해 준비된 답변이 없습니다.\n\n이 포트폴리오는 AI가 실시간으로 답변을 생성하는 방식이 아닌, 제가 직접 준비한 자료를 바탕으로 답변을 제공하는 방식으로 구성되어 있습니다.\n\n다른 질문을 해주시거나, 제공된 선택지를 통해 저에 대해 조금 더 알아보시는 건 어떨까요?');jq('#detail').text(top?top.detail:'').prop('hidden',!top||!top.detail);jq('#extra').empty();if(top&&top.id==='contact')addContactLinks();if(top)addPresentationButton(top.id);jq('#choices').empty();if(!top){jq.each(['about','career','projects','skills','contact'],function(_,id){showChoice(id);});}jq('#choice_area').prop('hidden',!!top);jq('#related').prop('hidden',!hits.length);jq('#results').empty();jq.each(hits,function(_,r){jq('#results').append(jq('<li>').append(link(r.n.id).append(jq('<span>').text(r.n.dialogue))));});jq('#return_module,#back,#home_link').prop('hidden',false);setStatus(hits.length?hits.length+'개의 관련 정보가 검색되었습니다.':'검색 결과가 없습니다.');focusHeading();scrollLatest();}
+    function answer(q){started=true;jq('#game').removeClass('welcome');jq('#ask').prop('hidden',false);var hits=search(q),top=hits[0]&&hits[0].n;archiveTurn();setPrompt(q);hasTurn=true;pendingPrompt='';searching=true;stopIntro(false);jq('#game').removeClass('home');jq('#dialogue_title').text('질문: '+q);setTags(top?topicLabels(top.id):['직접 질문']);jq('#dialogue').text(top?top.dialogue:'아쉽지만 해당 질문에 대해 준비된 답변이 없습니다.\n\n이 포트폴리오는 AI가 실시간으로 답변을 생성하는 방식이 아닌, 제가 직접 준비한 자료를 바탕으로 답변을 제공하는 방식으로 구성되어 있습니다.\n\n다른 질문을 해주시거나, 제공된 선택지를 통해 저에 대해 조금 더 알아보시는 건 어떨까요?');jq('#detail').text(top?top.detail:'').prop('hidden',!top||!top.detail);jq('#extra').empty();if(top&&top.id==='contact')addContactLinks();if(top)addPresentationButton(top.id);jq('#choices').empty();if(!top){jq.each(['about','career','projects','skills','contact'],function(_,id){showChoice(id);});}jq('#choice_area').prop('hidden',!!top);jq('#related').prop('hidden',!hits.length);jq('#results').empty();jq.each(hits,function(_,r){jq('#results').append(jq('<li>').append(link(r.n.id).append(jq('<span>').text(r.n.dialogue))));});jq('#return_module,#back,#dialogue_footer').prop('hidden',false);setStatus(hits.length?hits.length+'개의 관련 정보가 검색되었습니다.':'검색 결과가 없습니다.');focusHeading();scrollLatest();}
     function back(){if(searching){pendingPrompt='이전 대화';render(current,false);jq('#question').trigger('focus');}else if(byId[current]&&byId[current].parent){pendingPrompt='이전 대화';go(byId[current].parent,current);}}
     initAssets();initNav();renderBasicProjects();var first=route()||'home';if(first==='classic')render('home',false);render(first,false);
     try{reduced=localStorage.getItem('portfolioReduce')==='1';}catch(e){}if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)reduced=true;setMotion(reduced);

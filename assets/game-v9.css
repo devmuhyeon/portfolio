@@ -65,7 +65,7 @@ img{display:block;max-width:100%}
 #extra a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 #extra label{display:block;margin-top:12px}
 #extra input{min-height:44px;max-width:100%}
-#choice_area,#related{width:92%;margin:0 0 0 8%;min-width:0}
+#choice_area,#related,.dialogue_footer{width:92%;margin:0 0 0 8%;min-width:0}
 #choices,#results{display:grid;gap:8px}
 .choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.6),56px);padding:6px clamp(10px,1.3vw,20px);border:3px solid #28243f;background:#efeff8;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;color:var(--ink);text-align:left;text-decoration:none;font-size:1rem;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
 .choice:hover,.choice:focus-visible,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
@@ -78,14 +78,15 @@ img{display:block;max-width:100%}
 .history_speech .dialogue_tags{margin-top:16px}
 @media(max-width:650px){.return_module{flex-direction:column;align-items:stretch}.dialogue_tags{flex:0 1 auto;width:100%}.return_actions{align-self:flex-end}}
 @media(forced-colors:active){.dialogue_tags li{background:Canvas;color:CanvasText;border:1px solid CanvasText}}
-/* Compact dialogue actions: same visual language as the choice controls. */
-.return_module button,.return_module a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:7px 13px;border:2px solid #28243f;border-radius:8px;background:#efeff8;color:#25233f;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;font-size:.875rem;font-weight:750;line-height:1.3;text-decoration:none;text-align:center;overflow-wrap:anywhere}
-.return_module button:hover,.return_module a:hover,.return_module button:focus-visible,.return_module a:focus-visible{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
-.return_module button:active,.return_module a:active{background-color:#f4ce73;box-shadow:inset 0 2px 0 #b48e44}
-.return_module button:focus-visible,.return_module a:focus-visible{outline:3px solid #005dcc;outline-offset:3px;box-shadow:0 0 0 6px #fff}
+/* Dialogue actions share the choice controls' focus and touch styles. */
+.dialogue_footer{display:flex;justify-content:flex-end;padding-top:16px}
+.return_button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;max-width:100%;padding:7px 13px;border:2px solid #28243f;border-radius:8px;background:#efeff8;color:#25233f;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;font-size:.875rem;font-weight:750;line-height:1.3;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.return_button:hover,.return_button:focus-visible{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
+.return_button:active{background-color:#f4ce73;box-shadow:inset 0 2px 0 #b48e44}
+.return_button:focus-visible{outline:3px solid #005dcc;outline-offset:3px;box-shadow:0 0 0 6px #fff}
 @media(forced-colors:active){
-  .return_module button,.return_module a{box-shadow:none}
-  .return_module button:focus-visible,.return_module a:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
+  .return_button{box-shadow:none}
+  .return_button:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
 }
 
 #related_title{font-size:16px;color:white;background:var(--nav);padding:6px 10px;margin:8px 0;border-radius:5px}
@@ -119,7 +120,7 @@ img{display:block;max-width:100%}
   .nav_link{min-height:50px}
   #game{grid-template-columns:minmax(0,1fr);padding:4px 12px 8px;row-gap:8px}
   .conversation_module{grid-column:1;width:min(100%,680px);padding:10px 10px 14px}
-  #choice_area,#related{width:100%;margin:0}
+  #choice_area,#related,.dialogue_footer{width:100%;margin:0}
   .choice{min-height:44px;padding:8px 15px}
   .choice::before,.choice::after{display:none!important}
   .input_module{width:min(100%,800px);padding:9px 14px;grid-template-columns:auto minmax(0,1fr) 52px}
@@ -164,7 +165,7 @@ img{display:block;max-width:100%}
   #game{min-height:280px}
 }
 @media(forced-colors:active){
-  .profile_module,.nav_link,.speech_module,.name_module,.prompt_speaker,.choice,.input_module,#question,.send_module,.return_module button,.return_module a,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
+  .profile_module,.nav_link,.speech_module,.name_module,.prompt_speaker,.choice,.input_module,#question,.send_module,.return_button,#results a{background:Canvas!important;color:CanvasText!important;border:2px solid CanvasText}
   .profile_module{box-shadow:none}
   .profile_module:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
   .nav_link[aria-current]{border:3px solid Highlight}
@@ -281,9 +282,22 @@ img{display:block;max-width:100%}
 
 .nav_link .portfolio_icon{width:clamp(19px,calc(var(--u)*2.45),38px);height:clamp(19px,calc(var(--u)*2.45),38px)}
 
-/* Keep official identifiers legible on a neutral background. */
-.game_shell img.project_logo {
-  padding: clamp(14px, 2vw, 24px) clamp(20px, 5vw, 56px);
-  object-fit: contain;
+/* Keep logos within their native dimensions inside a consistent card frame. */
+.project_logo_frame {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 12px;
   background: #fff;
+  forced-color-adjust: none;
+}
+.project_logo_frame img.project_logo {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 150px);
+  max-height: min(100%, 88px);
+  aspect-ratio: auto;
+  object-fit: contain;
 }
