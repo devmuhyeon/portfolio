@@ -1,4 +1,4 @@
-/* V15: flow-based responsive game layout; art and interaction are unchanged. */
+/* Responsive game layout and shared UI. */
 :root {
   font: 16px/1.55 Pretendard, "Malgun Gothic", system-ui, sans-serif;
   color:#25233f; color-scheme:light;
@@ -18,12 +18,12 @@ img{display:block;max-width:100%}
 .skip{position:fixed;top:8px;left:8px;transform:translateY(-200%);padding:12px;background:#fff;color:#111;z-index:20}
 .skip:focus{transform:none}
 
-/* Scene: the room, character and props are exclusively V3 image assets. */
-.game_shell{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;background:#9186a2;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);--u:min(1vw,1.5vh)}
+/* Scene artwork uses the viewport-matched image from picture. */
+.game_shell{position:relative;isolation:isolate;width:100%;height:100vh;height:100dvh;background:#9186a2;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);--u:min(1vw,1.5vh)}
 .scene_layers{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.scene_room{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill}
-.character{position:absolute;left:calc(15.3% + 80px);bottom:21.4%;height:41.5%;width:auto;max-width:23%;object-fit:contain}
-.scene_books{position:absolute;left:.2%;bottom:4%;width:10%}
+.scene_background,.scene_room{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.scene_room{object-fit:cover;object-position:center}
+.character{position:absolute;left:18%;bottom:13%;height:42%;width:auto;max-width:23%;object-fit:contain}
 
 /* HUD: original profile and navigation skins. */
 .game_header{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,30%) minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,30px);padding:12px clamp(12px,1.4vw,24px) 8px;min-width:0}
@@ -34,8 +34,9 @@ img{display:block;max-width:100%}
 .profile_text strong{display:block;font-size:clamp(15px,calc(var(--u)*1.65),26px);line-height:1.25;overflow-wrap:anywhere}
 .profile_text small{display:block;font-size:clamp(12px,calc(var(--u)*1.3),20px);line-height:1.3;margin-top:2px}
 #main_nav{min-width:0;justify-self:end;width:min(100%,860px)}
+#nav_list>li{min-width:0}
 #nav_list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(5px,calc(var(--u)*.5),9px)}
-.nav_link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:100%;min-height:clamp(52px,calc(var(--u)*5.55),86px);padding:7px 4px;color:#fff;background:var(--asset-ui-nav-default) center/100% 100% no-repeat;text-decoration:none;font-weight:750;font-size:clamp(12px,calc(var(--u)*1.15),18px);line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.nav_link{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;width:100%;min-height:clamp(52px,calc(var(--u)*5.55),86px);padding:7px 4px;color:#fff;background:var(--asset-ui-nav-default) center/100% 100% no-repeat;text-decoration:none;font-weight:750;font-size:clamp(.8125rem,calc(var(--u)*1.15),1.125rem);line-height:1.2;text-align:center;overflow-wrap:anywhere}
 .nav_link img{width:auto;height:clamp(19px,calc(var(--u)*2.45),38px);object-fit:contain}
 .nav_link[aria-current],.nav_link:hover,.nav_link:focus-visible{background-image:var(--asset-ui-nav-active);color:var(--ink)}
 #main{min-height:0;min-width:0;position:relative}
@@ -66,7 +67,7 @@ img{display:block;max-width:100%}
 #extra input{min-height:44px;max-width:100%}
 #choice_area,#related{width:92%;margin:0 0 0 8%;min-width:0}
 #choices,#results{display:grid;gap:8px}
-.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.6),56px);padding:6px clamp(10px,1.3vw,20px);border:3px solid #28243f;background:#efeff8;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;color:var(--ink);text-align:left;text-decoration:none;font-size:1rem;font-weight:700;line-height:1;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
+.choice{position:relative;display:flex;align-items:center;gap:clamp(9px,calc(var(--u)*1.6),25px);width:100%;min-height:clamp(44px,calc(var(--u)*3.6),56px);padding:6px clamp(10px,1.3vw,20px);border:3px solid #28243f;background:#efeff8;box-shadow:inset 0 0 0 2px #fff,0 2px 0 #28243f;color:var(--ink);text-align:left;text-decoration:none;font-size:1rem;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;border-radius:8px}
 .choice:hover,.choice:focus-visible,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice{background-color:#ffe69a;box-shadow:inset 0 0 0 2px #fff3c2,0 2px 0 #28243f}
 .choice:hover::before,.choice:focus-visible::before,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::before{content:"";position:absolute;left:-29px;top:50%;width:22px;height:26px;transform:translateY(-50%);background:#28243f;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none}
 .choice:hover::after,.choice:focus-visible::after,.home #choice_area:not(:hover):not(:focus-within) li:first-child .choice::after{content:"";position:absolute;left:-26px;top:50%;width:15px;height:16px;transform:translateY(-50%);background:#ffe69a;clip-path:polygon(0 0,100% 50%,0 100%);pointer-events:none}
@@ -110,7 +111,7 @@ img{display:block;max-width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Responsive: reflow rather than overlay, preserving natural content height. */
-@media(max-width:1000px){
+@media(max-width:1100px){
   .game_header{grid-template-columns:minmax(0,1fr);justify-items:center;padding:8px 12px;gap:8px}
   .profile_module{width:auto;max-width:100%;min-height:50px;padding:8px 14px}
   .header_actions{width:min(100%,860px);align-items:center;justify-content:center}
@@ -122,29 +123,38 @@ img{display:block;max-width:100%}
   .choice{min-height:44px;padding:8px 15px}
   .choice::before,.choice::after{display:none!important}
   .input_module{width:min(100%,800px);padding:9px 14px;grid-template-columns:auto minmax(0,1fr) 52px}
-  .scene_room{object-fit:cover}
-  .character{left:4%;height:30%;bottom:20%}
+  .scene_room{object-position:center 54%}
+  .character{left:3%;height:29%;bottom:12%}
 }
 @media(max-width:650px){
   .game_header{padding:6px 8px;gap:6px}
   .profile_module{min-height:48px}
   #nav_list{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-  .nav_link{min-height:48px;font-size:12px}
+  .nav_link{min-height:48px;font-size:.8125rem}
   .header_actions{gap:5px}
   #game{padding:4px 8px 8px;row-gap:6px}
   .conversation_module{padding:8px 8px 12px}
-  .speech_module{padding:14px}
+  .speech_module{padding:14px;margin-bottom:26px}
+  .name_module,.prompt_speaker{margin-bottom:12px}
   #dialogue,.home #dialogue{font-size:1.125rem}
   .choice{font-size:1rem;padding:8px 12px}
   .input_module{grid-template-columns:minmax(0,1fr) 52px;gap:6px;padding:7px 10px}
-  #question{font-size:16px;padding:8px 10px}
-  .scene_books,.character{display:none}
+  #question{font-size:1rem;padding:8px 10px}
+  .character{display:none}
+}
+@media(max-width:650px) and (max-aspect-ratio:9/20){
+  .scene_room{object-position:center bottom}
+  .game_header{padding-top:10px}
+  .conversation_module{padding-top:14px}
 }
 @media(max-width:380px){
-  .nav_link{min-height:44px;flex-direction:column;gap:3px}
+  .nav_link{min-height:44px;gap:3px}
   .nav_link img{height:18px}
 }
-@media(max-height:680px) and (min-width:1001px){
+@media(max-width:650px) and (orientation:landscape){
+  .scene_room{object-position:center 55%}
+}
+@media(max-height:680px) and (min-width:1101px){
   .game_header{padding-block:8px 4px}
   #game{row-gap:6px;padding-bottom:8px}
   .conversation_module{padding-top:8px}
@@ -235,7 +245,7 @@ img{display:block;max-width:100%}
 @media(forced-colors:active){.conversation_prompt{background:Canvas;color:CanvasText;border-color:CanvasText;box-shadow:none}.prompt_speaker,.history_detail{color:CanvasText}}
 
 /* Desktop: preserve right-aligned dialogue width and center vertically when content fits. */
-@media (min-width:1001px){
+@media (min-width:1101px){
   #game{--chat_input_width:min(100%,72vw,1120px);--chat_original_width:min(46%,720px);--chat_side_width:max(0px,calc((var(--chat_input_width) - var(--chat_original_width)) / 2));grid-template-columns:minmax(0,1fr) var(--chat_side_width) var(--chat_original_width) var(--chat_side_width) minmax(0,1fr)}
   .conversation_module{grid-column:3/5;justify-self:start;align-self:center;width:calc(100% + 24px);max-width:none;min-width:0;max-height:100%}
   .input_module{grid-column:2/5;width:100%}
@@ -244,7 +254,7 @@ img{display:block;max-width:100%}
 .history_dialogue p{word-break:keep-all;font-weight:500}
 /* Welcome: mode selection before the first conversation. */
 #game.welcome{grid-template-rows:minmax(0,1fr)}
-@media(min-width:1001px){
+@media(min-width:1101px){
   #game.welcome .conversation_module{align-self:start;margin-bottom:0;max-height:100%}
 }
 

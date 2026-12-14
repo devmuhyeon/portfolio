@@ -19,8 +19,6 @@
 /* Match the SVG's 1100:622 intrinsic ratio without enlarging the screen. */
 .presentation_screen_inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);flex:0 0 auto;min-width:0;min-height:0;width:100%;height:100%;width:min(100cqw,176.8488cqh);height:min(100cqh,56.5455cqw);max-width:100%;max-height:100%;margin:0;padding:clamp(12px,1.7cqw,24px);padding-bottom:calc(clamp(12px,1.7cqw,24px) + 2.75cqh);gap:8px;overflow:hidden;container-type:inline-size;container-name:project_content}
 .presentation_header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;max-width:100%;overflow-wrap:anywhere}
-.presentation_header>div{min-width:0}
-.presentation_eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.12em;color:#514867;margin:0 0 4px}
 #presentation_title{font-size:clamp(1.4rem,2.3vw,2.25rem);line-height:1.2;margin:0;overflow-wrap:anywhere}
 .presentation_close,.presentation_open{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:8px 14px;border:2px solid #292743;border-radius:8px;background:#292743;color:#fff;font-weight:700;font-size:1rem;line-height:1.4;cursor:pointer;text-align:center;overflow-wrap:anywhere}
 .presentation_close{font-size:.875rem;flex-shrink:1;min-width:0}
@@ -36,8 +34,7 @@
 .presentation_card_body{display:flex;flex-direction:column;flex:1;min-width:0;padding:14px;gap:8px}
 .presentation_category{font-size:.875rem;color:#514867;font-weight:650;margin:0}
 .presentation_card_title{font-size:1.125rem;line-height:1.4;margin:0;font-weight:800}
-.presentation_description,.presentation_card_note,.presentation_detail_body p{font-size:1rem;line-height:1.6;margin:0}
-.presentation_card_note{font-size:.875rem;color:#514867}
+.presentation_description,.presentation_detail_body p{font-size:1rem;line-height:1.6;margin:0}
 .presentation_link,.presentation_card_more{min-height:44px;padding:8px 0;font-weight:700;color:#323c88;line-height:1.4}
 .presentation_link{display:flex;align-items:center;min-width:0;max-width:100%;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
 
@@ -47,7 +44,7 @@
 @keyframes projector_light{from{opacity:0}to{opacity:1}}
 @keyframes screen_unroll{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(max-width:1250px){.presentation_projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1000px),(max-height:480px){
+@media(max-width:1100px),(max-height:480px){
  .presentation_mode.game_shell{grid-template-rows:minmax(0,1fr);overflow:hidden}
  .presentation_scene .presentation_prop{display:none}
  .presentation_screen{inset:12px;width:auto;height:auto;background:#fbf9f5;border:3px solid #292743;border-radius:12px}
@@ -56,7 +53,7 @@
 @media(max-width:650px){.presentation_projects{grid-template-columns:minmax(0,1fr)}.presentation_screen{inset:8px}.presentation_header{gap:6px}.presentation_close{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.presentation_screen,.presentation_beam{animation:none}}
 .reduce .presentation_screen,.reduce .presentation_beam{animation:none}
-@media(forced-colors:active){.presentation_scene{display:none}.presentation_screen{background:Canvas;border:2px solid CanvasText}.presentation,.presentation_eyebrow,.presentation_note,.presentation_category,.presentation_card_note{color:CanvasText}.presentation_card{background:Canvas;color:CanvasText;border-color:CanvasText}.presentation_close,.presentation_open{background:ButtonFace;color:ButtonText;border-color:ButtonText}.presentation_link,.presentation_card_more{color:LinkText}.presentation :focus-visible,.presentation_open:focus-visible{outline-color:Highlight}}
+@media(forced-colors:active){.presentation_scene{display:none}.presentation_screen{background:Canvas;border:2px solid CanvasText}.presentation,.presentation_note,.presentation_category{color:CanvasText}.presentation_card{background:Canvas;color:CanvasText;border-color:CanvasText}.presentation_close,.presentation_open{background:ButtonFace;color:ButtonText;border-color:ButtonText}.presentation_link,.presentation_card_more{color:LinkText}.presentation :focus-visible,.presentation_open:focus-visible{outline-color:Highlight}}
 
 /* Fit cards to the actual inner width rather than the viewport width. */
 @container project_content (min-width:480px){.presentation_projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -73,4 +70,12 @@
 .presentation_detail_image{width:100%;max-width:480px;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:8px;margin:0 auto}
 .presentation_detail_body h2{font-size:1.25rem;line-height:1.4;margin:10px 0 0}
 .presentation_detail_body p{line-height:1.7}
+.presentation_detail_body figure{margin:0}
+.presentation_detail_body figcaption{text-align:center;margin:6px 0 0}
+.presentation_detail_body ul{display:grid;gap:8px;list-style:disc;padding-left:1.25em}
 @media(forced-colors:active){.presentation_card_button{color:ButtonText;background:ButtonFace}.presentation_card_button:hover{outline:2px solid Highlight;outline-offset:-2px}.presentation_card_more{color:ButtonText}}
+
+@media(max-height:300px){
+  .presentation_screen_inner{display:block;overflow:auto;scroll-padding:8px}
+  .presentation_scroll{height:auto;overflow:visible;margin-top:12px}
+}
