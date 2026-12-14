@@ -7,7 +7,7 @@
     var byId = Object.create(null), kids = Object.create(null), current = 'home', searching = false, composing = false, reduced = false, pendingFocus = null, introTimer, hasTurn = false, pendingPrompt = '', started = false, lastGame = null;
     var visitedChoices=Object.create(null);
     var rootIcons={home:'home',about:'about',career:'career',projects:'projects',skills:'skills',contact:'contact',education:'choice-education',question:'choice-chat'};
-    var rootLabels={home:'처음으로',about:'소개',career:'경력',projects:'프로젝트',skills:'스킬',contact:'연락하기'};
+    var rootLabels={home:'홈',about:'소개',career:'경력',projects:'프로젝트',skills:'스킬',contact:'연락하기'};
     jq.each(data,function(_,n){byId[n.id]=n;(kids[n.parent]||(kids[n.parent]=[])).push(n.id);});
     function trail(id){var p=[];while(byId[id]){p.unshift(id);if(id==='home')break;id=byId[id].parent;}return p;}
     function hashFor(id){return '#/'+(trail(id).slice(1).join('/')||'home');}
